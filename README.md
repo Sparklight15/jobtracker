@@ -1,3 +1,17 @@
+<div align="center">
+
+<img src="docs/banner.svg" alt="SAKA (Saya Akan Kerja) - Jobtracker Website" width="100%" />
+
+<h1>Jobtracker Website</h1>
+
+<p><b>Memantau, merapikan, dan memudahkan proses lamaran kerjamu.</b></p>
+
+</div>
+
+## Tentang
+
+**SAKA (Saya Akan Kerja)** adalah asisten pengelola lamaran kerja yang bikin proses melamar jadi lebih rapi dan gampang dipantau. Cukup **upload poster atau screenshot loker**, lalu SAKA otomatis membaca dan menyimpan informasinya ke papan Kanban pribadimu, jadi kamu gak perlu input satu-satu lagi. **Biar SAKA yang rapikan, kamu tinggal fokus melamar.**
+
 ## UI/UX Design
 
 Desain SAKA dibuat dengan Claude Design: bersih, lembut, dan mudah dipakai, dengan dukungan dua bahasa serta mode terang dan gelap.
@@ -10,7 +24,7 @@ Desain SAKA dibuat dengan Claude Design: bersih, lembut, dan mudah dipakai, deng
 | **Bahasa** | Indonesia dan English |
 | **Tema** | Terang dan gelap |
 
-### Mockup
+Mockup
 
 | Dashboard | Kanban |
 | --- | --- |
@@ -34,7 +48,7 @@ flowchart LR
 - **Gaya**: kartu bersudut membulat dengan bayangan lembut, serta animasi masuk blur ke jernih yang seragam di setiap halaman.
 - **Komponen**: sidebar yang bisa diciutkan, kartu metrik dengan sparkline, grafik (tren, donat, matriks segmentasi, peta lokasi, heatmap), papan Kanban, tabel Data Master, popup filter, dan popup alert.
 
-### Color Palette
+Color Palette
 
 | Fungsi | Terang | Gelap |
 | --- | --- | --- |
