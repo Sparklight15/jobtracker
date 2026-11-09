@@ -24,7 +24,7 @@
 
 Preview
 
-https://github.com/USERNAME/REPO/assets/GANTI-DENGAN-LINK-VIDEO.mp4
+[![Preview SAKA](https://img.youtube.com/vi/LF72SVnpmZA/maxresdefault.jpg)](https://youtu.be/LF72SVnpmZA)
 
 Lihat semua file mockup di [Google Drive](https://drive.google.com/GANTI-DENGAN-LINK-GDRIVE).
 
@@ -40,7 +40,7 @@ flowchart LR
 
 ### Design System
 
-<img src="docs/design-system.png" alt="Design System" width="100%" />
+<img src="docs/Design%20System.png" alt="Design System SAKA" width="100%" />
 
 - **Tipografi**: Poppins untuk semua teks antarmuka, Instrument Serif (italic) untuk kata penekanan di judul, dan Caveat untuk catatan bergaya tulisan tangan.
 - **Gaya**: kartu bersudut membulat dengan bayangan lembut, serta animasi masuk blur ke jernih yang seragam di setiap halaman.
