@@ -21,7 +21,6 @@ Caranya gampang: **upload poster atau screenshot loker**. SAKA otomatis membaca 
 
 - **Hemat waktu**: tidak perlu catat manual lagi
 - **Semua lamaran satu tempat**: rapi, terstruktur, mudah dicari
-- **Anti kelewat deadline**: pengingat otomatis siap menjaga jadwalmu
 - **Progres terlihat jelas**: pantau perkembanganmu lewat dashboard
 
 **Biar SAKA yang rapikan, kamu tinggal fokus melamar.**
