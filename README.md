@@ -14,8 +14,6 @@
 
 ## UI/UX Design
 
-Desain SAKA dibuat dengan Claude Design: bersih, lembut, dan mudah dipakai, dengan dukungan dua bahasa serta mode terang dan gelap.
-
 | Info | Detail |
 | --- | --- |
 | **Tools desain** | Claude Design |
@@ -24,13 +22,17 @@ Desain SAKA dibuat dengan Claude Design: bersih, lembut, dan mudah dipakai, deng
 | **Bahasa** | Indonesia dan English |
 | **Tema** | Terang dan gelap |
 
-Mockup
+Preview
 
-| Dashboard | Kanban |
+<img src="docs/preview-dashboard.png" alt="Dashboard SAKA" width="100%" />
+
+| Kanban | Data Master |
 | --- | --- |
-| <img src="docs/mockup-dashboard.png" alt="Dashboard SAKA" width="100%" /> | <img src="docs/mockup-kanban.png" alt="Kanban SAKA" width="100%" /> |
-| **Data Master** | **Login** |
-| <img src="docs/mockup-master.png" alt="Data Master SAKA" width="100%" /> | <img src="docs/mockup-login.png" alt="Login SAKA" width="100%" /> |
+| <img src="docs/preview-kanban.png" alt="Kanban SAKA" width="100%" /> | <img src="docs/preview-master.png" alt="Data Master SAKA" width="100%" /> |
+| **Login** | **Daftar** |
+| <img src="docs/preview-login.png" alt="Login SAKA" width="100%" /> | <img src="docs/preview-register.png" alt="Daftar SAKA" width="100%" /> |
+| **Lupa Password** | **Reset Password** |
+| <img src="docs/preview-forgot-password.png" alt="Lupa Password SAKA" width="100%" /> | <img src="docs/preview-reset-password.png" alt="Reset Password SAKA" width="100%" /> |
 
 ### Alur Pengguna
 
@@ -43,6 +45,8 @@ flowchart LR
 ```
 
 ### Design System
+
+<img src="docs/design-system.png" alt="Design System SAKA" width="100%" />
 
 - **Tipografi**: Poppins untuk semua teks antarmuka, Instrument Serif (italic) untuk kata penekanan di judul, dan Caveat untuk catatan bergaya tulisan tangan.
 - **Gaya**: kartu bersudut membulat dengan bayangan lembut, serta animasi masuk blur ke jernih yang seragam di setiap halaman.
@@ -61,14 +65,19 @@ Color Palette
 | Sukses | ![](https://placehold.co/16x16/167A52/167A52) `#167A52` | ![](https://placehold.co/16x16/8FE3B8/8FE3B8) `#8FE3B8` |
 | Error | ![](https://placehold.co/16x16/B3203F/B3203F) `#B3203F` | ![](https://placehold.co/16x16/FFB0BF/FFB0BF) `#FFB0BF` |
 
-### Responsif
+Responsif
 
-- **Desktop**: sidebar penuh yang bisa diciutkan jadi bar ikon.
-- **iPad (sampai 1024px)**: sidebar berubah jadi bar ikon di atas halaman.
-- **Mobile (sampai 640px)**: tata letak jadi satu kolom, toolbar dibuat ringkas.
+| Perangkat | Perilaku |
+| --- | --- |
+| **Desktop** | Sidebar penuh yang bisa diciutkan jadi bar ikon. |
+| **iPad** (sampai 1024px) | Sidebar berubah jadi bar ikon di atas halaman. |
+| **Mobile** (sampai 640px) | Tata letak jadi satu kolom, toolbar dibuat ringkas. |
 
-### Aksesibilitas
+Aksesibilitas
 
-- **Dua bahasa**: Indonesia dan English, pilihannya tersimpan di browser.
-- **Mode tampilan**: terang dan gelap, juga tersimpan di browser.
-- **Nyaman dipakai**: fokus keyboard terlihat jelas, dan animasi otomatis dikurangi untuk pengguna yang mengaktifkan pengaturan "reduce motion".
+| Aspek | Detail |
+| --- | --- |
+| **Dua bahasa** | Indonesia dan English, pilihannya tersimpan di browser. |
+| **Mode tampilan** | Terang dan gelap, juga tersimpan di browser. |
+| **Fokus keyboard** | Terlihat jelas saat navigasi dengan keyboard. |
+| **Reduce motion** | Animasi otomatis dikurangi untuk pengguna yang mengaktifkan pengaturan "reduce motion". |
