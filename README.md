@@ -24,9 +24,11 @@
 
 Preview
 
-[![Preview SAKA](https://img.youtube.com/vi/LF72SVnpmZA/maxresdefault.jpg)](https://youtu.be/LF72SVnpmZA)
+[![Preview SAKA - klik untuk menonton](https://img.youtube.com/vi/LF72SVnpmZA/maxresdefault.jpg)](https://youtu.be/LF72SVnpmZA)
 
-Lihat semua file mockup di [Google Drive](https://drive.google.com/GANTI-DENGAN-LINK-GDRIVE).
+▶️ **Klik gambar di atas untuk menonton video preview.**
+
+Lihat semua file mockup di [folder mockup](docs/mockup).
 
 ### Alur Pengguna
 
