@@ -24,15 +24,9 @@
 
 Preview
 
-<img src="docs/preview-dashboard.png" alt="Dashboard SAKA" width="100%" />
+https://github.com/USERNAME/REPO/assets/GANTI-DENGAN-LINK-VIDEO.mp4
 
-| Kanban | Data Master |
-| --- | --- |
-| <img src="docs/preview-kanban.png" alt="Kanban SAKA" width="100%" /> | <img src="docs/preview-master.png" alt="Data Master SAKA" width="100%" /> |
-| **Login** | **Daftar** |
-| <img src="docs/preview-login.png" alt="Login SAKA" width="100%" /> | <img src="docs/preview-register.png" alt="Daftar SAKA" width="100%" /> |
-| **Lupa Password** | **Reset Password** |
-| <img src="docs/preview-forgot-password.png" alt="Lupa Password SAKA" width="100%" /> | <img src="docs/preview-reset-password.png" alt="Reset Password SAKA" width="100%" /> |
+Lihat semua file mockup di [Google Drive](https://drive.google.com/GANTI-DENGAN-LINK-GDRIVE).
 
 ### Alur Pengguna
 
@@ -46,7 +40,7 @@ flowchart LR
 
 ### Design System
 
-<img src="docs/design-system.png" alt="Design System SAKA" width="100%" />
+<img src="docs/design-system.png" alt="Design System" width="100%" />
 
 - **Tipografi**: Poppins untuk semua teks antarmuka, Instrument Serif (italic) untuk kata penekanan di judul, dan Caveat untuk catatan bergaya tulisan tangan.
 - **Gaya**: kartu bersudut membulat dengan bayangan lembut, serta animasi masuk blur ke jernih yang seragam di setiap halaman.
