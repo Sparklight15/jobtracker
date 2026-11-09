@@ -10,17 +10,4 @@
 
 ## Tentang
 
-**Info loker berantakan di galeri HP? Lamaran numpuk dan lupa mana yang sudah dikirim?**
-Tenang, ada SAKA.
-
-**SAKA (Saya Akan Kerja)** adalah asisten pengelola lamaran kerja yang membantu pencari kerja memantau, merapikan, dan memudahkan proses melamar.
-
-Caranya gampang: **upload poster atau screenshot loker**. SAKA otomatis membaca dan menyimpan informasi loker ke papan Kanban pribadimu. Kamu gak perlu ribet input satu-satu informasi di setiap loker.
-
-**Kenapa SAKA?**
-
-- **Hemat waktu**: tidak perlu catat manual lagi
-- **Semua lamaran satu tempat**: rapi, terstruktur, mudah dicari
-- **Progres terlihat jelas**: pantau perkembanganmu lewat dashboard
-
-**Biar SAKA yang rapikan, kamu tinggal fokus melamar.**
+**SAKA (Saya Akan Kerja)** adalah asisten pengelola lamaran kerja yang bikin proses melamar jadi lebih rapi dan gampang dipantau. Cukup **upload poster atau screenshot loker**, lalu SAKA otomatis membaca dan menyimpan informasinya ke papan Kanban pribadimu, jadi kamu gak perlu input satu-satu lagi. **Biar SAKA yang rapikan, kamu tinggal fokus melamar.**
