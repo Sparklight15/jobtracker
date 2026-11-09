@@ -12,17 +12,14 @@
 
 **SAKA (Saya Akan Kerja)** adalah asisten pengelola lamaran kerja yang bikin proses melamar jadi lebih rapi dan gampang dipantau. Cukup **upload poster atau screenshot loker**, lalu SAKA otomatis membaca dan menyimpan informasinya ke papan Kanban pribadimu, jadi kamu gak perlu input satu-satu lagi. **Biar SAKA yang rapikan, kamu tinggal fokus melamar.**
 
-## UI/UX Design
+## Design Tools
 
 | Info | Detail |
 | --- | --- |
 | **Tools desain** | Claude Design |
 | **Total halaman** | 8 (Login, Daftar, Lupa Password, Reset Password, Dashboard, Kanban, Data Master, Profil) |
-| **Perangkat** | Desktop, iPad, Mobile |
-| **Bahasa** | Indonesia dan English |
-| **Tema** | Terang dan gelap |
 
-Preview
+## Preview
 
 [![Preview SAKA - klik untuk menonton](https://img.youtube.com/vi/LF72SVnpmZA/maxresdefault.jpg)](https://youtu.be/LF72SVnpmZA)
 
@@ -30,7 +27,7 @@ Preview
 
 Lihat semua file mockup di [folder mockup](docs/mockup).
 
-### Alur Pengguna
+## Alur Pengguna
 
 ```mermaid
 flowchart LR
@@ -40,26 +37,17 @@ flowchart LR
     C --> E[Jadi statistik di Dashboard]
 ```
 
-### Design System
+## Design System
 
 <img src="docs/Design%20System.png" alt="Design System SAKA" width="100%" />
 
-- **Tipografi**: Poppins untuk semua teks antarmuka, Instrument Serif (italic) untuk kata penekanan di judul, dan Caveat untuk catatan bergaya tulisan tangan.
-- **Gaya**: kartu bersudut membulat dengan bayangan lembut, serta animasi masuk blur ke jernih yang seragam di setiap halaman.
-- **Komponen**: sidebar yang bisa diciutkan, kartu metrik dengan sparkline, grafik (tren, donat, matriks segmentasi, peta lokasi, heatmap), papan Kanban, tabel Data Master, popup filter, dan popup alert.
+Ringkasan
 
-Color Palette
-
-| Fungsi | Terang | Gelap |
-| --- | --- | --- |
-| Aksen utama | ![](https://placehold.co/16x16/E8559A/E8559A) `#E8559A` | ![](https://placehold.co/16x16/FF8AC0/FF8AC0) `#FF8AC0` |
-| Tombol | ![](https://placehold.co/16x16/F7A6CB/F7A6CB) `#F7A6CB` | ![](https://placehold.co/16x16/F7A6CB/F7A6CB) `#F7A6CB` |
-| Link dan menu aktif | ![](https://placehold.co/16x16/6D3FD6/6D3FD6) `#6D3FD6` | ![](https://placehold.co/16x16/B592FF/B592FF) `#B592FF` |
-| Teks utama | ![](https://placehold.co/16x16/2A1450/2A1450) `#2A1450` | ![](https://placehold.co/16x16/F3ECFB/F3ECFB) `#F3ECFB` |
-| Teks redup | ![](https://placehold.co/16x16/6E6585/6E6585) `#6E6585` | ![](https://placehold.co/16x16/B4A9CB/B4A9CB) `#B4A9CB` |
-| Latar elemen | ![](https://placehold.co/16x16/F1EAF8/F1EAF8) `#F1EAF8` | ![](https://placehold.co/16x16/16101F/16101F) `#16101F` |
-| Sukses | ![](https://placehold.co/16x16/167A52/167A52) `#167A52` | ![](https://placehold.co/16x16/8FE3B8/8FE3B8) `#8FE3B8` |
-| Error | ![](https://placehold.co/16x16/B3203F/B3203F) `#B3203F` | ![](https://placehold.co/16x16/FFB0BF/FFB0BF) `#FFB0BF` |
+| Aspek | Detail |
+| --- | --- |
+| **Tipografi** | Poppins untuk semua teks antarmuka, Instrument Serif (italic) untuk kata penekanan di judul, dan Caveat untuk catatan bergaya tulisan tangan. |
+| **Gaya** | Kartu bersudut membulat dengan bayangan lembut, serta animasi masuk blur ke jernih yang seragam di setiap halaman. |
+| **Komponen** | Sidebar, kartu metrik dengan sparkline, grafik (tren, donat, matriks segmentasi, peta lokasi, heatmap), papan Kanban, tabel Data Master, popup filter, dan popup alert. |
 
 Responsif
 
@@ -73,7 +61,20 @@ Aksesibilitas
 
 | Aspek | Detail |
 | --- | --- |
-| **Dua bahasa** | Indonesia dan English, pilihannya tersimpan di browser. |
-| **Mode tampilan** | Terang dan gelap, juga tersimpan di browser. |
+| **Bahasa** | Indonesia dan English, pilihannya tersimpan di browser. |
+| **Tema** | Terang dan gelap, pilihannya tersimpan di browser. |
 | **Fokus keyboard** | Terlihat jelas saat navigasi dengan keyboard. |
 | **Reduce motion** | Animasi otomatis dikurangi untuk pengguna yang mengaktifkan pengaturan "reduce motion". |
+
+## Color Palette
+
+| Fungsi | Terang | Gelap |
+| --- | --- | --- |
+| Aksen utama | ![](https://placehold.co/16x16/E8559A/E8559A) `#E8559A` | ![](https://placehold.co/16x16/FF8AC0/FF8AC0) `#FF8AC0` |
+| Tombol | ![](https://placehold.co/16x16/F7A6CB/F7A6CB) `#F7A6CB` | ![](https://placehold.co/16x16/F7A6CB/F7A6CB) `#F7A6CB` |
+| Link dan menu aktif | ![](https://placehold.co/16x16/6D3FD6/6D3FD6) `#6D3FD6` | ![](https://placehold.co/16x16/B592FF/B592FF) `#B592FF` |
+| Teks utama | ![](https://placehold.co/16x16/2A1450/2A1450) `#2A1450` | ![](https://placehold.co/16x16/F3ECFB/F3ECFB) `#F3ECFB` |
+| Teks redup | ![](https://placehold.co/16x16/6E6585/6E6585) `#6E6585` | ![](https://placehold.co/16x16/B4A9CB/B4A9CB) `#B4A9CB` |
+| Latar elemen | ![](https://placehold.co/16x16/F1EAF8/F1EAF8) `#F1EAF8` | ![](https://placehold.co/16x16/16101F/16101F) `#16101F` |
+| Sukses | ![](https://placehold.co/16x16/167A52/167A52) `#167A52` | ![](https://placehold.co/16x16/8FE3B8/8FE3B8) `#8FE3B8` |
+| Error | ![](https://placehold.co/16x16/B3203F/B3203F) `#B3203F` | ![](https://placehold.co/16x16/FFB0BF/FFB0BF) `#FFB0BF` |
