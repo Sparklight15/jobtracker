@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="docs/banner.svg" alt="SAKA (Saya Akan Kerja) - Jobtracker Website" width="100%" />
-
 <h1>Jobtracker Website</h1>
 
 <p><b>Memantau, merapikan, dan memudahkan proses lamaran kerjamu.</b></p>
+
+<img src="docs/banner.svg" alt="SAKA (Saya Akan Kerja) - Jobtracker Website" width="100%" />
 
 </div>
 
@@ -22,8 +22,6 @@
 ## Preview
 
 [![Preview SAKA - klik untuk menonton](https://img.youtube.com/vi/LF72SVnpmZA/maxresdefault.jpg)](https://youtu.be/LF72SVnpmZA)
-
-▶️ **Klik gambar di atas untuk menonton video preview.**
 
 Lihat semua file mockup di [folder mockup](docs/mockup).
 
