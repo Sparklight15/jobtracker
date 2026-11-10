@@ -10,7 +10,8 @@
 
 ## UI/UX & Design System
 
-Rancangan tampilan aplikasi didokumentasikan di folder [`mockup`](https://github.com/Sparklight15/jobtracker/blob/main/docs/mockup).
+- Rancangan tampilan aplikasi didokumentasikan di folder [`mockup`](https://github.com/Sparklight15/jobtracker/blob/main/docs/mockup).
+- Design tools: Claude Design
 
 ### Rancangan Halaman
 
