@@ -12,6 +12,10 @@
 
 Rancangan tampilan aplikasi didokumentasikan di folder [`mockup`](https://github.com/Sparklight15/jobtracker/blob/main/docs/mockup).
 
-- **Halaman**: Login, Register, Forgot Password, Reset Password, Beranda, Data Master, Kanban, dan Profile
-- **Warna**: Accent `#E8559A` (light) dan `#FF8AC0` (dark), Link `#6D3FD6` (light) dan `#B592FF` (dark)
-- **Font**: Poppins dan Instrument Serif
+**Halaman**: Login, Register, Forgot Password, Reset Password, Beranda, Data Master, Kanban, dan Profile
+
+<p align="center">
+  <img src="docs/color-palette.svg" alt="Color Palette SAKA" width="90%">
+</p>
+
+**Font**: Poppins untuk heading dan teks, Instrument Serif untuk aksen kata kunci.
