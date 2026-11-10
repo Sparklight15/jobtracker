@@ -12,6 +12,27 @@
 
 Rancangan tampilan aplikasi didokumentasikan di folder [`mockup`](https://github.com/Sparklight15/jobtracker/blob/main/docs/mockup).
 
-- **Halaman**: Login, Register, Forgot Password, Reset Password, Beranda, Data Master, Kanban, dan Profile
-- **Warna**: Accent `#E8559A` (light) dan `#FF8AC0` (dark), Link `#6D3FD6` (light) dan `#B592FF` (dark)
-- **Font**: Poppins dan Instrument Serif
+### Rancangan Halaman
+
+| No | Nama Halaman | Deskripsi |
+| :-: | :-- | :-- |
+| 1 | Login | Masuk ke akun dengan email dan password |
+| 2 | Register | Membuat akun baru |
+| 3 | Forgot Password | Meminta tautan untuk mengatur ulang password |
+| 4 | Reset Password | Membuat password baru |
+| 5 | Beranda | Ringkasan statistik dan aktivitas lamaran |
+| 6 | Data Master | Mengelola data perusahaan dan posisi |
+| 7 | Kanban | Papan lamaran berdasarkan status |
+| 8 | Profile | Mengelola data akun dan preferensi |
+
+### Color Palette
+
+<img src="docs/color-palette.svg" alt="Color Palette SAKA" width="100%">
+
+### Design System
+
+<img src="docs/design-system.png" alt="Design System SAKA" width="100%">
+
+### UI Kit
+
+<img src="docs/ui-kit.png" alt="UI Kit SAKA" width="100%">
