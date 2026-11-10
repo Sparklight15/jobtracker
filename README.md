@@ -16,15 +16,20 @@
 
 Rancangan tampilan Jobtracker didokumentasikan di folder [`docs`](docs).
 
+<p align="center">
+  <a href="docs/design-system.png">
+    <img src="docs/design-system.png" alt="Design System SAKA" width="90%">
+  </a>
+</p>
+
 - [Mockup](docs/mockup): dashboard, kanban board, upload loker, dan detail lamaran
 - [Design System](docs/design-system.md): warna, tipografi, dan komponen
-- [Desain Figma](https://www.figma.com/): file desain lengkap
 
-**Ringkasan Design System**
+| | Light | Dark |
+| --- | --- | --- |
+| Background | `#FFFFFF` | `#160F22` |
+| Text | `#2A1450` | `#FFFFFF` |
+| Accent | `#E8559A` | `#FF8AC0` |
+| Link | `#6D3FD6` | `#B592FF` |
 
-| | |
-| --- | --- |
-| Warna utama | `#58A6FF` |
-| Background | `#0D1117` |
-| Font | Inter |
-| Status Kanban | Ingin Dilamar, Dilamar, Interview, Diterima, Ditolak |
+Font: **Poppins** dan **Instrument Serif**.
