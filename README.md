@@ -10,5 +10,16 @@
 
 ## UI/UX & Design System
 
-- Rancangan tampilan Jobtracker didokumentasikan di folder `docs`.
-- [Mockup](https://github.com/Sparklight15/jobtracker/blob/main/docs/mockup): dashboard, kanban board, upload loker, dan detail lamaran
+- Rancangan tampilan aplikasi didokumentasikan di folder `mockup`.
+- Rancangan halaman:
+
+| No | Nama |
+| :-: | :-- |
+| 1 | Login |
+| 2 | Register |
+| 3 | Forgot Password |
+| 4 | Reset Password |
+| 5 | Beranda |
+| 6 | Data Master |
+| 7 | Kanban |
+| 8 | Profile |
