@@ -51,3 +51,57 @@
 | 5 | Axios | 1.7 | Komunikasi dengan API backend |
 | 6 | Zustand | 4.5 | Manajemen state global |
 | 7 | dnd-kit | 6.1 | Drag and drop pada papan Kanban |
+
+## Server-Side & Logic
+
+### Tech Stack
+
+| No | Nama | Versi | Fungsi |
+| :-: | :-- | :-: | :-- |
+| 1 | Node.js | 20 | Runtime server |
+| 2 | Express | 4.19 | Framework REST API |
+| 3 | JSON Web Token | 9.0 | Autentikasi dan otorisasi pengguna |
+| 4 | bcrypt | 5.1 | Enkripsi password |
+| 5 | Multer | 1.4 | Penanganan upload poster dan screenshot loker |
+| 6 | Zod | 3.23 | Validasi data request |
+
+## Database & Data Modeling
+
+### Tech Stack
+
+| No | Nama | Versi | Fungsi |
+| :-: | :-- | :-: | :-- |
+| 1 | PostgreSQL | 16 | Database utama |
+| 2 | Prisma | 5.18 | ORM dan manajemen skema |
+
+### Entitas
+
+| No | Tabel | Deskripsi |
+| :-: | :-- | :-- |
+| 1 | users | Data akun pengguna |
+| 2 | companies | Data perusahaan |
+| 3 | positions | Data posisi yang dilamar |
+| 4 | applications | Data lamaran beserta status Kanban |
+| 5 | uploads | Riwayat poster dan screenshot loker |
+
+## Machine Learning Integration
+
+### Alur Kerja
+
+| No | Tahap | Deskripsi |
+| :-: | :-- | :-- |
+| 1 | Upload | Pengguna mengunggah poster atau screenshot loker |
+| 2 | Ekstraksi Teks | Teks pada gambar dibaca dengan OCR |
+| 3 | Pengambilan Informasi | Posisi, perusahaan, lokasi, dan deadline diambil dari teks |
+| 4 | Penyimpanan | Hasil disimpan sebagai kartu baru di papan Kanban |
+
+### Tech Stack
+
+| No | Nama | Versi | Fungsi |
+| :-: | :-- | :-: | :-- |
+| 1 | Tesseract OCR | 5.3 | Membaca teks dari gambar |
+| 2 | Claude API | - | Mengekstrak informasi terstruktur dari teks loker |
+
+## Penutup
+
+Jobtracker dibuat untuk membantu pencari kerja mengelola lamaran dengan lebih tenang dan terarah. Masukan dan saran sangat diterima untuk pengembangan SAKA ke depannya.
