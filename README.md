@@ -27,35 +27,16 @@ Rancangan tampilan aplikasi didokumentasikan di folder [`mockup`](https://github
 
 ### Color Palette
 
-**Light**
-
-| Nama | Hex |
-| :-- | :-- |
-| Text | `#2A1450` |
-| Accent | `#E8559A` |
-| Pink Button | `#F7A6CB` |
-| Link | `#6D3FD6` |
-| Dilamar | `#E6DEFB` |
-| Pill | `#F1EAF8` |
-
-**Dark**
-
-| Nama | Hex |
-| :-- | :-- |
-| Background | `#160F22` |
-| Card | `#1D1729` |
-| Accent | `#FF8AC0` |
-| Link | `#B592FF` |
-| Dilamar | `#2E2452` |
-| Diterima | `#16382B` |
+| Nama | Light | Dark |
+| :-- | :-: | :-: |
+| Accent | `#E8559A` | `#FF8AC0` |
+| Link | `#6D3FD6` | `#B592FF` |
+| Dilamar | `#E6DEFB` | `#2E2452` |
 
 ### Typography
 
-| Peran | Font | Weight | Ukuran |
-| :-- | :-- | :-: | :-: |
-| Heading | Poppins | 800 | 30 |
-| Subheading | Poppins | 700 | 18 |
-| Body | Poppins | 400 | 14 |
-| Label | Poppins | 600 | 11 |
-| Aksen | Instrument Serif | Italic | - |
-| Catatan | Caveat | - | - |
+| Font | Penggunaan |
+| :-- | :-- |
+| Poppins | Heading, subheading, dan teks |
+| Instrument Serif | Aksen kata kunci pada headline |
+| Caveat | Catatan tangan |
