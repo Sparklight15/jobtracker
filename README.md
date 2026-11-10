@@ -18,5 +18,5 @@
 - [Mockup](https://github.com/Sparklight15/jobtracker/blob/main/docs/mockup): dashboard, kanban board, upload loker, dan detail lamaran
 
 <p align="center">
-  <img src="docs/design-system.png" alt="Design System SAKA" width="90%">
+  <img src="docs/Design%20System.png" alt="Design System SAKA" width="90%">
 </p>
