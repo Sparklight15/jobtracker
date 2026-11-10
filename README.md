@@ -17,7 +17,16 @@
 
 | No | Nama Halaman | Deskripsi |
 | :-: | :-- | :-- |
-| | | |
+| 1 | Login | Halaman masuk bagi pengguna untuk mengakses akun SAKA dengan autentikasi email dan password serta fitur lihat password. |
+| 2 | Register | Halaman pendaftaran akun baru bagi pencari kerja menggunakan email, password, dan konfirmasi password. |
+| 3 | Reset Password | Halaman untuk mengatur ulang password baru dengan memasukkan token dan konfirmasi password baru. |
+| 4 | Forgot Password | Halaman permintaan tautan pemulihan sandi yang dikirimkan via email jika pengguna lupa password. |
+| 5 | Beranda | Halaman utama / dashboard ringkasan statistik lamaran, grafik tren, response rate, dan deadline terdekat. |
+| 6 | Data Master | Halaman tabel lengkap pencatatan seluruh lowongan kerja dengan fitur pencarian, filter lanjutan, dan pagination gaya spreadsheet. |
+| 7 | Opsi | Halaman tab pendukung di Data Master untuk mengelola atau mengedit langsung daftar pilihan master (industri, sistem kerja, tipe kontrak, status, dll). |
+| 8 | Kanban | Halaman papan Kanban interaktif untuk memantau tahapan proses lamaran dari belum dilamar hingga diterima/ditolak. |
+| 9 | Profile | Halaman pengaturan akun pengguna untuk mengubah foto profil, username, email, serta preferensi bahasa dan tema. |
+| 10 | Sidebar | Komponen navigasi samping permanen (makro dan mikro) untuk akses cepat antar menu utama, kartu aksi cepat, dan tombol keluar. |[cite: 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
 
 ### 2.2 Color Palette
 
