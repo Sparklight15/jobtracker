@@ -14,22 +14,9 @@
 
 ## UI/UX & Design System
 
-Rancangan tampilan Jobtracker didokumentasikan di folder [`docs`](docs).
+- Rancangan tampilan Jobtracker didokumentasikan di folder `docs`.
+- [Mockup](https://github.com/Sparklight15/jobtracker/blob/main/docs/mockup): dashboard, kanban board, upload loker, dan detail lamaran
 
 <p align="center">
-  <a href="docs/design-system.png">
-    <img src="docs/design-system.png" alt="Design System SAKA" width="90%">
-  </a>
+  <img src="docs/design-system.png" alt="Design System SAKA" width="90%">
 </p>
-
-- [Mockup](docs/mockup): dashboard, kanban board, upload loker, dan detail lamaran
-- [Design System](docs/design-system.md): warna, tipografi, dan komponen
-
-| | Light | Dark |
-| --- | --- | --- |
-| Background | `#FFFFFF` | `#160F22` |
-| Text | `#2A1450` | `#FFFFFF` |
-| Accent | `#E8559A` | `#FF8AC0` |
-| Link | `#6D3FD6` | `#B592FF` |
-
-Font: **Poppins** dan **Instrument Serif**.
