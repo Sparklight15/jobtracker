@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>SAKA – Login</title>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&amp;family=Instrument+Serif:ital@1&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Poppins',sans-serif}
+a{color:#6D3FD6;text-decoration:none}a:hover{text-decoration:underline}
+input::placeholder{color:#6E6585;opacity:1}
+input:focus{outline:none;border-color:#E8559A !important;box-shadow:0 0 0 3px rgba(232,85,154,.18)}
+button:focus-visible,a:focus-visible{outline:2px solid #E8559A;outline-offset:3px;border-radius:8px}
+.cta:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.eye:hover{color:#E8559A}
+</style>
+</helmet>
+<div style="min-height: 720px; box-sizing: border-box; padding: 48px 6vw; display: flex; align-items: center; justify-content: center; font-family: 'Poppins', sans-serif; color: #2A1450; background: radial-gradient(45vw 50vh at 100% 0%, rgba(247,166,203,.55), transparent 70%), radial-gradient(50vw 55vh at 0% 100%, rgba(247,166,203,.45), transparent 70%), radial-gradient(40vw 40vh at 60% 60%, rgba(205,187,255,.25), transparent 70%), linear-gradient(180deg, #FBF7FD, #F3ECF9)">
+<div style="width: 100%; max-width: 1080px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 56px 8vw">
+
+<form style="flex: 0 1 380px; min-width: 280px; display: flex; flex-direction: column; gap: 14px" onsubmit="return false">
+<h2 style="margin: 0 0 4px; font-size: 26px; font-weight: 800; letter-spacing: -0.01em">Login</h2>
+<input type="email" aria-label="Email" placeholder="email" style="height: 52px; box-sizing: border-box; width: 100%; padding: 0 20px; border: 1.5px solid transparent; border-radius: 16px; background: #FFFFFF; box-shadow: 0 10px 28px rgba(109,63,214,.10); font: 500 14px 'Poppins', sans-serif; color: #2A1450">
+<div style="position: relative">
+<input type="password" aria-label="Password" placeholder="password" style="height: 52px; box-sizing: border-box; width: 100%; padding: 0 52px 0 20px; border: 1.5px solid transparent; border-radius: 16px; background: #FFFFFF; box-shadow: 0 10px 28px rgba(109,63,214,.10); font: 500 14px 'Poppins', sans-serif; color: #2A1450">
+<button class="eye" type="button" aria-label="Tampilkan password" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; border: 0; background: transparent; cursor: pointer; color: #6E6585; display: grid; place-items: center; padding: 0">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+</button>
+</div>
+<a href="#" style="font-size: 12px; font-weight: 500; margin-top: -2px; align-self: flex-start">Lupa password?</a>
+<button class="cta" type="submit" style="height: 56px; width: 100%; margin-top: 10px; border: 0; border-radius: 18px; cursor: pointer; color: #FFFFFF; font: 700 15px 'Poppins', sans-serif; background: linear-gradient(135deg, #DB4690 0%, #C73278 100%); box-shadow: 0 16px 32px rgba(232,85,154,.38); transition: filter .2s, transform .15s">Sign in</button>
+<p style="margin: 4px 0 0; text-align: center; font-size: 13px; color: #6E6585">kalau belum punya akun, <a href="#" style="font-weight: 700">daftar dulu aja</a></p>
+</form>
+
+<div style="flex: 1 1 340px; min-width: 280px; max-width: 520px">
+<div style="display: inline-flex; align-items: baseline; gap: 6px; margin-bottom: 20px; font-size: 18px; font-weight: 500; letter-spacing: -0.01em; white-space: nowrap"><i aria-hidden="true" style="color: #E8559A; font-style: normal; font-weight: 800">!!</i><span>Saya Akan <b style="font-weight: 800">Kerja!</b></span></div>
+<h1 style="margin: 0; font-weight: 800; font-size: clamp(32px, 4.2vw, 52px); line-height: 1.08; letter-spacing: -0.03em; color: #2A1450">Udah apply kerja sana sini, <em style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E8559A; font-size: 1.08em">terima aku</em> pliss!</h1>
+<p style="margin: 20px 0 0; font-size: 15px; line-height: 1.6; color: #2A1450">Masuk dulu biar tahu lamarannya udah sampe mana.</p>
+</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

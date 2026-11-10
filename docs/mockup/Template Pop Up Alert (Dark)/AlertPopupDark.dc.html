@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>SAKA – Template Pop Up Alert (Dark)</title>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Poppins',sans-serif}
+a{color:#B592FF;font-weight:600;text-decoration:none}a:hover{text-decoration:underline}
+button:focus-visible,a:focus-visible{outline:2px solid #FF8AC0;outline-offset:3px;border-radius:99px}
+.cta:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.sec:hover{background:#3A2F52}
+</style>
+</helmet>
+<div style="width: 960px; height: 880px; box-sizing: border-box; padding: 60px; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 40px; font-family: 'Poppins', sans-serif; color: #F3ECFB; background: linear-gradient(180deg, #160F22, #110C1A)">
+
+<!-- 1. Sukses -->
+<div role="alertdialog" aria-labelledby="t1" style="position: relative; overflow: hidden; width: 400px; height: 360px; box-sizing: border-box; padding: 24px; border-radius: 28px; border: 1px solid #3A2F52; background: #1D1729; box-shadow: 0 18px 40px rgba(0,0,0,.50); display: flex; flex-direction: column; align-items: center; text-align: center">
+<div aria-hidden="true" style="position: absolute; top: -50px; left: 50%; margin-left: -190px; width: 380px; height: 220px; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(143,227,184,.30), rgba(143,227,184,.10) 50%, transparent 72%); filter: blur(22px)"></div>
+<div style="position: relative; margin-top: 34px; width: 56px; height: 56px; border-radius: 50%; background: #2E2452; box-shadow: 0 8px 22px rgba(0,0,0,.40); display: grid; place-items: center">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8FE3B8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+</div>
+<h2 id="t1" style="position: relative; margin: 26px 0 8px; font-size: 19px; font-weight: 800; letter-spacing: -0.01em">Lamaran tersimpan!</h2>
+<p style="position: relative; margin: 0; max-width: 290px; font-size: 13px; line-height: 1.6; color: #B4A9CB">Lamaranmu udah masuk ke daftar. Semangat nunggu kabar baiknya ya.</p>
+<span style="position: relative; margin-top: 12px; padding: 3px 12px; border-radius: 99px; background: #2E2452; color: #CDBBFF; font-size: 12px; font-weight: 600">Dilamar</span>
+<div style="position: relative; margin-top: auto; width: 100%; display: flex; gap: 10px">
+<button class="sec" type="button" style="flex: 1; height: 46px; border: 0; border-radius: 99px; cursor: pointer; background: #2E2452; color: #F3ECFB; font: 600 13px 'Poppins', sans-serif; transition: background .2s">Lihat Detail</button>
+<button class="cta" type="button" style="flex: 1; height: 46px; border: 0; border-radius: 99px; cursor: pointer; background: linear-gradient(135deg, #DB4690 0%, #C73278 100%); color: #FFFFFF; font: 700 13px 'Poppins', sans-serif; box-shadow: 0 10px 22px rgba(232,85,154,.32); transition: filter .2s, transform .15s">Tambah Lagi</button>
+</div>
+</div>
+
+<!-- 2. Pending -->
+<div role="alertdialog" aria-labelledby="t2" style="position: relative; overflow: hidden; width: 400px; height: 360px; box-sizing: border-box; padding: 24px; border-radius: 28px; border: 1px solid #3A2F52; background: #1D1729; box-shadow: 0 18px 40px rgba(0,0,0,.50); display: flex; flex-direction: column; align-items: center; text-align: center">
+<div aria-hidden="true" style="position: absolute; top: -50px; left: 50%; margin-left: -190px; width: 380px; height: 220px; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(181,146,255,.34), rgba(181,146,255,.12) 50%, transparent 72%); filter: blur(22px)"></div>
+<div style="position: relative; margin-top: 34px; width: 56px; height: 56px; border-radius: 50%; background: #2E2452; box-shadow: 0 8px 22px rgba(0,0,0,.40); display: grid; place-items: center">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#B592FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+</div>
+<h2 id="t2" style="position: relative; margin: 26px 0 8px; font-size: 19px; font-weight: 800; letter-spacing: -0.01em">Lagi diproses...</h2>
+<p style="position: relative; margin: 0; max-width: 290px; font-size: 13px; line-height: 1.6; color: #B4A9CB">Prosesnya butuh waktu lebih lama dari biasanya. Tunggu sebentar ya.</p>
+<div style="position: relative; margin-top: auto; width: 100%; display: flex">
+<button class="sec" type="button" style="flex: 1; height: 46px; border: 0; border-radius: 99px; cursor: pointer; background: #2E2452; color: #F3ECFB; font: 600 13px 'Poppins', sans-serif; transition: background .2s">Lihat Detail</button>
+</div>
+</div>
+
+<!-- 3. Error -->
+<div role="alertdialog" aria-labelledby="t3" style="position: relative; overflow: hidden; width: 400px; height: 360px; box-sizing: border-box; padding: 24px; border-radius: 28px; border: 1px solid #3A2F52; background: #1D1729; box-shadow: 0 18px 40px rgba(0,0,0,.50); display: flex; flex-direction: column; align-items: center; text-align: center">
+<div aria-hidden="true" style="position: absolute; top: -50px; left: 50%; margin-left: -190px; width: 380px; height: 220px; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(255,138,192,.34), rgba(255,138,192,.12) 50%, transparent 72%); filter: blur(22px)"></div>
+<div style="position: relative; margin-top: 34px; width: 56px; height: 56px; border-radius: 50%; background: #2E2452; box-shadow: 0 8px 22px rgba(0,0,0,.40); display: grid; place-items: center">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFB0BF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9 9l6 6M15 9l-6 6"></path></svg>
+</div>
+<h2 id="t3" style="position: relative; margin: 26px 0 8px; font-size: 19px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3">Waduh!<br>Ada yang salah</h2>
+<p style="position: relative; margin: 0; max-width: 290px; font-size: 13px; line-height: 1.6; color: #B4A9CB">Coba lagi atau hubungi <a href="#">bantuan</a> kalau masalahnya masih ada.</p>
+<div style="position: relative; margin-top: auto; width: 100%; display: flex">
+<button class="cta" type="button" style="flex: 1; height: 46px; border: 0; border-radius: 99px; cursor: pointer; background: linear-gradient(135deg, #DB4690 0%, #C73278 100%); color: #FFFFFF; font: 700 13px 'Poppins', sans-serif; box-shadow: 0 10px 22px rgba(232,85,154,.32); transition: filter .2s, transform .15s">Kembali</button>
+</div>
+</div>
+
+<!-- 4. Peringatan -->
+<div role="alertdialog" aria-labelledby="t4" style="position: relative; overflow: hidden; width: 400px; height: 360px; box-sizing: border-box; padding: 24px; border-radius: 28px; border: 1px solid #3A2F52; background: #1D1729; box-shadow: 0 18px 40px rgba(0,0,0,.50); display: flex; flex-direction: column; align-items: center; text-align: center">
+<div aria-hidden="true" style="position: absolute; top: -50px; left: 50%; margin-left: -190px; width: 380px; height: 220px; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(255,201,163,.28), rgba(255,201,163,.10) 50%, transparent 72%); filter: blur(22px)"></div>
+<div style="position: relative; margin-top: 34px; width: 56px; height: 56px; border-radius: 50%; background: #2E2452; box-shadow: 0 8px 22px rgba(0,0,0,.40); display: grid; place-items: center">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFC9A3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5.5"></path><path d="M12 16.5h.01"></path></svg>
+</div>
+<h2 id="t4" style="position: relative; margin: 26px 0 8px; font-size: 19px; font-weight: 800; letter-spacing: -0.01em">Hapus lamaran ini?</h2>
+<p style="position: relative; margin: 0; max-width: 300px; font-size: 13px; line-height: 1.6; color: #B4A9CB">Data lamaran dan catatannya bakal <b style="color: #FFB0BF; font-weight: 600">hilang permanen</b>. Yakin mau lanjut?</p>
+<div style="position: relative; margin-top: auto; width: 100%; display: flex; gap: 10px">
+<button class="sec" type="button" style="flex: 1; height: 46px; border: 0; border-radius: 99px; cursor: pointer; background: #2E2452; color: #F3ECFB; font: 600 13px 'Poppins', sans-serif; transition: background .2s">Batal</button>
+<button class="cta" type="button" style="flex: 1; height: 46px; border: 0; border-radius: 99px; cursor: pointer; background: linear-gradient(135deg, #DB4690 0%, #C73278 100%); color: #FFFFFF; font: 700 13px 'Poppins', sans-serif; box-shadow: 0 10px 22px rgba(232,85,154,.32); transition: filter .2s, transform .15s">Ya, Hapus</button>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":960,"height":880}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
