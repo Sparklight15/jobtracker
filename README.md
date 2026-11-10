@@ -26,7 +26,7 @@
 | 7 | Opsi | Halaman tab pendukung di Data Master untuk mengelola atau mengedit langsung daftar pilihan master (industri, sistem kerja, tipe kontrak, status, dll). |
 | 8 | Kanban | Halaman papan Kanban interaktif untuk memantau tahapan proses lamaran dari belum dilamar hingga diterima/ditolak. |
 | 9 | Profile | Halaman pengaturan akun pengguna untuk mengubah foto profil, username, email, serta preferensi bahasa dan tema. |
-| 10 | Sidebar | Komponen navigasi samping permanen (makro dan mikro) untuk akses cepat antar menu utama, kartu aksi cepat, dan tombol keluar. |[cite: 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+| 10 | Sidebar | Komponen navigasi samping permanen (makro dan mikro) untuk akses cepat antar menu utama, kartu aksi cepat, dan tombol keluar. |
 
 ### 2.2 Color Palette
 
@@ -46,7 +46,10 @@
 
 | No | Nama | Versi | Fungsi |
 | :-: | :-- | :-: | :-- |
-| | | | |
+| 1 | Tailwind CSS | v4.3.4 | Kerangka kerja CSS utility-first untuk styling antarmuka responsif |
+| 2 | JavaScript (ES6+) | - | Logika interaktif frontend, chart dinamis, manipulasi DOM, dan sistem PJAX |
+| 3 | Vite | v8.3.5 | Build tool dan asset bundler modern untuk kompilasi CSS & JS |
+| 4 | Google Fonts | - | Penyedia font kustom (*Poppins, Caveat, Instrument Serif*) untuk desain UI/UX |
 
 ## 4. Server-Side & Logic
 
@@ -87,3 +90,4 @@
 ## 7. Penutup
 
 Jobtracker dibuat untuk membantu pencari kerja mengelola lamaran dengan lebih tenang dan terarah. Masukan dan saran sangat diterima untuk pengembangan SAKA ke depannya.
+```[cite: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
