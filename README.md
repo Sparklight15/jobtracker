@@ -10,7 +10,7 @@
 
 ## 2. UI/UX & Design System
 
-- Rancangan tampilan aplikasi didokumentasikan di folder [`mockup`](https://github.com/Sparklight15/jobtracker/blob/main/docs/mockup).
+- Rancangan tampilan aplikasi didokumentasikan di folder [`docs/mockup`](https://github.com/Sparklight15/jobtracker/blob/main/docs/mockup).
 - Design tools: Claude Design
 
 ### 2.1 Rancangan Halaman
@@ -21,15 +21,15 @@
 
 ### 2.2 Color Palette
 
-<img src="docs/color-palette.svg" alt="Color Palette SAKA" width="100%">
+<img src="docs/image/Color%20Pallete.png" alt="Color Palette SAKA" width="100%">
 
-### 2.3 Design System
+### 2.3 Typography
 
-<img src="docs/design-system.png" alt="Design System SAKA" width="100%">
+<img src="docs/image/Typography.png" alt="Typography SAKA" width="100%">
 
 ### 2.4 UI Kit
 
-<img src="docs/ui-kit.png" alt="UI Kit SAKA" width="100%">
+<img src="docs/image/UI%20Kit.png" alt="UI Kit SAKA" width="100%">
 
 ## 3. Frontend Architecture
 
