@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <video src="VIDEO_URL" width="100%" autoplay loop muted playsinline></video>
+  <img src="docs/demo.gif" alt="Preview Jobtracker Website" width="90%">
 </p>
 
 ## Tentang
