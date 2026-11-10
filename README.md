@@ -14,29 +14,16 @@ Rancangan tampilan aplikasi didokumentasikan di folder [`mockup`](https://github
 
 ### Rancangan Halaman
 
-| No | Nama |
-| :-: | :-- |
-| 1 | Login |
-| 2 | Register |
-| 3 | Forgot Password |
-| 4 | Reset Password |
-| 5 | Beranda |
-| 6 | Data Master |
-| 7 | Kanban |
-| 8 | Profile |
+Login, Register, Forgot Password, Reset Password, Beranda, Data Master, Kanban, dan Profile.
 
 ### Color Palette
 
-| Nama | Light | Dark |
-| :-- | :-: | :-: |
-| Accent | `#E8559A` | `#FF8AC0` |
-| Link | `#6D3FD6` | `#B592FF` |
-| Dilamar | `#E6DEFB` | `#2E2452` |
+- **Accent**: `#E8559A` (light), `#FF8AC0` (dark)
+- **Link**: `#6D3FD6` (light), `#B592FF` (dark)
+- **Dilamar**: `#E6DEFB` (light), `#2E2452` (dark)
 
 ### Typography
 
-| Font | Penggunaan |
-| :-- | :-- |
-| Poppins | Heading, subheading, dan teks |
-| Instrument Serif | Aksen kata kunci pada headline |
-| Caveat | Catatan tangan |
+- **Poppins** untuk heading dan teks
+- **Instrument Serif** untuk aksen kata kunci
+- **Caveat** untuk catatan tangan
