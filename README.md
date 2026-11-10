@@ -36,3 +36,17 @@ Rancangan tampilan aplikasi didokumentasikan di folder [`mockup`](https://github
 ### UI Kit
 
 <img src="docs/ui-kit.png" alt="UI Kit SAKA" width="100%">
+
+## Frontend Architecture
+
+### Tech Stack
+
+| No | Nama | Versi | Fungsi |
+| :-: | :-- | :-: | :-- |
+| 1 | React | 18.3 | Library utama untuk membangun antarmuka |
+| 2 | Vite | 5.4 | Build tool dan development server |
+| 3 | Tailwind CSS | 3.4 | Styling berbasis utility class |
+| 4 | React Router | 6.26 | Navigasi antar halaman |
+| 5 | Axios | 1.7 | Komunikasi dengan API backend |
+| 6 | Zustand | 4.5 | Manajemen state global |
+| 7 | dnd-kit | 6.1 | Drag and drop pada papan Kanban |
