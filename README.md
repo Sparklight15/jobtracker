@@ -4,16 +4,16 @@
   <i>Memantau, merapikan, dan memudahkan proses lamaran kerjamu.</i>
 </p>
 
-## Tentang
+## 1. Tentang
 
 **SAKA (Saya Akan Kerja)** adalah asisten pengelola lamaran kerja yang bikin proses melamar jadi lebih rapi dan gampang dipantau. Cukup upload poster atau screenshot loker, lalu SAKA otomatis membaca dan menyimpan informasinya ke papan Kanban pribadimu, jadi kamu gak perlu input satu-satu lagi. Biar SAKA yang rapikan, kamu tinggal fokus melamar.
 
-## UI/UX & Design System
+## 2. UI/UX & Design System
 
 - Rancangan tampilan aplikasi didokumentasikan di folder [`mockup`](https://github.com/Sparklight15/jobtracker/blob/main/docs/mockup).
 - Design tools: Claude Design
 
-### Rancangan Halaman
+### 2.1 Rancangan Halaman
 
 | No | Nama Halaman | Deskripsi |
 | :-: | :-- | :-- |
@@ -26,21 +26,21 @@
 | 7 | Kanban | Papan lamaran berdasarkan status |
 | 8 | Profile | Mengelola data akun dan preferensi |
 
-### Color Palette
+### 2.2 Color Palette
 
 <img src="docs/color-palette.svg" alt="Color Palette SAKA" width="100%">
 
-### Design System
+### 2.3 Design System
 
 <img src="docs/design-system.png" alt="Design System SAKA" width="100%">
 
-### UI Kit
+### 2.4 UI Kit
 
 <img src="docs/ui-kit.png" alt="UI Kit SAKA" width="100%">
 
-## Frontend Architecture
+## 3. Frontend Architecture
 
-### Tech Stack
+### 3.1 Tech Stack
 
 | No | Nama | Versi | Fungsi |
 | :-: | :-- | :-: | :-- |
@@ -52,9 +52,9 @@
 | 6 | Zustand | 4.5 | Manajemen state global |
 | 7 | dnd-kit | 6.1 | Drag and drop pada papan Kanban |
 
-## Server-Side & Logic
+## 4. Server-Side & Logic
 
-### Tech Stack
+### 4.1 Tech Stack
 
 | No | Nama | Versi | Fungsi |
 | :-: | :-- | :-: | :-- |
@@ -65,16 +65,16 @@
 | 5 | Multer | 1.4 | Penanganan upload poster dan screenshot loker |
 | 6 | Zod | 3.23 | Validasi data request |
 
-## Database & Data Modeling
+## 5. Database & Data Modeling
 
-### Tech Stack
+### 5.1 Tech Stack
 
 | No | Nama | Versi | Fungsi |
 | :-: | :-- | :-: | :-- |
 | 1 | PostgreSQL | 16 | Database utama |
 | 2 | Prisma | 5.18 | ORM dan manajemen skema |
 
-### Entitas
+### 5.2 Entitas
 
 | No | Tabel | Deskripsi |
 | :-: | :-- | :-- |
@@ -84,9 +84,9 @@
 | 4 | applications | Data lamaran beserta status Kanban |
 | 5 | uploads | Riwayat poster dan screenshot loker |
 
-## Machine Learning Integration
+## 6. Machine Learning Integration
 
-### Alur Kerja
+### 6.1 Alur Kerja
 
 | No | Tahap | Deskripsi |
 | :-: | :-- | :-- |
@@ -95,13 +95,13 @@
 | 3 | Pengambilan Informasi | Posisi, perusahaan, lokasi, dan deadline diambil dari teks |
 | 4 | Penyimpanan | Hasil disimpan sebagai kartu baru di papan Kanban |
 
-### Tech Stack
+### 6.2 Tech Stack
 
 | No | Nama | Versi | Fungsi |
 | :-: | :-- | :-: | :-- |
 | 1 | Tesseract OCR | 5.3 | Membaca teks dari gambar |
 | 2 | Claude API | - | Mengekstrak informasi terstruktur dari teks loker |
 
-## Penutup
+## 7. Penutup
 
 Jobtracker dibuat untuk membantu pencari kerja mengelola lamaran dengan lebih tenang dan terarah. Masukan dan saran sangat diterima untuk pengembangan SAKA ke depannya.
