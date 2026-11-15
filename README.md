@@ -26,11 +26,9 @@
 | 3 | Reset Password | Halaman untuk mengatur ulang password baru dengan memasukkan token dan konfirmasi password baru. |
 | 4 | Forgot Password | Halaman permintaan tautan pemulihan sandi yang dikirimkan via email jika pengguna lupa password. |
 | 5 | Beranda | Halaman utama / dashboard ringkasan statistik lamaran, grafik tren, response rate, dan deadline terdekat. |
-| 6 | Data Master | Halaman tabel lengkap pencatatan seluruh lowongan kerja dengan fitur pencarian, filter lanjutan, dan pagination gaya spreadsheet. |
-| 7 | Opsi | Halaman tab pendukung di Data Master untuk mengelola atau mengedit langsung daftar pilihan master (industri, sistem kerja, tipe kontrak, status, dll). |
-| 8 | Kanban | Halaman papan Kanban interaktif untuk memantau tahapan proses lamaran dari belum dilamar hingga diterima/ditolak. |
-| 9 | Profile | Halaman pengaturan akun pengguna untuk mengubah foto profil, username, email, serta preferensi bahasa dan tema. |
-| 10 | Sidebar | Komponen navigasi samping permanen (makro dan mikro) untuk akses cepat antar menu utama, kartu aksi cepat, dan tombol keluar. |
+| 6 | Data Master | Halaman pengelolaan lowongan yang terbagi menjadi tiga tab: **Data** (tabel lengkap seluruh lowongan dengan pencarian, filter lanjutan, dan pagination gaya spreadsheet), **Opsi** (mengelola daftar pilihan seperti industri, sistem kerja, tipe kontrak, lokasi, status, dan prioritas), serta **Kanban** (papan interaktif untuk memantau tahapan lamaran dari belum dilamar hingga diterima/ditolak). |
+| 7 | Profile | Halaman pengaturan akun pengguna untuk mengubah foto profil, username, email, serta preferensi bahasa dan tema. |
+| 8 | Sidebar | Komponen navigasi samping permanen (makro dan mikro) untuk akses cepat ke Dashboard dan Data Master, kartu aksi cepat, dan tombol keluar. |
 
 ### 2.2 Color Palette
 
@@ -61,7 +59,11 @@
 
 | No | Nama | Versi | Fungsi |
 | :-: | :-- | :-: | :-- |
-| | | | |
+| 1 | PHP | (isi versi) | Bahasa pemrograman sisi server |
+| 2 | Laravel | (isi versi) | Framework backend dengan pola MVC dan Service/Action |
+| 3 | Blade | - | Template engine untuk halaman yang dirender di server |
+| 4 | Laravel Breeze | (isi versi) | Autentikasi berbasis session (login, daftar, dan reset password) |
+| 5 | Laravel Queue | - | Antrean tugas latar belakang untuk pengiriman email dan pemrosesan ML |
 
 ## 5. Database & Data Modeling
 
@@ -69,13 +71,26 @@
 
 | No | Nama | Versi | Fungsi |
 | :-: | :-- | :-: | :-- |
-| | | | |
+| 1 | MySQL | 8.0.30 | Sistem basis data relasional untuk menyimpan data pengguna dan lamaran |
+| 2 | Eloquent ORM | - | Pemetaan tabel ke model dan pengelolaan relasi data |
+| 3 | Laragon & HeidiSQL | - | Lingkungan pengembangan lokal dan pengelola database |
 
 ### 5.2 Entitas
 
-| No | Tabel | Deskripsi |
+| No | Entitas | Deskripsi |
 | :-: | :-- | :-- |
-| | | |
+| 1 | Pengguna | Akun pencari kerja beserta preferensi bahasa dan tema |
+| 2 | Lowongan | Catatan lowongan yang dilamar atau dipantau |
+| 3 | Status | Tahapan proses lamaran yang bisa disesuaikan tiap pengguna |
+| 4 | Opsi | Daftar pilihan (industri, sumber, lokasi, dll.) yang bisa dikelola sendiri |
+| 5 | Riwayat Status | Jejak perubahan status tiap lowongan untuk menghitung statistik |
+
+### 5.3 Prinsip Pemodelan Data
+
+- Data setiap pengguna terpisah dan hanya bisa diakses oleh pemiliknya.
+- Status dan opsi bersifat dinamis, sehingga dashboard otomatis mengikuti pilihan pengguna.
+- Perubahan status direkam sebagai riwayat untuk menghasilkan metrik seperti response rate dan interview rate.
+- Data yang sudah dipakai tidak dihapus permanen, melainkan diarsipkan agar statistik lama tetap utuh.
 
 ## 6. Machine Learning Integration
 
