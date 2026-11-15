@@ -84,4 +84,6 @@ return [
 
     ],
 
+    'locales' => ['id', 'en'],
+    'themes' => ['light', 'dark'],
 ];

@@ -15,6 +15,7 @@
     $sbName = $sbUser->name;
     $sbEmail = $sbUser->email;
     $sbInitial = strtoupper(mb_substr($sbName, 0, 1));
+    $sbAvatar = $sbUser->avatar_url;
 
     // Ikon (stroke 2, 24x24)
     $ico = [
@@ -85,9 +86,9 @@
 
     {{-- Footer: profil pengguna + keluar --}}
     <div class="sb-foot">
-        <a href="/profile" class="sb-user {{ request()->is('profile*') ? 'is-active' : '' }}"
+        <a href="{{ route('profile.edit', absolute: false) }}" class="sb-user {{ request()->is('profile*') ? 'is-active' : '' }}"
             data-tip="{{ $sbName }}" aria-label="{{ $sbName }}">
-            <span class="sb-avatar">{{ $sbInitial }}</span>
+            <span class="sb-avatar{{ $sbAvatar ? ' has-photo' : '' }}" @if ($sbAvatar) style="--avatar-url: url('{{ $sbAvatar }}')" @endif>{{ $sbInitial }}</span>
             <span class="sb-user-text sb-fade">
                 <span class="sb-user-name">{{ $sbName }}</span>
                 <span class="sb-user-mail">{{ $sbEmail }}</span>

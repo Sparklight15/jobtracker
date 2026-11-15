@@ -23,6 +23,9 @@
         href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Instrument+Serif:ital@0;1&family=Poppins:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
 
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
+
     <!-- Vite CSS & JS -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -59,10 +62,10 @@
                     <div>
                         <div style="display:flex; gap:16px; align-items:center; margin-bottom:24px;">
                             {{-- Foto profil: klik untuk ganti. Opsional kirim ke server: isi data-upload-url (POST, field "avatar") --}}
-                            <button type="button" class="avatar-edit" data-avatar-pick data-upload-url=""
+                            <button type="button" class="avatar-edit" data-avatar-pick data-upload-url="{{ route('profile.avatar.store') }}" data-destroy-url="{{ route('profile.avatar.destroy') }}"
                                 title="Ganti foto profil" aria-label="Ganti foto profil" data-i18n-title="avatar_change"
                                 data-i18n-aria="avatar_change">
-                                <span class="avatar-edit-face" data-avatar>N</span>
+                                <span class="avatar-edit-face{{ $user->avatar_url ? ' has-photo' : '' }}" data-avatar data-profile-initial @if ($user->avatar_url) style="--avatar-url: url('{{ $user->avatar_url }}')" @endif>{{ Str::upper(Str::substr($user->name, 0, 1)) }}</span>
                                 <span class="avatar-edit-badge" aria-hidden="true">
                                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none"
                                         stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
@@ -76,9 +79,9 @@
                             </button>
                             <input type="file" data-avatar-input accept="image/png,image/jpeg,image/webp" hidden>
                             <div>
-                                <h2 style="font-size:18px; font-weight:800; margin:0;">nadia</h2>
-                                <p class="card-subtext" style="margin:0;">nadia@email.com</p>
-                                <button type="button" class="avatar-remove" data-avatar-remove hidden
+                                <h2 style="font-size:18px; font-weight:800; margin:0;" data-profile-name>{{ $user->name }}</h2>
+                                <p class="card-subtext" style="margin:0;" data-profile-email>{{ $user->email }}</p>
+                                <button type="button" class="avatar-remove" data-avatar-remove @unless ($user->avatar_url) hidden @endunless
                                     data-i18n="avatar_remove">Hapus foto</button>
                             </div>
                         </div>
@@ -86,14 +89,14 @@
 
                         <div class="form-row">
                             <label data-i18n="lbl_username">Username</label>
-                            <input class="input-field" type="text" value="nadia">
+                            <input class="input-field" type="text" id="profile-name" name="name" value="{{ $user->name }}" maxlength="255" autocomplete="name">
                         </div>
                         <div class="form-row">
                             <label data-i18n="lbl_email">Email</label>
-                            <input class="input-field" type="email" value="nadia@email.com">
+                            <input class="input-field" type="email" id="profile-email" value="{{ $user->email }}" disabled>
                         </div>
                     </div>
-                    <button class="btn-main-auth" style="margin-top:16px;" data-i18n="btn_save_profile">Simpan</button>
+                    <button class="btn-main-auth" id="btn-save-profile" type="button" data-update-url="{{ route('profile.update', absolute: false) }}" style="margin-top:16px;" data-i18n="btn_save_profile">Simpan</button>
                 </div>
 
                 <!-- Card 2: Keamanan & Reset Password (Konsep Baru) -->
@@ -112,7 +115,7 @@
 
                     <div
                         style="background:var(--pill-bg); padding:14px 16px; border-radius:14px; border:1px dashed var(--card-border); margin-bottom:16px;">
-                        <div style="font-size:12px; font-weight:600; color:var(--text-main);">📧 nadia@email.com</div>
+                        <div style="font-size:12px; font-weight:600; color:var(--text-main);">📧 <span data-profile-email>{{ $user->email }}</span></div>
                         <div style="font-size:11px; color:var(--text-muted); margin-top:2px;"
                             data-i18n="desc_email_target">Tautan akan dikirim ke alamat email ini.</div>
                     </div>

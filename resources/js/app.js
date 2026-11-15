@@ -47,8 +47,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Semua yang hidup di dalam isi halaman. Dipanggil saat load pertama DAN setiap kali isi halaman diganti.
 function initPageContent() {
-    // 2b. Foto profil (klik avatar untuk ganti) + terapkan foto tersimpan ke semua avatar
+    // 2b. Foto profil (klik avatar untuk ganti) (disimpan ke server)
     setupAvatarUpload();
+    setupProfileForm();
 
     // 3. Pop-up Filter & Kalender
     setupPopups();
@@ -99,9 +100,6 @@ function setupSidebar() {
         }
     });
 
-    // Foto profil di sidebar (sidebar permanen -> diperbarui langsung saat foto diganti)
-    sakaApplyAvatar();
-    window.addEventListener('storage', (e) => { if (e.key === SAKA_AVATAR_KEY) sakaApplyAvatar(); });
 
     // ---- Pill aktif: satu indikator yang MELUNCUR ke menu aktif saat pindah halaman ----
     const pill = document.createElement('span');
@@ -277,6 +275,7 @@ function sakaSyncHeadMeta(doc) {
     const nm = doc.querySelector('meta[name="csrf-token"]');
     const om = document.querySelector('meta[name="csrf-token"]');
     if (nm && om) om.setAttribute('content', nm.getAttribute('content'));
+    else if (nm) document.head.appendChild(document.importNode(nm, true));
 }
 
 // Tukar semua isi halaman di setiap level induk sidebar; sidebar sendiri tidak disentuh
@@ -533,20 +532,16 @@ function setupPjax() {
 
 // ===================================================================
 // FOTO PROFIL
-// Klik avatar di halaman Profil -> pilih gambar -> dipotong persegi 256px -> disimpan
-// (localStorage 'saka_avatar') dan langsung dipakai di avatar sidebar & profil.
-// Opsional ke server: isi data-upload-url pada tombol .avatar-edit (POST multipart, field "avatar").
+// Klik avatar di halaman Profil -> pilih gambar -> dipotong persegi 256px -> dikirim ke server
+// (POST multipart, field "avatar"; hapus = DELETE). Foto disimpan di server (kolom avatar_path),
+// jadi ikut di semua perangkat. Halaman dirender server dengan foto yang benar; setelah unggah/hapus,
+// avatar di sidebar (permanen, tidak diganti PJAX) dan di halaman Profil diperbarui dari avatar_url balasan.
+// Alamat tujuan: data-upload-url dan data-destroy-url pada tombol .avatar-edit.
 // ===================================================================
-const SAKA_AVATAR_KEY = 'saka_avatar';
 const SAKA_AVATAR_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 const SAKA_AVATAR_MAX = 5 * 1024 * 1024;
 
-function sakaAvatarGet() {
-    try { return localStorage.getItem(SAKA_AVATAR_KEY) || ''; } catch (e) { return ''; }
-}
-
-function sakaApplyAvatar() {
-    const url = sakaAvatarGet();
+function sakaApplyAvatar(url) {
     document.querySelectorAll('.sb-avatar, [data-avatar]').forEach(el => {
         if (url) { el.style.setProperty('--avatar-url', 'url("' + url + '")'); el.classList.add('has-photo'); }
         else { el.style.removeProperty('--avatar-url'); el.classList.remove('has-photo'); }
@@ -571,7 +566,7 @@ function sakaAvatarProcess(file) {
             ctx.drawImage(img, sx, sy, side, side, 0, 0, S, S);
             URL.revokeObjectURL(objUrl);
             cv.toBlob(blob => {
-                if (blob) resolve({ dataUrl: cv.toDataURL('image/jpeg', 0.88), blob });
+                if (blob) resolve({ blob });
                 else reject(new Error('blob'));
             }, 'image/jpeg', 0.88);
         };
@@ -581,12 +576,18 @@ function sakaAvatarProcess(file) {
 }
 
 function setupAvatarUpload() {
-    sakaApplyAvatar();
+    // Sisa penyimpanan lama (sebelum foto pindah ke server)
+    try { localStorage.removeItem('saka_avatar'); } catch (e) { /* abaikan */ }
+
     const pick = document.querySelector('[data-avatar-pick]');
     const input = document.querySelector('[data-avatar-input]');
     if (!pick || !input) return;
+    const uploadUrl = pick.getAttribute('data-upload-url');
+    const destroyUrl = pick.getAttribute('data-destroy-url');
+    if (!uploadUrl || !destroyUrl) return;
     const msg = document.querySelector('[data-avatar-msg]');
     const remove = document.querySelector('[data-avatar-remove]');
+    let busy = false;
 
     const say = (key, bad) => {
         if (!msg) return;
@@ -595,12 +596,23 @@ function setupAvatarUpload() {
         msg.classList.toggle('is-error', !!bad);
     };
 
-    pick.addEventListener('click', () => input.click());
+    // Kembalikan null kalau sesi habis (sudah dialihkan ke login)
+    const send = async (url, options) => {
+        const meta = document.querySelector('meta[name="csrf-token"]');
+        const res = await fetch(url, Object.assign({
+            credentials: 'same-origin',
+            headers: { 'Accept': 'application/json', 'X-CSRF-TOKEN': meta ? meta.getAttribute('content') : '' }
+        }, options));
+        if (res.status === 401 || res.status === 419) { window.location.assign('/login'); return null; }
+        return res;
+    };
+
+    pick.addEventListener('click', () => { if (!busy) input.click(); });
 
     input.addEventListener('change', async () => {
         const file = input.files && input.files[0];
         input.value = '';
-        if (!file) return;
+        if (!file || busy) return;
         if (SAKA_AVATAR_TYPES.indexOf(file.type) === -1) { say('avatar_err_type', true); return; }
         if (file.size > SAKA_AVATAR_MAX) { say('avatar_err_size', true); return; }
 
@@ -608,35 +620,41 @@ function setupAvatarUpload() {
         try { out = await sakaAvatarProcess(file); }
         catch (err) { say('avatar_err_read', true); return; }
 
-        sakaSet(SAKA_AVATAR_KEY, out.dataUrl);
-        if (sakaAvatarGet() !== out.dataUrl) { say('avatar_err_save', true); return; }
-        sakaApplyAvatar();
-        say('avatar_ok', false);
-
-        const uploadUrl = pick.getAttribute('data-upload-url');
-        if (uploadUrl) {
-            const meta = document.querySelector('meta[name="csrf-token"]');
+        busy = true;
+        try {
             const fd = new FormData();
             fd.append('avatar', out.blob, 'avatar.jpg');
-            try {
-                const res = await fetch(uploadUrl, {
-                    method: 'POST', body: fd, credentials: 'same-origin',
-                    headers: meta ? { 'X-CSRF-TOKEN': meta.getAttribute('content') } : {}
-                });
-                if (!res.ok) throw new Error('upload');
-            } catch (err) { say('avatar_err_upload', true); }
+            const res = await send(uploadUrl, { method: 'POST', body: fd });
+            if (!res) return;
+            if (!res.ok) { say('avatar_err_upload', true); return; }
+            const json = await res.json();
+            sakaApplyAvatar(json.data.avatar_url);
+            say('avatar_ok', false);
+        } catch (err) {
+            say('avatar_err_upload', true);
+        } finally {
+            busy = false;
         }
     });
 
     if (remove) {
-        remove.addEventListener('click', () => {
-            try { localStorage.removeItem(SAKA_AVATAR_KEY); } catch (e) { /* abaikan */ }
-            sakaApplyAvatar();
-            say('', false);
+        remove.addEventListener('click', async () => {
+            if (busy) return;
+            busy = true;
+            try {
+                const res = await send(destroyUrl, { method: 'DELETE' });
+                if (!res) return;
+                if (!res.ok) { say('avatar_err_remove', true); return; }
+                sakaApplyAvatar(null);
+                say('', false);
+            } catch (err) {
+                say('avatar_err_remove', true);
+            } finally {
+                busy = false;
+            }
         });
     }
 }
-
 function setupPopups() {
     const calendarBtn = document.getElementById('calendar-btn');
     const calendarPopup = document.getElementById('calendar-popup');
@@ -970,8 +988,8 @@ const translations = {
         avatar_err_type: "Pilih file gambar JPG, PNG, atau WebP.",
         avatar_err_size: "Ukuran gambar maksimal 5 MB.",
         avatar_err_read: "Gambar tidak bisa dibaca, coba file lain.",
-        avatar_err_save: "Foto terlalu besar untuk disimpan di browser.",
-        avatar_err_upload: "Gagal mengunggah ke server, foto hanya tersimpan di perangkat ini.",
+        avatar_err_remove: "Gagal menghapus foto, coba lagi.",
+        avatar_err_upload: "Gagal mengunggah foto, coba lagi.",
         title_change_pass: "Keamanan Password",
         desc_reset_pass: "Demi keamanan akun, password tidak diubah langsung di halaman ini. Klik tombol di bawah untuk mengirimkan tautan pemulihan dan instruksi reset password langsung ke email terdaftar kamu.",
         desc_email_target: "Tautan akan dikirim ke alamat email ini.",
@@ -1337,8 +1355,8 @@ const translations = {
         avatar_err_type: "Choose a JPG, PNG, or WebP image.",
         avatar_err_size: "Image must be 5 MB or smaller.",
         avatar_err_read: "Could not read that image, try another file.",
-        avatar_err_save: "Photo is too large to store in this browser.",
-        avatar_err_upload: "Upload to server failed, photo is only saved on this device.",
+        avatar_err_remove: "Could not remove the photo, please try again.",
+        avatar_err_upload: "Upload failed, please try again.",
         title_change_pass: "Password Security",
         desc_reset_pass: "For your account's security, passwords are not changed directly on this page. Click the button below to send a recovery link and reset instructions to your registered email.",
         desc_email_target: "The link will be sent to this email address.",
@@ -3515,4 +3533,76 @@ function sakaPageEnter() {
                 { duration: dur, easing: ease, fill: 'backwards' }
             );
         });
+}
+
+// ===================================================================
+// PROFIL: simpan nama ke server (PATCH, balasan JSON)
+// Alamat tujuan diambil dari data-update-url pada tombol Simpan.
+// ===================================================================
+function setupProfileForm() {
+    const btn = document.getElementById('btn-save-profile');
+    const nameInput = document.getElementById('profile-name');
+    if (!btn || !nameInput) return;
+
+    const clearErrors = () => {
+        document.querySelectorAll('[data-profile-error]').forEach(el => el.remove());
+    };
+
+    const showError = (input, text) => {
+        const p = document.createElement('p');
+        p.className = 'error-msg-text';
+        p.setAttribute('role', 'alert');
+        p.setAttribute('data-profile-error', '');
+        p.textContent = text;
+        (input.closest('.form-row') || input.parentElement).appendChild(p);
+    };
+
+    btn.addEventListener('click', async () => {
+        clearErrors();
+        const meta = document.querySelector('meta[name="csrf-token"]');
+        btn.disabled = true;
+        try {
+            const res = await fetch(btn.dataset.updateUrl, {
+                method: 'PATCH',
+                credentials: 'same-origin',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': meta ? meta.getAttribute('content') : ''
+                },
+                body: JSON.stringify({ name: nameInput.value })
+            });
+
+            // Sesi habis atau token CSRF kedaluwarsa: kembali ke login
+            if (res.status === 401 || res.status === 419) { window.location.href = '/login'; return; }
+
+            const json = await res.json().catch(() => ({}));
+
+            if (res.status === 422) {
+                const errs = json.errors || {};
+                if (errs.name) showError(nameInput, errs.name[0]);
+                return;
+            }
+            if (!res.ok) {
+                window.sakaAlert.error({ title: 'Gagal menyimpan', message: json.message || 'Terjadi kesalahan, coba lagi.' });
+                return;
+            }
+
+            // Tampilan ikut data terbaru dari server (email sudah huruf kecil)
+            const d = json.data;
+            nameInput.value = d.name;
+            document.querySelectorAll('[data-profile-name]').forEach(el => { el.textContent = d.name; });
+            document.querySelectorAll('[data-profile-email]').forEach(el => { el.textContent = d.email; });
+            document.querySelectorAll('[data-profile-initial]').forEach(el => { el.textContent = d.name.charAt(0).toUpperCase(); });
+            // Sidebar permanen (tidak ikut diganti PJAX), jadi diperbarui manual
+            document.querySelectorAll('.sb-user-name').forEach(el => { el.textContent = d.name; });
+            document.querySelectorAll('.sb-user-mail').forEach(el => { el.textContent = d.email; });
+
+            window.sakaAlert.success({ title: 'Tersimpan', message: json.message });
+        } catch (err) {
+            window.sakaAlert.error({ title: 'Gagal menyimpan', message: 'Tidak bisa terhubung ke server.' });
+        } finally {
+            btn.disabled = false;
+        }
+    });
 }

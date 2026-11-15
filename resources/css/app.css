@@ -4617,3 +4617,18 @@ input::-ms-reveal,
 input::-ms-clear {
     display: none;
 }
+
+/* SAKA-DISABLED-FIELD: tampilan kolom yang dikunci (mis. email di Profil) */
+.input-field:disabled {
+    background-color: var(--pill-bg);
+    color: var(--text-muted);
+    -webkit-text-fill-color: var(--text-muted);
+    border-color: var(--card-border);
+    opacity: 1;
+    cursor: not-allowed;
+    padding-right: 38px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='11' width='18' height='11' rx='2'/%3E%3Cpath d='M7 11V7a5 5 0 0 1 10 0v4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 16px 16px;
+}
