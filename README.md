@@ -59,11 +59,10 @@
 
 | No | Nama | Versi | Fungsi |
 | :-: | :-- | :-: | :-- |
-| 1 | PHP | (isi versi) | Bahasa pemrograman sisi server |
-| 2 | Laravel | (isi versi) | Framework backend dengan pola MVC dan Service/Action |
+| 1 | PHP | 8.3.36 | Bahasa pemrograman sisi server |
+| 2 | Laravel | 13.40.0 | Framework backend dengan pola MVC dan Service/Action |
 | 3 | Blade | - | Template engine untuk halaman yang dirender di server |
-| 4 | Laravel Breeze | (isi versi) | Autentikasi berbasis session (login, daftar, dan reset password) |
-| 5 | Laravel Queue | - | Antrean tugas latar belakang untuk pengiriman email dan pemrosesan ML |
+| 4 | Laravel Queue | - | Antrean tugas latar belakang untuk pengiriman email dan pemrosesan ML |
 
 ## 5. Database & Data Modeling
 
@@ -72,8 +71,8 @@
 | No | Nama | Versi | Fungsi |
 | :-: | :-- | :-: | :-- |
 | 1 | MySQL | 8.0.30 | Sistem basis data relasional untuk menyimpan data pengguna dan lamaran |
-| 2 | Eloquent ORM | - | Pemetaan tabel ke model dan pengelolaan relasi data |
-| 3 | Laragon & HeidiSQL | - | Lingkungan pengembangan lokal dan pengelola database |
+| 2 | Eloquent ORM | 13.40.0 | Pemetaan tabel ke model dan pengelolaan relasi data (bagian dari Laravel) |
+| 3 | HeidiSQL | 12.1.0.6537 | Pengelola database selama pengembangan |
 
 ### 5.2 Entitas
 
