@@ -23,7 +23,7 @@ class JobApiTest extends TestCase
         $this->user = User::factory()->create();
     }
 
-    private function status(string $name, StageKey $stage, ?User $owner = null): Status
+    private function makeStatus(string $name, StageKey $stage, ?User $owner = null): Status
     {
         $owner ??= $this->user;
 
@@ -55,7 +55,7 @@ class JobApiTest extends TestCase
 
     public function test_store_creates_job_and_first_history(): void
     {
-        $status = $this->status('Dilamar', StageKey::Applied);
+        $status = $this->makeStatus('Dilamar', StageKey::Applied);
         $industry = $this->option($this->user, 'industry', 'Teknologi');
 
         $this->actingAs($this->user)
@@ -82,7 +82,7 @@ class JobApiTest extends TestCase
 
     public function test_store_in_unapplied_stage_leaves_applied_date_empty(): void
     {
-        $status = $this->status('Belum Dilamar', StageKey::Unapplied);
+        $status = $this->makeStatus('Belum Dilamar', StageKey::Unapplied);
 
         $this->actingAs($this->user)
             ->postJson(route('jobs.store'), $this->payload($status))
@@ -100,9 +100,9 @@ class JobApiTest extends TestCase
 
     public function test_store_rejects_status_and_options_that_are_not_valid_for_the_user(): void
     {
-        $status = $this->status('Dilamar', StageKey::Applied);
+        $status = $this->makeStatus('Dilamar', StageKey::Applied);
         $other = User::factory()->create();
-        $foreignStatus = $this->status('Punya Orang', StageKey::Applied, $other);
+        $foreignStatus = $this->makeStatus('Punya Orang', StageKey::Applied, $other);
         $foreignOption = $this->option($other, 'industry', 'Orang Lain');
         $archived = $this->option($this->user, 'industry', 'Lama');
         $archived->delete();
@@ -127,7 +127,7 @@ class JobApiTest extends TestCase
 
     public function test_salary_and_link_rules(): void
     {
-        $status = $this->status('Dilamar', StageKey::Applied);
+        $status = $this->makeStatus('Dilamar', StageKey::Applied);
 
         $this->actingAs($this->user)
             ->postJson(route('jobs.store'), $this->payload($status, ['salary_min' => 8000000, 'salary_max' => 5000000]))
@@ -144,7 +144,7 @@ class JobApiTest extends TestCase
 
     public function test_title_is_limited_to_one_hundred_fifty_characters(): void
     {
-        $status = $this->status('Dilamar', StageKey::Applied);
+        $status = $this->makeStatus('Dilamar', StageKey::Applied);
 
         $this->actingAs($this->user)
             ->postJson(route('jobs.store'), $this->payload($status, ['title' => str_repeat('a', 151)]))
@@ -157,7 +157,7 @@ class JobApiTest extends TestCase
 
     public function test_update_changes_fields_but_never_owner_or_image(): void
     {
-        $job = $this->job($this->status('Dilamar', StageKey::Applied));
+        $job = $this->job($this->makeStatus('Dilamar', StageKey::Applied));
         $other = User::factory()->create();
 
         $this->actingAs($this->user)
@@ -172,8 +172,8 @@ class JobApiTest extends TestCase
 
     public function test_status_change_records_history_and_fills_applied_date(): void
     {
-        $from = $this->status('Belum Dilamar', StageKey::Unapplied);
-        $to = $this->status('Dilamar', StageKey::Applied);
+        $from = $this->makeStatus('Belum Dilamar', StageKey::Unapplied);
+        $to = $this->makeStatus('Dilamar', StageKey::Applied);
         $job = $this->job($from);
 
         $this->actingAs($this->user)
@@ -189,8 +189,8 @@ class JobApiTest extends TestCase
 
     public function test_explicit_applied_date_is_kept_on_status_change(): void
     {
-        $from = $this->status('Belum Dilamar', StageKey::Unapplied);
-        $to = $this->status('Dilamar', StageKey::Applied);
+        $from = $this->makeStatus('Belum Dilamar', StageKey::Unapplied);
+        $to = $this->makeStatus('Dilamar', StageKey::Applied);
         $job = $this->job($from);
 
         $this->actingAs($this->user)
@@ -201,8 +201,8 @@ class JobApiTest extends TestCase
 
     public function test_moving_to_cancelled_does_not_set_applied_date(): void
     {
-        $from = $this->status('Belum Dilamar', StageKey::Unapplied);
-        $to = $this->status('Tidak Jadi', StageKey::Cancelled);
+        $from = $this->makeStatus('Belum Dilamar', StageKey::Unapplied);
+        $to = $this->makeStatus('Tidak Jadi', StageKey::Cancelled);
         $job = $this->job($from);
 
         $this->actingAs($this->user)
@@ -213,7 +213,7 @@ class JobApiTest extends TestCase
 
     public function test_same_status_writes_no_history(): void
     {
-        $status = $this->status('Dilamar', StageKey::Applied);
+        $status = $this->makeStatus('Dilamar', StageKey::Applied);
         $job = $this->job($status);
 
         $this->actingAs($this->user)
@@ -225,7 +225,7 @@ class JobApiTest extends TestCase
 
     public function test_other_user_cannot_update_or_delete(): void
     {
-        $job = $this->job($this->status('Dilamar', StageKey::Applied));
+        $job = $this->job($this->makeStatus('Dilamar', StageKey::Applied));
         $stranger = User::factory()->create();
 
         $this->actingAs($stranger)
@@ -241,7 +241,7 @@ class JobApiTest extends TestCase
 
     public function test_destroy_soft_deletes_and_keeps_history(): void
     {
-        $status = $this->status('Dilamar', StageKey::Applied);
+        $status = $this->makeStatus('Dilamar', StageKey::Applied);
 
         $id = $this->actingAs($this->user)
             ->postJson(route('jobs.store'), $this->payload($status))
@@ -258,7 +258,7 @@ class JobApiTest extends TestCase
 
     public function test_deleted_job_is_not_found(): void
     {
-        $job = $this->job($this->status('Dilamar', StageKey::Applied));
+        $job = $this->job($this->makeStatus('Dilamar', StageKey::Applied));
         $job->delete();
 
         $this->actingAs($this->user)
