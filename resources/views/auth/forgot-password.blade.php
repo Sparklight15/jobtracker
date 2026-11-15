@@ -38,9 +38,16 @@
         <div class="ln-layout">
 
             <!-- Kiri: form reset password -->
-            <form class="ln-form" action="/forgot-password" method="POST">
+            <form class="ln-form" action="{{ route('password.email', absolute: false) }}" method="POST">
                 @csrf
                 <h2 class="ln-title-center" data-i18n="au_fp_h2">Reset password</h2>
+
+                {{-- Pesan sukses dari server (selalu sama, email terdaftar atau tidak).
+                     Gaya .success-msg-text ada di app.css. --}}
+                @if (session('status'))
+                    <p class="success-msg-text" role="status">
+                        {{ session('status') }}</p>
+                @endif
 
                 <div class="ln-group">
                     <label for="email" data-i18n="au_email">Email</label>
@@ -57,7 +64,8 @@
                 <button type="submit" class="ln-cta" data-i18n="au_fp_cta">Kirim link reset</button>
 
                 <p class="ln-foot" data-i18n="au_fp_foot">Belum masuk? Cek folder spam ya.</p>
-                <p class="ln-foot"><a class="ln-link" href="/login" data-i18n="au_back_login">Balik ke login</a></p>
+                <p class="ln-foot"><a class="ln-link" href="{{ route('login', absolute: false) }}"
+                        data-i18n="au_back_login">Balik ke login</a></p>
             </form>
 
             <!-- Kanan: branding + headline -->

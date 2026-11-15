@@ -38,9 +38,14 @@
         <div class="ln-layout">
 
             <!-- Kiri: form login -->
-            <form class="ln-form" action="/login" method="POST">
+            <form class="ln-form" action="{{ route('login.store', absolute: false) }}" method="POST">
                 @csrf
                 <h2 data-i18n="au_login_h2">Login</h2>
+
+                {{-- Pesan dari server, mis. setelah password berhasil diubah --}}
+                @if (session('status'))
+                    <p class="success-msg-text" role="status">{{ session('status') }}</p>
+                @endif
 
                 <div class="ln-group">
                     <div class="ln-field">
@@ -84,12 +89,12 @@
                     @enderror
                 </div>
 
-                <a class="ln-link ln-forgot" href="/forgot-password" data-i18n="au_login_forgot">Lupa password?</a>
+                <a class="ln-link ln-forgot" href="{{ route('password.request', absolute: false) }}" data-i18n="au_login_forgot">Lupa password?</a>
 
                 <button type="submit" class="ln-cta" data-i18n="au_login_cta">Sign in</button>
 
                 <p class="ln-foot">
-                    <span data-i18n="au_login_foot_a">kalau belum punya akun,</span> <a class="ln-link" href="/register"
+                    <span data-i18n="au_login_foot_a">kalau belum punya akun,</span> <a class="ln-link" href="{{ route('register', absolute: false) }}"
                         data-i18n="au_login_foot_b">daftar dulu aja</a>
                 </p>
             </form>

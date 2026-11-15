@@ -6,13 +6,14 @@
     Mode disimpan di localStorage ('saka_sidebar_collapsed') dan dikontrol oleh setupSidebar() di app.js.
     Sidebar ini PERMANEN: pindah halaman lewat PJAX (app.js) hanya mengganti isi halaman, sidebar tidak dibongkar.
     Syarat: @include sidebar ini di SEMUA halaman ber-sidebar dengan posisi/struktur layout yang sama.
-    Link yang harus reload penuh (mis. keluar): beri atribut data-pjax="off".
+    Keluar (logout) berupa form POST + CSRF, BUKAN link: jangan diubah jadi <a>.
+    Sidebar hanya dipakai di halaman yang sudah di balik middleware auth, jadi user selalu ada.
 
 --}}
 @php
     $sbUser = auth()->user();
-    $sbName = $sbUser->name ?? 'nadia';
-    $sbEmail = $sbUser->email ?? 'nadia@email.com';
+    $sbName = $sbUser->name;
+    $sbEmail = $sbUser->email;
     $sbInitial = strtoupper(mb_substr($sbName, 0, 1));
 
     // Ikon (stroke 2, 24x24)
@@ -97,13 +98,18 @@
                 <polyline points="9 18 15 12 9 6"></polyline>
             </svg>
         </a>
-        <a href="/login" class="sb-item sb-item--logout" data-pjax="off" data-tip="Keluar" data-i18n-tip="sb_logout"
-            data-i18n-aria="sb_logout" aria-label="Keluar">
-            <svg class="sb-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                aria-hidden="true">{!! $ico['logout'] !!}</svg>
-            <span class="sb-label sb-fade" data-i18n="sb_logout">Keluar</span>
-        </a>
+        {{-- Form POST biasa (bukan link) agar tidak dicegat PJAX dan terlindungi CSRF --}}
+        <form method="POST" action="{{ route('logout', absolute: false) }}" class="sb-logout-form"
+            data-pjax="off">
+            @csrf
+            <button type="submit" class="sb-item sb-item--logout" data-tip="Keluar" data-i18n-tip="sb_logout"
+                data-i18n-aria="sb_logout" aria-label="Keluar">
+                <svg class="sb-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">{!! $ico['logout'] !!}</svg>
+                <span class="sb-label sb-fade" data-i18n="sb_logout">Keluar</span>
+            </button>
+        </form>
     </div>
 </aside>
 <script>

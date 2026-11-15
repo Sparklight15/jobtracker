@@ -1,41 +1,58 @@
 <?php
 
+use App\Http\Controllers\Auth\ForgotPasswordController;
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\LogoutController;
+use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\Auth\ResetPasswordController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/login', function () {
-    return view('auth.login');
-})->name('login');
+Route::redirect('/', '/dashboard');
 
-Route::get('/register', function () {
-    return view('auth.register');
-})->name('register');
+// Area tamu: hanya bisa dibuka kalau belum login.
+Route::middleware('guest')->group(function () {
+    Route::get('/register', [RegisterController::class, 'create'])->name('register');
+    Route::post('/register', [RegisterController::class, 'store'])
+        ->middleware('throttle:10,1')
+        ->name('register.store');
 
-Route::get('/forgot-password', function () {
-    return view('auth.forgot-password');
-})->name('password.request');
+    // Batas percobaan login dijaga RateLimiter di LoginUserAction (per email + IP).
+    Route::get('/login', [LoginController::class, 'create'])->name('login');
+    Route::post('/login', [LoginController::class, 'store'])->name('login.store');
 
-// Halaman password baru (tujuan link di email reset).
-// {token?} dibuat opsional supaya halamannya bisa dibuka langsung untuk cek tampilan:
-//   /reset-password  atau  /reset-password/abc123?email=nama@email.com
-Route::get('/reset-password/{token?}', function () {
-    return view('auth.reset-password');
-})->name('password.reset');
+    Route::get('/forgot-password', [ForgotPasswordController::class, 'create'])->name('password.request');
+    Route::post('/forgot-password', [ForgotPasswordController::class, 'store'])
+        ->middleware('throttle:5,1')
+        ->name('password.email');
+
+    // Tujuan link di email reset. Untuk cek tampilan tanpa email, buka:
+    //   /reset-password/abc123?email=nama@email.com
+    Route::get('/reset-password/{token}', [ResetPasswordController::class, 'create'])->name('password.reset');
+    Route::post('/reset-password', [ResetPasswordController::class, 'store'])
+        ->middleware('throttle:5,1')
+        ->name('password.update');
+});
 
 // Halaman uji template pop up alert (hapus kalau sudah tidak dibutuhkan)
 Route::view('/alert-demo', 'alert-demo')->name('alert.demo');
-
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->name('dashboard');
 
 // Halaman Kanban sudah dipindah jadi tab di Data Master.
 // Redirect ini menjaga link/bookmark lama tetap jalan.
 Route::redirect('/kanban', '/master#kanban');
 
-Route::get('/master', function () {
-    return view('master');
-})->name('master');
+// Area pengguna: wajib login.
+Route::middleware('auth')->group(function () {
+    Route::post('/logout', LogoutController::class)->name('logout');
 
-Route::get('/profile', function () {
-    return view('profile');
-})->name('profile');
+    Route::get('/dashboard', function () {
+        return view('dashboard');
+    })->name('dashboard');
+
+    Route::get('/master', function () {
+        return view('master');
+    })->name('master');
+
+    Route::get('/profile', function () {
+        return view('profile');
+    })->name('profile');
+});

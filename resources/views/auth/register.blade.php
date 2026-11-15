@@ -38,7 +38,7 @@
         <div class="ln-layout">
 
             <!-- Kiri: form daftar -->
-            <form class="ln-form" action="/register" method="POST">
+            <form class="ln-form" action="{{ route('register.store', absolute: false) }}" method="POST">
                 @csrf
                 <h2 data-i18n="au_reg_h2">Daftar</h2>
 
@@ -117,7 +117,7 @@
                 <button type="submit" class="ln-cta" data-i18n="au_reg_cta">Daftar</button>
 
                 <p class="ln-foot">
-                    <span data-i18n="au_reg_foot_a">Udah punya akun?</span> <a class="ln-link" href="/login"
+                    <span data-i18n="au_reg_foot_a">Udah punya akun?</span> <a class="ln-link" href="{{ route('login', absolute: false) }}"
                         data-i18n="au_reg_foot_b">Login</a>
                 </p>
             </form>

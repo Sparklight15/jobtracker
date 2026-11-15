@@ -3747,6 +3747,9 @@ html.mt-page::-webkit-scrollbar { display: none; width: 0; height: 0; }
 .sb-ico { flex: none; transition: transform .28s var(--sb-spring); }
 .sb-item:hover .sb-ico { transform: scale(1.14); }
 .sb-item--logout:hover .sb-ico { transform: translateX(3px) scale(1.05); }
+/* Keluar berupa <button> di dalam form POST: ukurannya disamakan dengan item menu lain */
+.sb-logout-form { margin: 0; }
+.sb-logout-form .sb-item { width: 100%; }
 .sb-label {
     overflow: hidden; text-overflow: ellipsis; margin-left: 12px; max-width: 190px;
     transition: max-width var(--sb-dur) var(--sb-ease), margin-left var(--sb-dur) var(--sb-ease),
@@ -4005,6 +4008,9 @@ html[data-theme="dark"] {
 }
 .ln-field .password-toggle-btn:hover { color: var(--pink-accent); }
 .ln-group .error-msg-text { margin: 6px 4px 0; font-size: 12px; }
+
+/* Pesan sukses (mis. link reset terkirim, password berhasil diubah); warna ikut tema lewat --check-color */
+.success-msg-text { color: var(--check-color); font-size: 13px; font-weight: 500; line-height: 1.5; margin: 0 0 4px 0; }
 
 .ln-link { color: var(--link-color); text-decoration: none; }
 .ln-link:hover { text-decoration: underline; }
@@ -4605,4 +4611,9 @@ html:not(.saka-ready) .lg-stage {
         z-index: 1000;
         box-shadow: 0 0 0 100vmax rgba(20, 10, 40, .35), 12px 12px 32px rgba(0, 0, 0, .25);
     }
+}
+/* Sembunyikan ikon mata bawaan Edge, sudah ada tombol sendiri */
+input::-ms-reveal,
+input::-ms-clear {
+    display: none;
 }

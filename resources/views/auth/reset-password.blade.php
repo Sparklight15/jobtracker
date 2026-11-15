@@ -33,30 +33,23 @@
 
 <body>
 
-    @php
-        // Token & email datang dari link di email reset: /reset-password/{token}?email=...
-        // Sesuaikan dua baris ini kalau route/controller-mu mengirimnya dengan nama lain.
-        $resetToken = $token ?? request()->route('token');
-        $resetEmail = old('email', $email ?? request('email'));
-    @endphp
-
     {{-- .login-page-wrapper dipakai app.js untuk efek fade saat pindah halaman --}}
     <div class="login-page-wrapper ln-stage">
         <div class="ln-layout">
 
             <!-- Kiri: form password baru -->
-            <form class="ln-form" action="/reset-password" method="POST">
+            <form class="ln-form" action="{{ route('password.update', absolute: false) }}" method="POST">
                 @csrf
-                <input type="hidden" name="token" value="{{ $resetToken }}">
+                <input type="hidden" name="token" value="{{ $token }}">
                 {{-- Input tampilan di bawah berstatus disabled (tidak ikut terkirim), jadi email dikirim lewat hidden ini --}}
-                <input type="hidden" name="email" value="{{ $resetEmail }}">
+                <input type="hidden" name="email" value="{{ old('email', $email) }}">
 
                 <h2 data-i18n="au_rp_h2">Password baru</h2>
 
                 <div class="ln-group">
                     <label for="email" data-i18n="au_email">Email</label>
                     <div class="ln-field">
-                        <input id="email" class="input-field" type="email" value="{{ $resetEmail }}"
+                        <input id="email" class="input-field" type="email" value="{{ old('email', $email) }}"
                             autocomplete="email" disabled>
                     </div>
                     {{-- Laravel melaporkan token kadaluarsa/tidak valid lewat error 'email' --}}
@@ -71,7 +64,7 @@
                     <label for="password-input" data-i18n="au_rp_new">Password baru</label>
                     <div class="ln-field password-input-wrapper">
                         <input id="password-input" class="input-field" type="password" name="password"
-                            placeholder="••••••••" autocomplete="new-password" required>
+                            placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;" autocomplete="new-password" required>
                         <button type="button" id="toggle-password" class="password-toggle-btn" title="Lihat password"
                             data-i18n-title="au_show_pass" data-i18n-aria="au_show_pass" aria-label="Lihat password">
                             <svg class="eye-closed" xmlns="http://www.w3.org/2000/svg" width="18" height="18"
@@ -99,7 +92,7 @@
                     <label for="password-confirm-input" data-i18n="au_rp_confirm">Konfirmasi password baru</label>
                     <div class="ln-field password-input-wrapper">
                         <input id="password-confirm-input" class="input-field" type="password"
-                            name="password_confirmation" placeholder="••••••••" autocomplete="new-password" required>
+                            name="password_confirmation" placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;" autocomplete="new-password" required>
                         <button type="button" id="toggle-password-confirm" class="password-toggle-btn"
                             title="Lihat password" data-i18n-title="au_show_pass" data-i18n-aria="au_show_pass"
                             aria-label="Lihat password">
@@ -127,7 +120,7 @@
 
                 <button type="submit" class="ln-cta" data-i18n="au_rp_cta">Simpan password baru</button>
 
-                <p class="ln-foot"><a class="ln-link" href="/login" data-i18n="au_back_login">Balik ke login</a>
+                <p class="ln-foot"><a class="ln-link" href="{{ route('login', absolute: false) }}" data-i18n="au_back_login">Balik ke login</a>
                 </p>
             </form>
 
