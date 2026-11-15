@@ -7,10 +7,10 @@
 
   <p>
     <a href="URL_WEBSITE_KAMU_DISINI" target="_blank">
-      <img src="https://img.shields.io/badge/Live_Demo-Visit_Website-blue?style=for-the-badge" alt="Live Demo">
+      <img src="https://img.shields.io/badge/VISIT_WEBSITE-007EC6?style=for-the-badge&logo=google-chrome&logoColor=white" alt="Visit Website">
     </a>
     <a href="URL_VIDEO_YOUTUBE_DISINI" target="_blank">
-      <img src="https://img.shields.io/badge/Video_Demo-Watch_on_YouTube-red?style=for-the-badge" alt="Video Demo">
+      <img src="https://img.shields.io/badge/WATCH_ON_YOUTUBE-E53935?style=for-the-badge&logo=youtube&logoColor=white" alt="Watch on YouTube">
     </a>
   </p>
 
@@ -20,14 +20,14 @@
 ---
 
 ## 1. Tentang SAKA
-**SAKA (Saya Akan Kerja)** adalah asisten pengelola lamaran kerja cerdas yang dirancang untuk merapikan dan mempermudah proses melamar kerja. 
+Pencari kerja sering kali menghabiskan terlalu banyak waktu hanya untuk menyalin dan memasukkan data lowongan satu per satu, hingga akhirnya merasa pusing dan kewalahan saat melacak banyaknya lamaran yang sedang berjalan. 
 
-Cukup upload poster atau screenshot lowongan pekerjaan, fitur **AI/Machine Learning** SAKA akan secara otomatis membaca, mengekstrak, dan merapikan informasinya langsung ke papan Kanban pribadimu. Kamu tidak perlu input data satu-satu lagi, biar SAKA yang urus dan kamu tinggal fokus melamar.
+**SAKA (Saya Akan Kerja)** hadir sebagai asisten pengelola lamaran kerja cerdas yang dirancang untuk merapikan dan mempermudah proses melamar kerja. Cukup upload poster atau screenshot lowongan pekerjaan, fitur AI/Machine Learning SAKA akan secara otomatis membaca, mengekstrak, dan merapikan informasinya langsung ke papan Kanban pribadimu. Kamu tidak perlu input data satu-satu lagi, biar SAKA yang urus dan kamu tinggal fokus melamar.
 
 ---
 
 ## 2. Fitur Unggulan
-* **AI/ML Job Extractor:** Unggah poster atau screenshot loker, sistem akan otomatis membaca dan merapikan informasi penting (posisi, perusahaan, gaji, syarat, dll.) tanpa input manual.
+* **AI/ML Job Extractor:** Unggah poster atau screenshot loker, sistem akan otomatis membaca dan merapikan informasi penting (posisi, perusahaan, gaji, syarat, dll.) tanpa input detail loker satu per satu.
 * **Kanban Board Interaktif:** Pantau tahapan lamaran kerja secara visual, mulai dari tahap lamaran dikirim hingga diterima atau ditolak.
 * **Dashboard & Statistik:** Analisis tren lamaran, tingkat respon (response rate), dan pengingat deadline terdekat secara real-time.
 * **Responsive & Modern UI:** Antarmuka yang bersih, cepat, dan nyaman diakses dari berbagai perangkat.
@@ -66,6 +66,11 @@ Project ini dibangun menggunakan teknologi modern pilihan standar industri untuk
 Rancangan antarmuka dan Design System aplikasi ini didokumentasikan secara terstruktur untuk menjaga konsistensi produk:
 * **Mockup & Wireframe:** [`docs/mockup`](https://github.com/Sparklight15/jobtracker/blob/main/docs/mockup)
 * **Design Elements:** Menggunakan palet warna yang ramah mata, tipografi modern, dan kustom UI Kit.
+
+---
+
+## 6. Penutup
+Jobtracker dibuat untuk membantu pencari kerja mengelola lamaran dengan lebih tenang, terarah, dan efisien. Masukan dan saran sangat diterima untuk pengembangan SAKA ke depannya.
 
 ---
 
