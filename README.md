@@ -24,8 +24,8 @@
 | No | Fitur Utama | Deskripsi | Visual / Preview |
 | :-: | :--- | :--- | :--- |
 | 1 | **AI/ML Job Extractor** | Unggah poster atau *screenshot* loker, sistem akan otomatis membaca dan merapikan informasi penting (posisi, perusahaan, gaji, syarat, dll.) tanpa input detail loker satu per satu. | Coming Soon |
-| 2 | **Kanban Board Interaktif** | Pantau tahapan lamaran kerja secara visual, mulai dari tahap lamaran dikirim hingga diterima atau ditolak. | ![Kanban Light](jobtracker/docs/mockup/Light%20-%20Data%20Master/Kanban/Kanban%20Light.png) |
-| 3 | **Dashboard & Statistik** | Analisis tren lamaran, tingkat respon (*response rate*), dan pengingat *deadline* terdekat secara *real-time*. | ![Dashboard](jobtracker/docs/mockup/Light%20-%20Dashboard/Dashboard.png) |
+| 2 | **Kanban Board Interaktif** | Pantau tahapan lamaran kerja secara visual, mulai dari tahap lamaran dikirim hingga diterima atau ditolak. | ![Kanban Light](https://raw.githubusercontent.com/Sparklight15/jobtracker/main/docs/mockup/Light%20-%20Data%20Master/Kanban/Kanban%20Light.png) |
+| 3 | **Dashboard & Statistik** | Analisis tren lamaran, tingkat respon (*response rate*), dan pengingat *deadline* terdekat secara *real-time*. | ![Dashboard](https://raw.githubusercontent.com/Sparklight15/jobtracker/main/docs/mockup/Light%20-%20Dashboard/Dashboard.png) |
 | 4 | **Responsive & Modern UI** | Antarmuka yang nyaman diakses dari berbagai perangkat. | Coming Soon |
 
 ---
