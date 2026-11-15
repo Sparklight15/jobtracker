@@ -3906,7 +3906,7 @@ html.pjax-busy { cursor: progress; }
     transition: box-shadow .2s ease, filter .2s ease;
 }
 .avatar-edit:hover .avatar-edit-face { box-shadow: 0 0 0 4px color-mix(in srgb, var(--pink-accent) 28%, transparent); filter: brightness(.94); }
-.avatar-edit-face.has-photo { font-size: 0; }
+.avatar-edit-face.has-photo { background-image: var(--avatar-url); background-size: cover; background-position: center; color: transparent; font-size: 0; }
 .avatar-edit-badge {
     position: absolute; right: -2px; bottom: -2px; width: 24px; height: 24px; border-radius: 50%;
     display: grid; place-items: center;
