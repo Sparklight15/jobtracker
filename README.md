@@ -21,12 +21,12 @@
 
 ## 2. Fitur Unggulan
 
-| No | Fitur Utama | Deskripsi |
-| :-: | :--- | :--- |
-| 1 | **AI/ML Job Extractor** | Unggah poster atau *screenshot* loker, sistem akan otomatis membaca dan merapikan informasi penting (posisi, perusahaan, gaji, syarat, dll.) tanpa input detail loker satu per satu. |
-| 2 | **Kanban Board Interaktif** | Pantau tahapan lamaran kerja secara visual, mulai dari tahap lamaran dikirim hingga diterima atau ditolak. |
-| 3 | **Dashboard & Statistik** | Analisis tren lamaran, tingkat respon (*response rate*), dan pengingat *deadline* terdekat secara *real-time*. |
-| 4 | **Responsive & Modern UI** | Antarmuka yang nyaman diakses dari berbagai perangkat. |
+| No | Fitur Utama | Deskripsi | Visual / Preview |
+| :-: | :--- | :--- | :--- |
+| 1 | **AI/ML Job Extractor** | Unggah poster atau *screenshot* loker, sistem akan otomatis membaca dan merapikan informasi penting (posisi, perusahaan, gaji, syarat, dll.) tanpa input detail loker satu per satu. | Coming Soon |
+| 2 | **Kanban Board Interaktif** | Pantau tahapan lamaran kerja secara visual, mulai dari tahap lamaran dikirim hingga diterima atau ditolak. | `jobtracker/docs/mockup/Light - Data Master/Kanban/Kanban Light.png` |
+| 3 | **Dashboard & Statistik** | Analisis tren lamaran, tingkat respon (*response rate*), dan pengingat *deadline* terdekat secara *real-time*. | `jobtracker/docs/mockup/Light - Dashboard/Dashboard.png` |
+| 4 | **Responsive & Modern UI** | Antarmuka yang nyaman diakses dari berbagai perangkat. | Coming Soon |
 
 ---
 
