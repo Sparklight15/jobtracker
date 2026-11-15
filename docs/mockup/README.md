@@ -1,4 +1,4 @@
-<div align="center">
+<div align="left">
 
 # Design Guidelines & Mockup Gallery
 
