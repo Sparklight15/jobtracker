@@ -21,12 +21,12 @@
 
 ## 2. Fitur Unggulan
 
-| No | Fitur Utama | Deskripsi | Visual / Preview |
-| :-: | :--- | :--- | :--- |
-| 1 | **AI/ML Job Extractor** | Unggah poster atau *screenshot* loker, sistem akan otomatis membaca dan merapikan informasi penting (posisi, perusahaan, gaji, syarat, dll.) tanpa input detail loker satu per satu. | Coming Soon |
-| 2 | **Kanban Board Interaktif** | Pantau tahapan lamaran kerja secara visual, mulai dari tahap lamaran dikirim hingga diterima atau ditolak. | <img src="https://raw.githubusercontent.com/Sparklight15/jobtracker/main/docs/mockup/Light%20-%20Data%20Master/Kanban/Kanban%20Light.png" width="200"> |
-| 3 | **Dashboard & Statistik** | Analisis tren lamaran, tingkat respon (*response rate*), dan pengingat *deadline* terdekat secara *real-time*. | <img src="https://raw.githubusercontent.com/Sparklight15/jobtracker/main/docs/mockup/Light%20-%20Dashboard/Dashboard.png" width="200"> |
-| 4 | **Responsive & Modern UI** | Antarmuka yang nyaman diakses dari berbagai perangkat. | Coming Soon |
+| No | Fitur Utama | Deskripsi & Preview |
+| :-: | :--- | :--- |
+| 1 | **AI/ML Job Extractor** | Unggah poster atau *screenshot* loker, sistem akan otomatis membaca dan merapikan informasi penting (posisi, perusahaan, gaji, syarat, dll.) tanpa input detail loker satu per satu.<br><br>*(Preview: Coming Soon)* |
+| 2 | **Kanban Board Interaktif** | Pantau tahapan lamaran kerja secara visual, mulai dari tahap lamaran dikirim hingga diterima atau ditolak.<br><br><img src="docs/mockup/Light%20-%20Data%20Master/Kanban/Kanban%20Light.png" width="100%" alt="Kanban Light"> |
+| 3 | **Dashboard & Statistik** | Analisis tren lamaran, tingkat respon (*response rate*), dan pengingat *deadline* terdekat secara *real-time*.<br><br><img src="docs/mockup/Light%20-%20Dashboard/Dashboard.png" width="100%" alt="Dashboard"> |
+| 4 | **Responsive & Modern UI** | Antarmuka yang nyaman diakses dari berbagai perangkat.<br><br>*(Preview: Coming Soon)* |
 
 ---
 
