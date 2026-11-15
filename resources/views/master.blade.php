@@ -356,15 +356,17 @@
                                 <th data-i18n="mt_th_sentto">Lamaran Dikirim Ke</th>
                                 <th data-i18n="lbl_status">Status Lamaran</th>
                                 <th data-i18n="lbl_prio">Skala Prioritas</th>
+                                <th data-i18n="kb_filter_loc">Lokasi</th>
                                 <th class="mt-sr" data-i18n="mt_th_action">Aksi</th>
                             </tr>
                         </thead>
                         <tbody id="mt-opsi-body">
+                            @include('master.option-rows')
                             <tr id="mt-opsi-addrow" class="mt-addrow" tabindex="0" role="button"
                                 aria-label="Tambah opsi baru" data-i18n-aria="mt_aria_addopt">
                                 <td class="mt-sl mt-no mt-add">
                                     +</td>
-                                <td colspan="7" class="mt-add-hint">Klik untuk menambah opsi baru...</td>
+                                <td colspan="8" class="mt-add-hint" data-i18n="mt_add_option_hint">Klik untuk menambah opsi baru...</td>
                                 <td class="mt-sr">
                                     <button type="button" class="mt-addbtn" tabindex="-1"
                                         aria-hidden="true">+</button>
@@ -914,7 +916,7 @@
             const optionsFor = (idx) => {
                 const out = [];
                 document.querySelectorAll('#tab-content-opsi tbody tr').forEach(tr => {
-                    if (tr.children.length < 9) return; // lewati baris "+ tambah opsi"
+                    if (tr.children.length < 10) return; // lewati baris "+ tambah opsi"
                     const v = (tr.children[idx].textContent || '').trim();
                     if (v && !out.includes(v)) out.push(v);
                 });
@@ -1352,7 +1354,7 @@
                 if (!oTable || !oBody || !oAdd) return;
                 const oWrap = oTable.closest('.mt-wrap');
                 const oHeads = Array.from(oTable.querySelectorAll('thead th')).map(th => th.textContent.trim());
-                const N = 7; // kolom opsi (di luar No & Aksi)
+                const N = 8; // kolom opsi (di luar No & Aksi)
 
                 const oNew = document.createElement('tr');
                 oNew.className = 'mt-newrow';
