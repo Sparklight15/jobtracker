@@ -319,101 +319,7 @@
                                 <th class="mt-sr" data-head="Hapus" data-i18n="mt_th_delete">Hapus</th>
                             </tr>
                         </thead>
-                        <tbody id="mt-data-body">
-                            <tr>
-                                <td class="mt-sl mt-no">
-                                    1</td>
-                                <td>01 Okt 2026</td>
-                                <td><b>Marketing Intern</b></td>
-                                <td>PT Besok Sukses Money Maker</td>
-                                <td>Retail & E-commerce</td>
-                                <td>Bandung</td>
-                                <td>WFO/On-Site</td>
-                                <td>Magang</td>
-                                <td class="num">Rp 4.000.000</td>
-                                <td class="num">Rp 7.500.000</td>
-                                <td>LinkedIn</td>
-                                <td class="mt-link">linkedin.com/jobs/1000</td>
-                                <td>10 Nov 2026</td>
-                                <td>-</td>
-                                <td>Email HR</td>
-                                <td><span class="status-badge"
-                                        style="background:var(--pill-bg); color:var(--text-muted);">○ Belum
-                                        Dilamar</span></td>
-                                <td><span class="status-badge badge-high">Tinggi</span></td>
-                                <td class="c"><input type="checkbox" checked class="mt-check"
-                                        aria-label="centang" data-i18n-aria="mt_aria_check"></td>
-                                <td class="c"><input type="checkbox" class="mt-check" aria-label="centang"
-                                        data-i18n-aria="mt_aria_check">
-                                </td>
-                                <td class="c"><input type="checkbox" checked class="mt-check"
-                                        aria-label="centang" data-i18n-aria="mt_aria_check"></td>
-                                <td class="c"><input type="checkbox" checked class="mt-check"
-                                        aria-label="centang" data-i18n-aria="mt_aria_check"></td>
-                                <td>Rina Hartono</td>
-                                <td>rina@pt.id</td>
-                                <td class="mt-note">Syarat tambahan:
-                                    maks. usia 27, S1 semua jurusan</td>
-                                <td><span class="mt-thumb">▦</span>
-                                </td>
-                                <td class="mt-sr">
-                                    <button type="button" class="mt-del" aria-label="Hapus baris"
-                                        data-i18n-aria="mt_aria_delrow">
-                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
-                                            stroke="var(--error-color)" stroke-width="2" stroke-linecap="round"
-                                            stroke-linejoin="round">
-                                            <path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"></path>
-                                        </svg>
-                                    </button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="mt-sl mt-no">
-                                    2</td>
-                                <td>02 Okt 2026</td>
-                                <td><b>Staff Admin</b></td>
-                                <td>CV Pasti Diterima Abadi</td>
-                                <td>Konsultan</td>
-                                <td>Jakarta</td>
-                                <td>Hybrid</td>
-                                <td>Full-time</td>
-                                <td class="num">Rp 6.000.000</td>
-                                <td class="num">Rp 9.500.000</td>
-                                <td>JobStreet</td>
-                                <td class="mt-link">jobstreet.com/jobs/1001</td>
-                                <td>11 Nov 2026</td>
-                                <td>-</td>
-                                <td>Portal karir</td>
-                                <td><span class="status-badge badge-dilamar">➤ Dilamar</span></td>
-                                <td><span class="status-badge badge-med">Sedang</span></td>
-                                <td class="c"><input type="checkbox" checked class="mt-check"
-                                        aria-label="centang" data-i18n-aria="mt_aria_check"></td>
-                                <td class="c"><input type="checkbox" checked class="mt-check"
-                                        aria-label="centang" data-i18n-aria="mt_aria_check"></td>
-                                <td class="c"><input type="checkbox" class="mt-check" aria-label="centang"
-                                        data-i18n-aria="mt_aria_check">
-                                </td>
-                                <td class="c"><input type="checkbox" class="mt-check" aria-label="centang"
-                                        data-i18n-aria="mt_aria_check">
-                                </td>
-                                <td>Rina Hartono</td>
-                                <td>rina@cv.id</td>
-                                <td class="mt-note">Syarat tambahan:
-                                    maks. usia 27, S1 semua jurusan</td>
-                                <td><span class="mt-thumb">▦</span>
-                                </td>
-                                <td class="mt-sr">
-                                    <button type="button" class="mt-del" aria-label="Hapus baris"
-                                        data-i18n-aria="mt_aria_delrow">
-                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
-                                            stroke="var(--error-color)" stroke-width="2" stroke-linecap="round"
-                                            stroke-linejoin="round">
-                                            <path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"></path>
-                                        </svg>
-                                    </button>
-                                </td>
-                            </tr>
-                        </tbody>
+                        <tbody id="mt-data-body"></tbody>
                     </table>
                 </div>
 
@@ -454,174 +360,6 @@
                             </tr>
                         </thead>
                         <tbody id="mt-opsi-body">
-                            <tr>
-                                <td class="mt-sl mt-no">
-                                    1</td>
-                                <td contenteditable="true">Retail & E-commerce</td>
-                                <td contenteditable="true">WFO/On-Site</td>
-                                <td contenteditable="true">Magang</td>
-                                <td contenteditable="true">LinkedIn</td>
-                                <td contenteditable="true">Email HR</td>
-                                <td contenteditable="true">○ Belum Dilamar</td>
-                                <td contenteditable="true">Tinggi</td>
-                                <td class="mt-sr">
-                                    <button type="button" class="mt-del" aria-label="Hapus baris"
-                                        data-i18n-aria="mt_aria_delrow">
-                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
-                                            stroke="var(--error-color)" stroke-width="2" stroke-linecap="round"
-                                            stroke-linejoin="round">
-                                            <path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"></path>
-                                        </svg>
-                                    </button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="mt-sl mt-no">
-                                    2</td>
-                                <td contenteditable="true">Konsultan</td>
-                                <td contenteditable="true">Hybrid</td>
-                                <td contenteditable="true">Full-time</td>
-                                <td contenteditable="true">JobStreet</td>
-                                <td contenteditable="true">Portal Karir</td>
-                                <td contenteditable="true">➤ Dilamar</td>
-                                <td contenteditable="true">Sedang</td>
-                                <td class="mt-sr">
-                                    <button type="button" class="mt-del" aria-label="Hapus baris"
-                                        data-i18n-aria="mt_aria_delrow">
-                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
-                                            stroke="var(--error-color)" stroke-width="2" stroke-linecap="round"
-                                            stroke-linejoin="round">
-                                            <path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"></path>
-                                        </svg>
-                                    </button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="mt-sl mt-no">
-                                    3</td>
-                                <td contenteditable="true">Teknologi</td>
-                                <td contenteditable="true">WFH/Remote</td>
-                                <td contenteditable="true">Kontrak</td>
-                                <td contenteditable="true">Glints</td>
-                                <td contenteditable="true">WhatsApp</td>
-                                <td contenteditable="true">Screening</td>
-                                <td contenteditable="true">Rendah</td>
-                                <td class="mt-sr">
-                                    <button type="button" class="mt-del" aria-label="Hapus baris"
-                                        data-i18n-aria="mt_aria_delrow">
-                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
-                                            stroke="var(--error-color)" stroke-width="2" stroke-linecap="round"
-                                            stroke-linejoin="round">
-                                            <path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"></path>
-                                        </svg>
-                                    </button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="mt-sl mt-no">
-                                    4</td>
-                                <td contenteditable="true">Perbankan & Keuangan</td>
-                                <td contenteditable="true"></td>
-                                <td contenteditable="true">Freelance</td>
-                                <td contenteditable="true">Kalibrr</td>
-                                <td contenteditable="true">Website Perusahaan</td>
-                                <td contenteditable="true">Interview</td>
-                                <td contenteditable="true"></td>
-                                <td class="mt-sr">
-                                    <button type="button" class="mt-del" aria-label="Hapus baris"
-                                        data-i18n-aria="mt_aria_delrow">
-                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
-                                            stroke="var(--error-color)" stroke-width="2" stroke-linecap="round"
-                                            stroke-linejoin="round">
-                                            <path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"></path>
-                                        </svg>
-                                    </button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="mt-sl mt-no">
-                                    5</td>
-                                <td contenteditable="true">Pendidikan</td>
-                                <td contenteditable="true"></td>
-                                <td contenteditable="true">Part-time</td>
-                                <td contenteditable="true">Instagram</td>
-                                <td contenteditable="true"></td>
-                                <td contenteditable="true">Offering</td>
-                                <td contenteditable="true"></td>
-                                <td class="mt-sr">
-                                    <button type="button" class="mt-del" aria-label="Hapus baris"
-                                        data-i18n-aria="mt_aria_delrow">
-                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
-                                            stroke="var(--error-color)" stroke-width="2" stroke-linecap="round"
-                                            stroke-linejoin="round">
-                                            <path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"></path>
-                                        </svg>
-                                    </button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="mt-sl mt-no">
-                                    6</td>
-                                <td contenteditable="true">Kesehatan</td>
-                                <td contenteditable="true"></td>
-                                <td contenteditable="true"></td>
-                                <td contenteditable="true">WA Grup</td>
-                                <td contenteditable="true"></td>
-                                <td contenteditable="true">Diterima</td>
-                                <td contenteditable="true"></td>
-                                <td class="mt-sr">
-                                    <button type="button" class="mt-del" aria-label="Hapus baris"
-                                        data-i18n-aria="mt_aria_delrow">
-                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
-                                            stroke="var(--error-color)" stroke-width="2" stroke-linecap="round"
-                                            stroke-linejoin="round">
-                                            <path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"></path>
-                                        </svg>
-                                    </button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="mt-sl mt-no">
-                                    7</td>
-                                <td contenteditable="true">Manufaktur</td>
-                                <td contenteditable="true"></td>
-                                <td contenteditable="true"></td>
-                                <td contenteditable="true"></td>
-                                <td contenteditable="true"></td>
-                                <td contenteditable="true">Tidak Jadi</td>
-                                <td contenteditable="true"></td>
-                                <td class="mt-sr">
-                                    <button type="button" class="mt-del" aria-label="Hapus baris"
-                                        data-i18n-aria="mt_aria_delrow">
-                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
-                                            stroke="var(--error-color)" stroke-width="2" stroke-linecap="round"
-                                            stroke-linejoin="round">
-                                            <path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"></path>
-                                        </svg>
-                                    </button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="mt-sl mt-no">
-                                    8</td>
-                                <td contenteditable="true">Media & Kreatif</td>
-                                <td contenteditable="true"></td>
-                                <td contenteditable="true"></td>
-                                <td contenteditable="true"></td>
-                                <td contenteditable="true"></td>
-                                <td contenteditable="true">Ditolak</td>
-                                <td contenteditable="true"></td>
-                                <td class="mt-sr">
-                                    <button type="button" class="mt-del" aria-label="Hapus baris"
-                                        data-i18n-aria="mt_aria_delrow">
-                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
-                                            stroke="var(--error-color)" stroke-width="2" stroke-linecap="round"
-                                            stroke-linejoin="round">
-                                            <path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"></path>
-                                        </svg>
-                                    </button>
-                                </td>
-                            </tr>
                             <tr id="mt-opsi-addrow" class="mt-addrow" tabindex="0" role="button"
                                 aria-label="Tambah opsi baru" data-i18n-aria="mt_aria_addopt">
                                 <td class="mt-sl mt-no mt-add">
@@ -646,26 +384,7 @@
                     <div class="kanban-col">
                         <div class="kanban-col-header">
                             <span class="card-label" data-i18n="col_unapplied">BELUM DILAMAR</span>
-                            <span class="kanban-count-badge">3</span>
-                        </div>
-                        <div class="kanban-card">
-                            <b style="font-size:15px; color:var(--text-main);">PT Maju Digital</b>
-                            <div class="card-subtext" style="margin:2px 0 10px 0;" data-i18n="pos_ui">UI Designer
-                            </div>
-                            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                                <span class="kanban-pill" data-i18n="loc_bandung">Bandung</span> <span
-                                    class="kanban-pill">LinkedIn</span>
-                            </div>
-                        </div>
-                        <div class="kanban-card">
-                            <b style="font-size:15px; color:var(--text-main);">Studio Kopi</b>
-                            <div class="card-subtext" style="margin:2px 0 10px 0;" data-i18n="pos_writer">Content
-                                Writer
-                            </div>
-                            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                                <span class="kanban-pill" data-i18n="loc_remote">Remote</span> <span
-                                    class="kanban-pill">Instagram</span>
-                            </div>
+                            <span class="kanban-count-badge">0</span>
                         </div>
                     </div>
 
@@ -673,16 +392,7 @@
                     <div class="kanban-col">
                         <div class="kanban-col-header">
                             <span class="card-label" data-i18n="col_applied">DILAMAR</span>
-                            <span class="kanban-count-badge">5</span>
-                        </div>
-                        <div class="kanban-card">
-                            <b style="font-size:15px; color:var(--text-main);">Nusa Tech</b>
-                            <div class="card-subtext" style="margin:2px 0 10px 0;" data-i18n="pos_fe">Frontend Dev
-                            </div>
-                            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                                <span class="kanban-pill" data-i18n="loc_jakarta">Jakarta</span> <span
-                                    class="kanban-pill" data-i18n="dl_nov">Deadline 8 Nov</span>
-                            </div>
+                            <span class="kanban-count-badge">0</span>
                         </div>
                     </div>
 
@@ -690,17 +400,7 @@
                     <div class="kanban-col">
                         <div class="kanban-col-header">
                             <span class="card-label" data-i18n="col_screening">SCREENING</span>
-                            <span class="kanban-count-badge">2</span>
-                        </div>
-                        <div class="kanban-card">
-                            <b style="font-size:15px; color:var(--text-main);">Kreasi Co</b>
-                            <div class="card-subtext" style="margin:2px 0 10px 0;" data-i18n="pos_intern">Product
-                                Intern
-                            </div>
-                            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                                <span class="kanban-pill" data-i18n="loc_bandung">Bandung</span> <span
-                                    class="kanban-pill" data-i18n="portal_career">Situs karier</span>
-                            </div>
+                            <span class="kanban-count-badge">0</span>
                         </div>
                     </div>
 
@@ -708,16 +408,7 @@
                     <div class="kanban-col">
                         <div class="kanban-col-header">
                             <span class="card-label" data-i18n="col_interview">INTERVIEW</span>
-                            <span class="kanban-count-badge">3</span>
-                        </div>
-                        <div class="kanban-card">
-                            <b style="font-size:15px; color:var(--text-main);">Warna Labs</b>
-                            <div class="card-subtext" style="margin:2px 0 10px 0;" data-i18n="pos_ux">UX Researcher
-                            </div>
-                            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                                <span class="kanban-pill" data-i18n="loc_remote">Remote</span> <span
-                                    class="kanban-pill">WA grup</span>
-                            </div>
+                            <span class="kanban-count-badge">0</span>
                         </div>
                     </div>
 
@@ -725,16 +416,7 @@
                     <div class="kanban-col">
                         <div class="kanban-col-header">
                             <span class="card-label" data-i18n="col_offering">OFFERING</span>
-                            <span class="kanban-count-badge">1</span>
-                        </div>
-                        <div class="kanban-card">
-                            <b style="font-size:15px; color:var(--text-main);">Langit Media</b>
-                            <div class="card-subtext" style="margin:2px 0 10px 0;" data-i18n="pos_designer">Designer
-                            </div>
-                            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                                <span class="kanban-pill" data-i18n="loc_jakarta">Jakarta</span> <span
-                                    class="kanban-pill">LinkedIn</span>
-                            </div>
+                            <span class="kanban-count-badge">0</span>
                         </div>
                     </div>
 
@@ -742,7 +424,7 @@
                     <div class="kanban-col">
                         <div class="kanban-col-header">
                             <span class="card-label" data-i18n="col_accepted">DITERIMA</span>
-                            <span class="kanban-count-badge">2</span>
+                            <span class="kanban-count-badge">0</span>
                         </div>
                     </div>
 
@@ -750,7 +432,7 @@
                     <div class="kanban-col">
                         <div class="kanban-col-header">
                             <span class="card-label" data-i18n="col_cancelled">TIDAK JADI</span>
-                            <span class="kanban-count-badge">1</span>
+                            <span class="kanban-count-badge">0</span>
                         </div>
                     </div>
 
@@ -758,7 +440,7 @@
                     <div class="kanban-col">
                         <div class="kanban-col-header">
                             <span class="card-label" data-i18n="col_rejected">DITOLAK</span>
-                            <span class="kanban-count-badge">4</span>
+                            <span class="kanban-count-badge">0</span>
                         </div>
                     </div>
 
@@ -1772,105 +1454,6 @@
             })();
 
 
-            /* ================================================================
-               DATA DUMMY: 50 loker contoh supaya tabel & papan Kanban terlihat penuh.
-               HAPUS blok ini (sampai penanda "AKHIR DATA DUMMY") kalau sudah pakai data asli.
-               ================================================================ */
-            (function seedDummy() {
-                const COMPANIES = ['PT Maju Digital', 'Studio Kopi', 'Nusa Tech', 'Garuda Kreasi',
-                    'Bandung Kreatif Studio',
-                    'PT Sinar Mandiri', 'Kopi Senja Group', 'Lintas Data Indonesia', 'Bhumi Hijau Energi',
-                    'Teras Finansial',
-                    'Cakrawala Media', 'Medika Prima', 'Warung Digital', 'Pustaka Edu', 'Tirta Logistik',
-                    'Aksara Studio', 'Jaya Manufaktur', 'Karya Anak Bangsa', 'Sentra Retail',
-                    'Wira Konsultan',
-                    'Pelita Bank Digital', 'Rasa Nusantara', 'Ombak Interaktif', 'Langit Biru Travel',
-                    'Sigma Analytics'
-                ];
-                const TITLES = ['UI/UX Designer', 'Content Writer', 'Frontend Developer', 'Marketing Intern',
-                    'Data Analyst',
-                    'Graphic Designer', 'Social Media Specialist', 'Backend Developer', 'Product Intern',
-                    'HR Staff',
-                    'Business Analyst', 'Video Editor', 'Digital Marketing', 'QA Engineer',
-                    'Project Coordinator',
-                    'Customer Success', 'Copywriter', 'Mobile Developer', 'Finance Staff',
-                    'Admin Operasional'
-                ];
-                const INDUSTRY = ['Teknologi', 'Retail & E-commerce', 'Konsultan', 'Perbankan & Keuangan',
-                    'Pendidikan',
-                    'Kesehatan', 'Manufaktur', 'Media & Kreatif'
-                ];
-                const LOCS = ['Bandung', 'Jakarta', 'Remote', 'Surabaya', 'Yogyakarta', 'Bekasi', 'Tangerang'];
-                const WORK = ['WFO/On-Site', 'Hybrid', 'WFH/Remote'];
-                const CONTRACT = ['Magang', 'Full-time', 'Kontrak', 'Freelance', 'Part-time'];
-                const SOURCE = ['LinkedIn', 'JobStreet', 'Instagram', 'WA Grup', 'Glints', 'Kalibrr'];
-                const SENT = ['Email HR', 'Portal Karir', 'WhatsApp', 'Website Perusahaan'];
-                const PRIO = ['Tinggi', 'Sedang', 'Rendah'];
-                const RECRUITER = ['Rina Lestari', 'Dimas Pratama', 'Sari Wulandari', 'Bagas Nugroho',
-                    'Intan Permata'
-                ];
-                const NOTES = ['Cek portofolio dulu', 'Follow up minggu depan', 'Referensi dari teman',
-                    'Gaji bisa nego',
-                    'Perlu tes online', '', ''
-                ];
-                // 50 status: kolom kanban terisi tidak merata (supaya ada yang panjang, ada yang pendek)
-                const STATUS = [].concat(
-                    Array(14).fill('○ Belum Dilamar'), Array(12).fill('➤ Dilamar'), Array(8).fill(
-                        'Screening'),
-                    Array(6).fill('Interview'), Array(3).fill('Offering'), Array(2).fill('Diterima'),
-                    Array(2).fill('Tidak Jadi'), Array(3).fill('Ditolak'));
-                const iso = (dt) =>
-                    `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
-                const addDays = (base, n) => {
-                    const x = new Date(base);
-                    x.setDate(x.getDate() + n);
-                    return x;
-                };
-                const base = new Date(2026, 8, 15); // 15 Sep 2026
-
-                for (let i = 0; i < 50; i++) {
-                    const status = STATUS[(i * 7) % 50]; // acak-tapi-tetap (deterministik)
-                    const found = addDays(base, Math.floor(i * 1.4));
-                    const smin = (3 + (i % 9)) * 1000000;
-                    const applied = status === '○ Belum Dilamar' ? '' : iso(addDays(found, 2 + (i % 5)));
-                    const d = {
-                        found: iso(found),
-                        title: TITLES[i % TITLES.length],
-                        company: COMPANIES[(i * 3) % COMPANIES.length],
-                        industry: INDUSTRY[i % INDUSTRY.length],
-                        loc: LOCS[(i * 5) % LOCS.length],
-                        work: WORK[i % WORK.length],
-                        contract: CONTRACT[(i * 2) % CONTRACT.length],
-                        smin: String(smin),
-                        smax: String(smin + (2 + (i % 4)) * 1000000),
-                        source: SOURCE[(i * 5) % SOURCE.length],
-                        link: `https://example.com/loker/${1001 + i}`,
-                        deadline: iso(addDays(found, 14 + (i % 21))),
-                        applied: applied,
-                        sentTo: SENT[i % SENT.length],
-                        status: status,
-                        prio: PRIO[(i * 7) % PRIO.length],
-                        cv: true,
-                        port: i % 2 === 0,
-                        cover: i % 3 === 0,
-                        cert: i % 5 === 0,
-                        recruiter: RECRUITER[i % RECRUITER.length],
-                        contact: `hr${i + 1}@example.com`,
-                        notes: NOTES[i % NOTES.length]
-                    };
-                    const tr = buildRow(d);
-                    rows.push(tr);
-                    addCard(tr, d);
-                }
-                // Angka di badge kolom disamakan dengan jumlah card yang benar-benar ada
-                document.querySelectorAll('.kb-board .kanban-col').forEach(col => {
-                    const b = col.querySelector('.kanban-count-badge');
-                    if (!b) return;
-                    b.dataset.total = String(col.querySelectorAll('.kanban-card').length);
-                    b.textContent = b.dataset.total;
-                });
-            })();
-            /* ================= AKHIR DATA DUMMY ================= */
 
             tbody.appendChild(addRow); // urutan paling bawah: [klik untuk menambah] -> [baris input]
             tbody.appendChild(newRow);
