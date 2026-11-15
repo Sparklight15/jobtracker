@@ -10,7 +10,7 @@
 
 ---
 
-## 1. Tentang Saya Akan Kerja (SAKA)
+## 1. Tentang
 
 | Aspek | Keterangan |
 | :--- | :--- |
