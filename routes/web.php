@@ -6,10 +6,12 @@ use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\ResetPasswordController;
 use App\Http\Controllers\MasterController;
+use App\Http\Controllers\OptionController;
 use App\Http\Controllers\Profile\AvatarController;
 use App\Http\Controllers\Profile\PreferencesController;
 use App\Http\Controllers\Profile\ProfileController;
 use App\Http\Controllers\Profile\SendResetLinkController;
+use App\Http\Controllers\StatusController;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/dashboard');
@@ -55,6 +57,17 @@ Route::middleware('auth')->group(function () {
     })->name('dashboard');
 
     Route::get('/master', [MasterController::class, 'index'])->name('master.index');
+
+    // Data Master: opsi dan status (balasan JSON). Semua route tulis dibatasi 60 permintaan per menit.
+    Route::middleware('throttle:60,1')->group(function () {
+        Route::post('/options', [OptionController::class, 'store'])->name('options.store');
+        Route::patch('/options/{option}', [OptionController::class, 'update'])->name('options.update');
+        Route::delete('/options/{option}', [OptionController::class, 'destroy'])->name('options.destroy');
+
+        Route::post('/statuses', [StatusController::class, 'store'])->name('statuses.store');
+        Route::patch('/statuses/{status}', [StatusController::class, 'update'])->name('statuses.update');
+        Route::delete('/statuses/{status}', [StatusController::class, 'destroy'])->name('statuses.destroy');
+    });
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');

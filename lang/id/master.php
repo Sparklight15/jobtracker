@@ -6,6 +6,7 @@ return [
     'option_deleted' => 'Opsi dihapus.',
     'option_archived' => 'Opsi dipindah ke arsip karena pernah dipakai lowongan. Label di lowongan lama tetap tampil.',
     'option_name_taken' => 'Nama ini sudah ada (mungkin di arsip).',
+    'status_name_taken' => 'Nama status ini sudah ada (mungkin di arsip).',
 
     'status_created' => 'Status ditambahkan.',
     'status_updated' => 'Status diperbarui.',
