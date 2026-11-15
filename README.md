@@ -20,57 +20,58 @@
 ---
 
 ## 1. Tentang SAKA
-Pencari kerja sering kali menghabiskan terlalu banyak waktu hanya untuk menyalin dan memasukkan data lowongan satu per satu, hingga akhirnya merasa pusing dan kewalahan saat melacak banyaknya lamaran yang sedang berjalan. 
 
-**SAKA (Saya Akan Kerja)** hadir sebagai asisten pengelola lamaran kerja cerdas yang dirancang untuk merapikan dan mempermudah proses melamar kerja. Cukup upload poster atau screenshot lowongan pekerjaan, fitur AI/Machine Learning SAKA akan secara otomatis membaca, mengekstrak, dan merapikan informasinya langsung ke papan Kanban pribadimu. Kamu tidak perlu input data satu-satu lagi, biar SAKA yang urus dan kamu tinggal fokus melamar.
+| Aspek | Keterangan |
+| :--- | :--- |
+| **Latar Belakang Masalah** | Pencari kerja sering kali menghabiskan terlalu banyak waktu hanya untuk menyalin dan memasukkan data lowongan satu per satu, hingga akhirnya merasa pusing dan kewalahan saat melacak banyaknya lamaran yang sedang berjalan. |
+| **Solusi & Nilai Utama** | **SAKA (Saya Akan Kerja)** hadir sebagai asisten pengelola lamaran kerja cerdas yang dirancang untuk merapikan dan mempermudah proses melamar kerja. Cukup *upload* poster atau *screenshot* lowongan pekerjaan, fitur AI/Machine Learning SAKA akan secara otomatis membaca, mengekstrak, dan merapikan informasinya langsung ke papan Kanban pribadimu. |
 
 ---
 
 ## 2. Fitur Unggulan
-* **AI/ML Job Extractor:** Unggah poster atau screenshot loker, sistem akan otomatis membaca dan merapikan informasi penting (posisi, perusahaan, gaji, syarat, dll.) tanpa input detail loker satu per satu.
-* **Kanban Board Interaktif:** Pantau tahapan lamaran kerja secara visual, mulai dari tahap lamaran dikirim hingga diterima atau ditolak.
-* **Dashboard & Statistik:** Analisis tren lamaran, tingkat respon (response rate), dan pengingat deadline terdekat secara real-time.
-* **Responsive & Modern UI:** Antarmuka yang bersih, cepat, dan nyaman diakses dari berbagai perangkat.
+
+| No | Fitur Utama | Deskripsi |
+| :-: | :မြို့ | :-- |
+| 1 | **AI/ML Job Extractor** | Unggah poster atau *screenshot* loker, sistem akan otomatis membaca dan merapikan informasi penting (posisi, perusahaan, gaji, syarat, dll.) tanpa input detail loker satu per satu. |
+| 2 | **Kanban Board Interaktif** | Pantau tahapan lamaran kerja secara visual, mulai dari tahap lamaran dikirim hingga diterima atau ditolak. |
+| 3 | **Dashboard & Statistik** | Analisis tren lamaran, tingkat respon (*response rate*), dan pengingat *deadline* terdekat secara *real-time*. |
+| 4 | **Responsive & Modern UI** | Antarmuka yang bersih, cepat, dan nyaman diakses dari berbagai perangkat. |
 
 ---
 
 ## 3. Tech Stack
-Project ini dibangun menggunakan teknologi modern pilihan standar industri untuk memastikan performa yang cepat dan skalabilitas yang baik:
 
-### Frontend
-* **Framework CSS:** Tailwind CSS (v4.3.4)
-* **Build Tool:** Vite (v8.3.5)
-* **Interactivity:** JavaScript (ES6+), PJAX
-* **Typography & Assets:** Google Fonts (Poppins, Caveat, Instrument Serif)
-
-### Backend & Server
-* **Language:** PHP (v8.3.36)
-* **Framework:** Laravel (v13.40.0)
-* **Template Engine:** Laravel Blade
-* **Background Jobs:** Laravel Queue (untuk pengiriman email dan pemrosesan ML)
-
-### Database & Storage
-* **Relational DB:** MySQL (v8.0.30)
-* **ORM:** Laravel Eloquent
+| Kategori | Teknologi | Versi / Keterangan |
+| :--- | :--- | :--- |
+| **Frontend** | Tailwind CSS <br> Vite <br> JavaScript (ES6+) <br> Google Fonts | v4.3.4 (Kerangka kerja CSS *utility-first*) <br> v8.3.5 (*Build tool* & *asset bundler*) <br> Logika interaktif, manipulasi DOM, & PJAX <br> Poppins, Caveat, Instrument Serif |
+| **Backend & Server** | PHP <br> Laravel <br> Laravel Blade <br> Laravel Queue | v8.3.36 (Bahasa pemrograman sisi server) <br> v13.40.0 (Framework MVC & Service/Action) <br> *Template engine* untuk *server-side rendering* <br> Antrean tugas latar belakang untuk pengiriman email & pemrosesan ML |
+| **Database & Storage** | MySQL <br> Laravel Eloquent | v8.0.30 (Sistem basis data relasional) <br> v13.40.0 (ORM untuk pemetaan model & relasi data) |
 
 ---
 
 ## 4. Cara Menjalankan (Installation)
 
-> **Coming Soon**
-> Panduan instalasi dan local setup untuk project ini akan segera diperbarui. Silakan kunjungi Live Demo untuk melihat langsung aplikasi yang sudah berjalan.
+| Status | Keterangan |
+| :---: | :--- |
+| **COMING SOON** | Panduan instalasi dan *local setup* untuk project ini akan segera diperbarui. Silakan kunjungi tautan **Visit Website** di atas untuk melihat langsung aplikasi yang sudah berjalan. |
 
 ---
 
 ## 5. UI/UX Design & Preview
-Rancangan antarmuka dan Design System aplikasi ini didokumentasikan secara terstruktur untuk menjaga konsistensi produk:
-* **Mockup & Wireframe:** [`docs/mockup`](https://github.com/Sparklight15/jobtracker/blob/main/docs/mockup)
-* **Design Elements:** Menggunakan palet warna yang ramah mata, tipografi modern, dan kustom UI Kit.
+
+| Komponen Desain | Tautan / Deskripsi |
+| :--- | :--- |
+| **Mockup & Wireframe** | [`docs/mockup`](https://github.com/Sparklight15/jobtracker/blob/main/docs/mockup) (Dokumentasi rancangan antarmuka) |
+| **Design Elements** | Menggunakan palet warna yang ramah mata, tipografi modern, dan kustom UI Kit untuk menjaga konsistensi produk. |
 
 ---
 
 ## 6. Penutup
-Jobtracker dibuat untuk membantu pencari kerja mengelola lamaran dengan lebih tenang, terarah, dan efisien. Masukan dan saran sangat diterima untuk pengembangan SAKA ke depannya.
+
+| Aspek Engineering | Refleksi Pengembangan |
+| :--- | :--- |
+| **Fokus Arsitektur** | Project SAKA dikembangkan dengan mengutamakan pemisahan tanggung jawab yang jelas (*separation of concerns*) antara arsitektur frontend, pemrosesan server asinkron via *Queue*, hingga pengelolaan integritas data relasional. |
+| **Tujuan Portofolio** | Melalui perancangan sistem ini, pengembangan diarahkan untuk membuktikan kemampuan dalam membangun aplikasi web *end-to-end* yang solutif, terstruktur, dan siap diimplementasikan secara nyata. |
 
 ---
 
