@@ -1,110 +1,74 @@
-<h1 align="center">Jobtracker Website</h1>
+<div align="center">
+  <h1>Jobtracker Website (SAKA)</h1>
+  
+  <p>
+    <em>Memantau, merapikan, dan memudahkan proses lamaran kerjamu.</em>
+  </p>
 
-<p align="center">
-  <i>Memantau, merapikan, dan memudahkan proses lamaran kerjamu.</i>
-</p>
+  <p>
+    <a href="URL_WEBSITE_KAMU_DISINI" target="_blank">
+      <img src="https://img.shields.io/badge/Live_Demo-Visit_Website-blue?style=for-the-badge" alt="Live Demo">
+    </a>
+    <a href="URL_VIDEO_YOUTUBE_DISINI" target="_blank">
+      <img src="https://img.shields.io/badge/Video_Demo-Watch_on_YouTube-red?style=for-the-badge" alt="Video Demo">
+    </a>
+  </p>
 
-<p align="center">
   <img src="docs/image/poster-saka.gif" alt="Poster animasi SAKA" width="100%">
-</p>
+</div>
 
-## 1. Tentang
+---
 
-**SAKA (Saya Akan Kerja)** adalah asisten pengelola lamaran kerja yang bikin proses melamar jadi lebih rapi dan gampang dipantau. Cukup upload poster atau screenshot loker, lalu SAKA otomatis membaca dan menyimpan informasinya ke papan Kanban pribadimu, jadi kamu gak perlu input satu-satu lagi. Biar SAKA yang rapikan, kamu tinggal fokus melamar.
+## 1. Tentang SAKA
+**SAKA (Saya Akan Kerja)** adalah asisten pengelola lamaran kerja cerdas yang dirancang untuk merapikan dan mempermudah proses melamar kerja. 
 
-## 2. UI/UX & Design System
+Cukup upload poster atau screenshot lowongan pekerjaan, fitur **AI/Machine Learning** SAKA akan secara otomatis membaca, mengekstrak, dan merapikan informasinya langsung ke papan Kanban pribadimu. Kamu tidak perlu input data satu-satu lagi, biar SAKA yang urus dan kamu tinggal fokus melamar.
 
-- Rancangan tampilan aplikasi didokumentasikan di folder [`docs/mockup`](https://github.com/Sparklight15/jobtracker/blob/main/docs/mockup).
-- Design tools: Claude Design
+---
 
-### 2.1 Rancangan Halaman
+## 2. Fitur Unggulan
+* **AI/ML Job Extractor:** Unggah poster atau screenshot loker, sistem akan otomatis membaca dan merapikan informasi penting (posisi, perusahaan, gaji, syarat, dll.) tanpa input manual.
+* **Kanban Board Interaktif:** Pantau tahapan lamaran kerja secara visual, mulai dari tahap lamaran dikirim hingga diterima atau ditolak.
+* **Dashboard & Statistik:** Analisis tren lamaran, tingkat respon (response rate), dan pengingat deadline terdekat secara real-time.
+* **Responsive & Modern UI:** Antarmuka yang bersih, cepat, dan nyaman diakses dari berbagai perangkat.
 
-| No | Nama Halaman | Deskripsi |
-| :-: | :-- | :-- |
-| 1 | Login | Halaman masuk bagi pengguna untuk mengakses akun SAKA dengan autentikasi email dan password serta fitur lihat password. |
-| 2 | Register | Halaman pendaftaran akun baru bagi pencari kerja menggunakan email, password, dan konfirmasi password. |
-| 3 | Reset Password | Halaman untuk mengatur ulang password baru dengan memasukkan token dan konfirmasi password baru. |
-| 4 | Forgot Password | Halaman permintaan tautan pemulihan sandi yang dikirimkan via email jika pengguna lupa password. |
-| 5 | Beranda | Halaman utama / dashboard ringkasan statistik lamaran, grafik tren, response rate, dan deadline terdekat. |
-| 6 | Data Master | Halaman pengelolaan lowongan yang terbagi menjadi tiga tab: **Data** (tabel lengkap seluruh lowongan dengan pencarian, filter lanjutan, dan pagination gaya spreadsheet), **Opsi** (mengelola daftar pilihan seperti industri, sistem kerja, tipe kontrak, lokasi, status, dan prioritas), serta **Kanban** (papan interaktif untuk memantau tahapan lamaran dari belum dilamar hingga diterima/ditolak). |
-| 7 | Profile | Halaman pengaturan akun pengguna untuk mengubah foto profil, username, email, serta preferensi bahasa dan tema. |
-| 8 | Sidebar | Komponen navigasi samping permanen (makro dan mikro) untuk akses cepat ke Dashboard dan Data Master, kartu aksi cepat, dan tombol keluar. |
+---
 
-### 2.2 Color Palette
+## 3. Tech Stack
+Project ini dibangun menggunakan teknologi modern pilihan standar industri untuk memastikan performa yang cepat dan skalabilitas yang baik:
 
-<img src="docs/image/Color%20Pallete.png" alt="Color Palette SAKA" width="100%">
+### Frontend
+* **Framework CSS:** Tailwind CSS (v4.3.4)
+* **Build Tool:** Vite (v8.3.5)
+* **Interactivity:** JavaScript (ES6+), PJAX
+* **Typography & Assets:** Google Fonts (Poppins, Caveat, Instrument Serif)
 
-### 2.3 Typography
+### Backend & Server
+* **Language:** PHP (v8.3.36)
+* **Framework:** Laravel (v13.40.0)
+* **Template Engine:** Laravel Blade
+* **Background Jobs:** Laravel Queue (untuk pengiriman email dan pemrosesan ML)
 
-<img src="docs/image/Typography.png" alt="Typography SAKA" width="100%">
+### Database & Storage
+* **Relational DB:** MySQL (v8.0.30)
+* **ORM:** Laravel Eloquent
 
-### 2.4 UI Kit
+---
 
-<img src="docs/image/UI%20Kit.png" alt="UI Kit SAKA" width="100%">
+## 4. Cara Menjalankan (Installation)
 
-## 3. Frontend Architecture
+> **Coming Soon**
+> Panduan instalasi dan local setup untuk project ini akan segera diperbarui. Silakan kunjungi Live Demo untuk melihat langsung aplikasi yang sudah berjalan.
 
-### 3.1 Tech Stack
+---
 
-| No | Nama | Versi | Fungsi |
-| :-: | :-- | :-: | :-- |
-| 1 | Tailwind CSS | v4.3.4 | Kerangka kerja CSS utility-first untuk styling antarmuka responsif |
-| 2 | JavaScript (ES6+) | - | Logika interaktif frontend, chart dinamis, manipulasi DOM, dan sistem PJAX |
-| 3 | Vite | v8.3.5 | Build tool dan asset bundler modern untuk kompilasi CSS & JS |
-| 4 | Google Fonts | - | Penyedia font kustom (*Poppins, Caveat, Instrument Serif*) untuk desain UI/UX |
+## 5. UI/UX Design & Preview
+Rancangan antarmuka dan Design System aplikasi ini didokumentasikan secara terstruktur untuk menjaga konsistensi produk:
+* **Mockup & Wireframe:** [`docs/mockup`](https://github.com/Sparklight15/jobtracker/blob/main/docs/mockup)
+* **Design Elements:** Menggunakan palet warna yang ramah mata, tipografi modern, dan kustom UI Kit.
 
-## 4. Server-Side & Logic
+---
 
-### 4.1 Tech Stack
-
-| No | Nama | Versi | Fungsi |
-| :-: | :-- | :-: | :-- |
-| 1 | PHP | 8.3.36 | Bahasa pemrograman sisi server |
-| 2 | Laravel | 13.40.0 | Framework backend dengan pola MVC dan Service/Action |
-| 3 | Blade | - | Template engine untuk halaman yang dirender di server |
-| 4 | Laravel Queue | - | Antrean tugas latar belakang untuk pengiriman email dan pemrosesan ML |
-
-## 5. Database & Data Modeling
-
-### 5.1 Tech Stack
-
-| No | Nama | Versi | Fungsi |
-| :-: | :-- | :-: | :-- |
-| 1 | MySQL | 8.0.30 | Sistem basis data relasional untuk menyimpan data pengguna dan lamaran |
-| 2 | Eloquent ORM | 13.40.0 | Pemetaan tabel ke model dan pengelolaan relasi data (bagian dari Laravel) |
-| 3 | HeidiSQL | 12.1.0.6537 | Pengelola database selama pengembangan |
-
-### 5.2 Entitas
-
-| No | Entitas | Deskripsi |
-| :-: | :-- | :-- |
-| 1 | Pengguna | Akun pencari kerja beserta preferensi bahasa dan tema |
-| 2 | Lowongan | Catatan lowongan yang dilamar atau dipantau |
-| 3 | Status | Tahapan proses lamaran yang bisa disesuaikan tiap pengguna |
-| 4 | Opsi | Daftar pilihan (industri, sumber, lokasi, dll.) yang bisa dikelola sendiri |
-| 5 | Riwayat Status | Jejak perubahan status tiap lowongan untuk menghitung statistik |
-
-### 5.3 Prinsip Pemodelan Data
-
-- Data setiap pengguna terpisah dan hanya bisa diakses oleh pemiliknya.
-- Status dan opsi bersifat dinamis, sehingga dashboard otomatis mengikuti pilihan pengguna.
-- Perubahan status direkam sebagai riwayat untuk menghasilkan metrik seperti response rate dan interview rate.
-- Data yang sudah dipakai tidak dihapus permanen, melainkan diarsipkan agar statistik lama tetap utuh.
-
-## 6. Machine Learning Integration
-
-### 6.1 Alur Kerja
-
-| No | Tahap | Deskripsi |
-| :-: | :-- | :-- |
-| | | |
-
-### 6.2 Tech Stack
-
-| No | Nama | Versi | Fungsi |
-| :-: | :-- | :-: | :-- |
-| | | | |
-
-## 7. Penutup
-
-Jobtracker dibuat untuk membantu pencari kerja mengelola lamaran dengan lebih tenang dan terarah. Masukan dan saran sangat diterima untuk pengembangan SAKA ke depannya.
+<div align="center">
+  Dibuat oleh [Nama Kamu]
+</div>
