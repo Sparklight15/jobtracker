@@ -1,4 +1,8 @@
-# DESIGN SYSTEM & MOCKUP
+<div align="center">
+
+# Design Guidelines & Mockup Gallery
+
+</div>
 
 - Rancangan tampilan aplikasi didokumentasikan di folder `docs/mockup`.
 - Design tools: Claude Design
