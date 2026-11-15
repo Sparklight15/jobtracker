@@ -12,10 +12,13 @@ use Illuminate\Support\Facades\Password;
  */
 final class SendPasswordResetLinkAction
 {
-    public function execute(string $email): void
+    /**
+     * Mengembalikan status broker (Password::RESET_LINK_SENT, RESET_THROTTLED, dst).
+     * Halaman lupa password mengabaikannya supaya orang luar tidak bisa menebak
+     * email mana yang terdaftar; halaman Profil memakainya untuk pesan ke user.
+     */
+    public function execute(string $email): string
     {
-        // Status dari broker sengaja diabaikan: user selalu melihat pesan yang sama,
-        // jadi orang luar tidak bisa menebak email mana yang terdaftar atau sedang dibatasi.
-        Password::sendResetLink(['email' => $email]);
+        return Password::sendResetLink(['email' => $email]);
     }
 }

@@ -50,6 +50,7 @@ function initPageContent() {
     // 2b. Foto profil (klik avatar untuk ganti) (disimpan ke server)
     setupAvatarUpload();
     setupProfileForm();
+    setupResetLinkButton();
 
     // 3. Pop-up Filter & Kalender
     setupPopups();
@@ -654,6 +655,46 @@ function setupAvatarUpload() {
             }
         });
     }
+}
+// ===================================================================
+// PROFIL: kirim tautan reset password ke email akun yang sedang login
+// ===================================================================
+function setupResetLinkButton() {
+    const btn = document.getElementById('btn-send-reset-link');
+    if (!btn) return;
+    const url = btn.getAttribute('data-send-url');
+    if (!url) return;
+    let busy = false;
+
+    const fail = (message) => {
+        const a = window.sakaAlert;
+        if (a && typeof a.error === 'function') a.error({ title: 'Gagal', message });
+        else alert(message);
+    };
+
+    btn.addEventListener('click', async () => {
+        if (busy) return;
+        busy = true;
+        btn.disabled = true;
+        try {
+            const meta = document.querySelector('meta[name="csrf-token"]');
+            const res = await fetch(url, {
+                method: 'POST',
+                credentials: 'same-origin',
+                headers: { 'Accept': 'application/json', 'X-CSRF-TOKEN': meta ? meta.getAttribute('content') : '' }
+            });
+            if (res.status === 401 || res.status === 419) { window.location.assign('/login'); return; }
+            let json = {};
+            try { json = await res.json(); } catch (e) { /* abaikan */ }
+            if (res.ok) window.sakaAlert.success({ title: 'Terkirim', message: json.message });
+            else fail(json.message || 'Gagal mengirim tautan, coba lagi.');
+        } catch (err) {
+            fail('Gagal mengirim tautan, coba lagi.');
+        } finally {
+            busy = false;
+            btn.disabled = false;
+        }
+    });
 }
 function setupPopups() {
     const calendarBtn = document.getElementById('calendar-btn');
@@ -1518,6 +1559,31 @@ function sakaSet(key, value) {
     try { localStorage.setItem(key, value); } catch (e) { /* abaikan */ }
 }
 
+// ---- SIMPAN PREFERENSI KE SERVER (hanya dari klik toggle; diam-diam gagal kalau offline/tamu) ----
+let sakaPrefTimer = null;
+let sakaPrefPending = {};
+function sakaSavePreference(change) {
+    if (!window.sakaPrefUrl) return;
+    Object.assign(sakaPrefPending, change);
+    clearTimeout(sakaPrefTimer);
+    sakaPrefTimer = setTimeout(async () => {
+        const body = sakaPrefPending;
+        sakaPrefPending = {};
+        try {
+            await fetch(window.sakaPrefUrl, {
+                method: 'PATCH',
+                credentials: 'same-origin',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': window.sakaCsrf || ''
+                },
+                body: JSON.stringify(body)
+            });
+        } catch (e) { /* abaikan: tampilan sudah berubah, tersimpan lokal */ }
+    }, 300);
+}
+
 // ---- TEMA ----------------------------------------------------------
 function syncThemeButtons(theme) {
     // Dukung id dashboard (#theme-light/#theme-dark) & profil (#profile-theme-*)
@@ -1540,8 +1606,8 @@ function setupThemeSwitcher() {
     [['theme-light', 'theme-dark'], ['profile-theme-light', 'profile-theme-dark']].forEach(([l, d]) => {
         const lightBtn = document.getElementById(l);
         const darkBtn = document.getElementById(d);
-        if (lightBtn) lightBtn.addEventListener('click', () => applyTheme('light'));
-        if (darkBtn) darkBtn.addEventListener('click', () => applyTheme('dark'));
+        if (lightBtn) lightBtn.addEventListener('click', () => { applyTheme('light'); sakaSavePreference({ theme: 'light' }); });
+        if (darkBtn) darkBtn.addEventListener('click', () => { applyTheme('dark'); sakaSavePreference({ theme: 'dark' }); });
     });
 }
 
@@ -1590,7 +1656,7 @@ function setLanguage(lang, persist = true) {
 
 function setupLanguageSwitcher() {
     document.querySelectorAll('#lang-switch span[data-lang], #profile-lang-switch span[data-lang]').forEach(span => {
-        span.addEventListener('click', () => setLanguage(span.getAttribute('data-lang')));
+        span.addEventListener('click', () => { const lg = span.getAttribute('data-lang'); setLanguage(lg); sakaSavePreference({ locale: lg }); });
     });
 }
 
@@ -3596,6 +3662,7 @@ function setupProfileForm() {
             document.querySelectorAll('[data-profile-initial]').forEach(el => { el.textContent = d.name.charAt(0).toUpperCase(); });
             // Sidebar permanen (tidak ikut diganti PJAX), jadi diperbarui manual
             document.querySelectorAll('.sb-user-name').forEach(el => { el.textContent = d.name; });
+            document.querySelectorAll('.sb-avatar:not(.has-photo)').forEach(el => { el.textContent = d.name.charAt(0).toUpperCase(); });
             document.querySelectorAll('.sb-user-mail').forEach(el => { el.textContent = d.email; });
 
             window.sakaAlert.success({ title: 'Tersimpan', message: json.message });

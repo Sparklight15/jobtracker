@@ -120,7 +120,7 @@
                             data-i18n="desc_email_target">Tautan akan dikirim ke alamat email ini.</div>
                     </div>
 
-                    <button id="btn-send-reset-link" class="btn-outline-auth"
+                    <button id="btn-send-reset-link" type="button" class="btn-outline-auth" data-send-url="{{ route('profile.send-reset') }}"
                         style="width:100%; height:46px; border-color:var(--link-color); color:var(--link-color);"
                         data-i18n="btn_send_reset">Kirim Tautan Reset Password</button>
                 </div>
@@ -183,21 +183,6 @@
         </main>
     </div>
 
-    <!-- Script Interaktif Tombol Reset Password -->
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const btnReset = document.getElementById('btn-send-reset-link');
-            if (!btnReset) return;
-            const msg = {
-                id: 'Tautan reset password berhasil dikirim ke email nadia@email.com. Silakan periksa inbox atau folder spam Anda.',
-                en: 'A password reset link has been sent to nadia@email.com. Please check your inbox or spam folder.'
-            };
-            btnReset.addEventListener('click', () => {
-                const lang = localStorage.getItem('saka_lang') === 'en' ? 'en' : 'id';
-                alert(msg[lang]);
-            });
-        });
-    </script>
 </body>
 
 </html>

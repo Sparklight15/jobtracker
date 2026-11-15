@@ -115,6 +115,13 @@
 </aside>
 <script>
     /* Terapkan mode mikro sebelum paint agar tidak ada lompatan lebar saat pindah halaman */
+    /* Preferensi tersimpan di server: dipakai untuk simpan klik toggle, dan mengisi perangkat baru */
+    window.sakaPrefUrl = @json(route('profile.preferences.update'));
+    window.sakaCsrf = @json(csrf_token());
+    try {
+        if (!localStorage.getItem('saka_theme')) localStorage.setItem('saka_theme', @json($sbUser->theme));
+        if (!localStorage.getItem('saka_lang')) localStorage.setItem('saka_lang', @json($sbUser->locale));
+    } catch (e) {}
     try {
         if (localStorage.getItem('saka_sidebar_collapsed') === 'true') {
             document.getElementById('app-sidebar').classList.add('is-micro');

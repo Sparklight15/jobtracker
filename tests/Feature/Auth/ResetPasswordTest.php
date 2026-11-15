@@ -49,13 +49,13 @@ class ResetPasswordTest extends TestCase
             ->assertSee(self::EMAIL);
     }
 
-    public function test_authenticated_user_is_redirected_away(): void
+    public function test_authenticated_user_can_open_the_reset_page(): void
     {
         $user = $this->createUser();
 
         $this->actingAs($user)
             ->get(route('password.reset', ['token' => 'abc123']))
-            ->assertRedirect(route('dashboard'));
+            ->assertOk();
     }
 
     public function test_valid_token_changes_password_and_redirects_to_login(): void
