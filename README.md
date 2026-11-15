@@ -4,6 +4,10 @@
   <i>Memantau, merapikan, dan memudahkan proses lamaran kerjamu.</i>
 </p>
 
+<p align="center">
+  <img src="docs/image/poster-saka.gif" alt="Poster animasi SAKA" width="100%">
+</p>
+
 ## 1. Tentang
 
 **SAKA (Saya Akan Kerja)** adalah asisten pengelola lamaran kerja yang bikin proses melamar jadi lebih rapi dan gampang dipantau. Cukup upload poster atau screenshot loker, lalu SAKA otomatis membaca dan menyimpan informasinya ke papan Kanban pribadimu, jadi kamu gak perlu input satu-satu lagi. Biar SAKA yang rapikan, kamu tinggal fokus melamar.
@@ -90,4 +94,3 @@
 ## 7. Penutup
 
 Jobtracker dibuat untuk membantu pencari kerja mengelola lamaran dengan lebih tenang dan terarah. Masukan dan saran sangat diterima untuk pengembangan SAKA ke depannya.
-```[cite: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
