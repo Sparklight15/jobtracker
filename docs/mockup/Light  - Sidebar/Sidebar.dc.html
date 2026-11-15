@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>SAKA – Sidebar</title>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Poppins',sans-serif}
+.it:hover{background:#F1EAF8 !important}
+a:focus-visible,button:focus-visible{outline:2px solid #E8559A;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 440px; height: 720px; box-sizing: border-box; padding: 16px 24px; display: flex; gap: 48px; background: radial-gradient(60% 40% at 0% 0%, rgba(247,166,203,.35), transparent 70%), radial-gradient(60% 40% at 100% 100%, rgba(205,187,255,.4), transparent 70%), linear-gradient(180deg, #FBF7FD, #F3ECF9)">
+<aside aria-label="Navigasi utama" style="width: 264px; height: 688px; flex: none; box-sizing: border-box; padding: 16px 14px; display: flex; flex-direction: column; gap: 10px; background: rgba(255,255,255,.72); border: 1px solid rgba(255,255,255,.8); border-radius: 24px; box-shadow: 8px 8px 24px rgba(167,139,210,.18), -6px -6px 18px rgba(255,255,255,.9); color: #2A1450; font-family: 'Poppins', sans-serif">
+<div style="display: flex; align-items: center; padding: 2px 3px 4px; min-height: 44px"><button type="button" aria-label="Ubah ukuran sidebar" style="width: 40px; height: 40px; border: 0; border-radius: 12px; background: transparent; color: #E8559A; font: 800 28px/1 'Poppins', sans-serif; letter-spacing: -.04em; padding: 0 0 4px; cursor: pointer">!!</button><span style="font-size: 18px; font-weight: 400; margin-left: 10px; white-space: nowrap">Saya Akan <b style="font-weight: 800">Kerja!</b></span></div>
+<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 2px">
+<div style="height: 16px; margin: 4px 12px 4px; font-size: 11px; line-height: 16px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #6E6585; white-space: nowrap">Menu Utama</div>
+<nav style="display: flex; flex-direction: column; gap: 2px">
+<a class="it" href="#" aria-current="page" aria-label="Dashboard" style="position: relative; display: flex; align-items: center; height: 42px; box-sizing: border-box; padding: 0 13px; border-radius: 12px; background: rgba(109,63,214,.14); color: #6D3FD6; font: 600 14px 'Poppins', sans-serif; white-space: nowrap; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><rect x="3" y="3" width="7" height="9" rx="1.5"></rect><rect x="14" y="3" width="7" height="5" rx="1.5"></rect><rect x="14" y="12" width="7" height="9" rx="1.5"></rect><rect x="3" y="16" width="7" height="5" rx="1.5"></rect></svg><span style="margin-left: 12px; overflow: hidden; text-overflow: ellipsis">Dashboard</span></a>
+<a class="it" href="#" aria-label="Data Master" style="position: relative; display: flex; align-items: center; height: 42px; box-sizing: border-box; padding: 0 13px; border-radius: 12px; background: transparent; color: #6E6585; font: 500 14px 'Poppins', sans-serif; white-space: nowrap; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5"></path><path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"></path></svg><span style="margin-left: 12px; overflow: hidden; text-overflow: ellipsis">Data Master</span></a>
+</nav>
+</div>
+<div style="padding: 14px; border-radius: 18px; background: linear-gradient(135deg, #E6DEFB, #FBD6E6); border: 1px solid rgba(255,255,255,.8)"><div style="font-size: 14px; font-weight: 700">Tambah Lowongan</div><p style="margin: 4px 0 12px; font-size: 12px; line-height: 1.5; color: #6E6585">Catat lowongan baru atau upload gambar poster untuk diekstrak otomatis.</p><a href="#" style="display: grid; place-items: center; height: 36px; border-radius: 99px; background: #F7A6CB; color: #2A1450; font: 700 13px 'Poppins', sans-serif; text-decoration: none; box-shadow: 0 4px 12px rgba(232,85,154,.3)">Buka Data Master</a></div>
+<div style="display: flex; flex-direction: column; gap: 2px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.8)">
+<a class="it" href="#" aria-label="nadia" style="display: flex; align-items: center; padding: 6px 4px; border-radius: 14px; color: #2A1450; text-decoration: none"><span style="width: 38px; height: 38px; flex: none; border-radius: 50%; display: grid; place-items: center; background: #E6DEFB; color: #6D3FD6; font-weight: 800; font-size: 15px">N</span><span style="display: flex; flex-direction: column; min-width: 0; line-height: 1.25; margin-left: 10px; overflow: hidden"><span style="font-size: 13px; font-weight: 600">nadia</span><span style="font-size: 11px; color: #6E6585">nadia@email.com</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-left: auto; flex: none; color: #6E6585"><polyline points="9 18 15 12 9 6"></polyline></svg></a>
+<a class="it" href="#" aria-label="Keluar" style="position: relative; display: flex; align-items: center; height: 42px; box-sizing: border-box; padding: 0 13px; border-radius: 12px; background: transparent; color: #6E6585; font: 500 14px 'Poppins', sans-serif; white-space: nowrap; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg><span style="margin-left: 12px; overflow: hidden; text-overflow: ellipsis">Keluar</span></a>
+</div>
+</aside>
+<aside aria-label="Navigasi utama (mikro)" style="width: 76px; height: 688px; flex: none; box-sizing: border-box; padding: 16px 14px; display: flex; flex-direction: column; gap: 10px; background: rgba(255,255,255,.72); border: 1px solid rgba(255,255,255,.8); border-radius: 24px; box-shadow: 8px 8px 24px rgba(167,139,210,.18), -6px -6px 18px rgba(255,255,255,.9); color: #2A1450; font-family: 'Poppins', sans-serif">
+<div style="display: flex; align-items: center; padding: 2px 3px 4px; min-height: 44px"><button type="button" aria-label="Ubah ukuran sidebar" style="width: 40px; height: 40px; border: 0; border-radius: 12px; background: transparent; color: #E8559A; font: 800 28px/1 'Poppins', sans-serif; letter-spacing: -.04em; padding: 0 0 4px; cursor: pointer">!!</button></div>
+<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 2px">
+
+<nav style="display: flex; flex-direction: column; gap: 2px">
+<a class="it" href="#" aria-current="page" aria-label="Dashboard" style="position: relative; display: flex; align-items: center; height: 42px; box-sizing: border-box; padding: 0 14px; border-radius: 12px; background: rgba(109,63,214,.14); color: #6D3FD6; font: 600 14px 'Poppins', sans-serif; white-space: nowrap; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><rect x="3" y="3" width="7" height="9" rx="1.5"></rect><rect x="14" y="3" width="7" height="5" rx="1.5"></rect><rect x="14" y="12" width="7" height="9" rx="1.5"></rect><rect x="3" y="16" width="7" height="5" rx="1.5"></rect></svg></a>
+<a class="it" href="#" aria-label="Data Master" style="position: relative; display: flex; align-items: center; height: 42px; box-sizing: border-box; padding: 0 14px; border-radius: 12px; background: transparent; color: #6E6585; font: 500 14px 'Poppins', sans-serif; white-space: nowrap; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5"></path><path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"></path></svg></a>
+</nav>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 2px; padding-top: 10px; border-top: 1px solid transparent">
+<a class="it" href="#" aria-label="nadia" style="display: flex; align-items: center; padding: 6px 4px; border-radius: 14px; color: #2A1450; text-decoration: none"><span style="width: 38px; height: 38px; flex: none; border-radius: 50%; display: grid; place-items: center; background: #E6DEFB; color: #6D3FD6; font-weight: 800; font-size: 15px">N</span></a>
+<a class="it" href="#" aria-label="Keluar" style="position: relative; display: flex; align-items: center; height: 42px; box-sizing: border-box; padding: 0 14px; border-radius: 12px; background: transparent; color: #6E6585; font: 500 14px 'Poppins', sans-serif; white-space: nowrap; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg></a>
+</div>
+</aside>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":440,"height":720}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
