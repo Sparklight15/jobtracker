@@ -913,21 +913,24 @@
                 }
             });
 
-            const optionsFor = (idx) => {
+            const OPSI_COLS = @json($optionColumns);
+            const optionItems = (idx) => {
                 const out = [];
-                document.querySelectorAll('#tab-content-opsi tbody tr').forEach(tr => {
-                    if (tr.children.length < 10) return; // lewati baris "+ tambah opsi"
-                    const v = (tr.children[idx].textContent || '').trim();
-                    if (v && !out.includes(v)) out.push(v);
+                document.querySelectorAll(`#mt-opsi-body td[data-type="${OPSI_COLS[idx - 1]}"][data-id]`).forEach(td => {
+                    const teks = (td.textContent || '').trim();
+                    if (teks && !out.some(o => o.teks === teks)) out.push({ id: +td.dataset.id, teks });
                 });
                 return out;
             };
+            const optionsFor = (idx) => optionItems(idx).map(o => o.teks);
             const refreshSelects = () => {
                 newRow.querySelectorAll('select[data-opsi]').forEach(sel => {
                     const cur = sel.value;
-                    const list = optionsFor(+sel.dataset.opsi);
+                    const items = optionItems(+sel.dataset.opsi);
+                    const idOf = Object.fromEntries(items.map(o => [o.teks, o.id]));
+                    const list = items.map(o => o.teks);
                     sel.innerHTML = '<option value="">-</option>' + list.map(v =>
-                        `<option value="${esc(v)}">${esc(v)}</option>`).join('');
+                        `<option value="${esc(v)}" data-id="${idOf[v]}">${esc(v)}</option>`).join('');
                     if (list.includes(cur)) sel.value = cur;
                     else if (sel.dataset.k === 'status') {
                         const d = list.find(v => /belum/i.test(v));
@@ -1346,7 +1349,7 @@
             })();
             document.addEventListener('mt:tab', refreshSelects); // dropdown ikut tab Opsi
 
-            /* ---------- TAB OPSI: baris "klik untuk menambah" -> baris input ---------- */
+            /* ---------- TAB OPSI: sel diedit langsung, simpan dan hapus lewat server ---------- */
             (function setupOpsiSheet() {
                 const oTable = document.getElementById('mt-opsi-table');
                 const oBody = document.getElementById('mt-opsi-body');
@@ -1354,71 +1357,146 @@
                 if (!oTable || !oBody || !oAdd) return;
                 const oWrap = oTable.closest('.mt-wrap');
                 const oHeads = Array.from(oTable.querySelectorAll('thead th')).map(th => th.textContent.trim());
-                const N = 8; // kolom opsi (di luar No & Aksi)
+                const COLS = @json($optionColumns);
+                const STAGES = @json(__('master.stages'));
+                const endpoint = (type, id) => (type === 'status' ? '/statuses' : '/options') + (id ? '/' + id : '');
+                const errText = (err) => {
+                    if (err && err.errors) {
+                        const first = Object.values(err.errors)[0];
+                        if (first && first[0]) return first[0];
+                    }
+                    return (err && err.status && err.message) ? err.message : sakaT('mt_err_net');
+                };
+                const busy = new WeakSet();
+                let saving = false;
 
-                const oNew = document.createElement('tr');
-                oNew.className = 'mt-newrow';
-                oNew.hidden = true;
-                let cells = '<td class="mt-sl mt-no mt-add" title="Opsi baru">+</td>';
-                for (let i = 1; i <= N; i++) {
-                    cells +=
-                        `<td><input class="mt-in" type="text" data-i="${i}" placeholder="${esc(oHeads[i])}" autocomplete="off" aria-label="${esc(oHeads[i])}"></td>`;
-                }
-                cells +=
-                    '<td class="mt-sr"><div class="mt-act"><button type="button" class="mt-addbtn" data-act="save" title="Simpan opsi (Enter)" aria-label="Simpan opsi">✓</button>' +
-                    '<button type="button" class="mt-cancelbtn" data-act="cancel" title="Tutup (Esc)" aria-label="Tutup baris input">✕</button></div></td>';
-                oNew.innerHTML = cells;
-                oBody.appendChild(oNew);
-
-                const inputs = () => Array.from(oNew.querySelectorAll('input'));
+                /* ---------- sel: teks bisa diedit + tombol hapus ---------- */
+                const cellText = (td) => {
+                    const s = td.querySelector('.mt-ctext');
+                    return (s ? s.textContent : td.textContent).replace(/\s+/g, ' ').trim();
+                };
+                const delBtn = () =>
+                    `<button type="button" class="mt-celldel" aria-label="${esc(sakaT('mt_aria_delcell'))}" data-i18n-aria="mt_aria_delcell">${TRASH}</button>`;
+                const paint = (td) => {
+                    const filled = !!td.dataset.id;
+                    const editable = filled || td.dataset.type !== 'status'; // status baru hanya dari baris input
+                    td.innerHTML = `<span class="mt-ctext" contenteditable="${editable ? 'true' : 'false'}" spellcheck="false">${esc(cellText(td))}</span>` +
+                        (filled ? delBtn() : '');
+                };
+                const fill = (td, data) => {
+                    td.dataset.id = data.id;
+                    if (td.dataset.type === 'status') td.dataset.stage = data.stage_key;
+                    td.textContent = data.value !== undefined ? data.value : data.name;
+                    paint(td);
+                };
+                const clear = (td) => {
+                    delete td.dataset.id;
+                    delete td.dataset.stage;
+                    td.textContent = '';
+                    paint(td);
+                };
                 const renumber = () => {
                     let n = 0;
                     Array.from(oBody.children).forEach(tr => {
                         if (tr !== oAdd && tr !== oNew) tr.firstElementChild.textContent = ++n;
                     });
                 };
+                const makeRow = () => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = '<td class="mt-sl mt-no"></td>' +
+                        COLS.map(t => `<td data-type="${t}"></td>`).join('') +
+                        '<td class="mt-sr"></td>';
+                    tr.querySelectorAll('td[data-type]').forEach(paint);
+                    oBody.insertBefore(tr, oAdd);
+                    renumber();
+                    return tr;
+                };
+                const slotFor = (type) =>
+                    oBody.querySelector(`td[data-type="${type}"]:not([data-id])`) ||
+                    makeRow().querySelector(`td[data-type="${type}"]`);
+
+                /* ---------- baris input (tambah opsi / status baru) ---------- */
+                const oNew = document.createElement('tr');
+                oNew.className = 'mt-newrow';
+                oNew.hidden = true;
+                const stageSel = `<select class="mt-in mt-stage" aria-label="${esc(sakaT('mt_stage_label'))}">` +
+                    `<option value="">${esc(sakaT('mt_stage_ph'))}</option>` +
+                    Object.keys(STAGES).map(k => `<option value="${k}">${esc(STAGES[k])}</option>`).join('') +
+                    '</select>';
+                let cells = '<td class="mt-sl mt-no mt-add" title="Opsi baru">+</td>';
+                COLS.forEach((type, i) => {
+                    const head = oHeads[i + 1] || type;
+                    cells += `<td><input class="mt-in" type="text" data-type="${type}" placeholder="${esc(head)}" autocomplete="off" aria-label="${esc(head)}">${type === 'status' ? stageSel : ''}</td>`;
+                });
+                cells +=
+                    '<td class="mt-sr"><div class="mt-act"><button type="button" class="mt-addbtn" data-act="save" title="Simpan opsi (Enter)" aria-label="Simpan opsi">\u2713</button>' +
+                    '<button type="button" class="mt-cancelbtn" data-act="cancel" title="Tutup (Esc)" aria-label="Tutup baris input">\u2715</button></div></td>';
+                oNew.innerHTML = cells;
+                oBody.appendChild(oNew);
+                oBody.querySelectorAll('td[data-type]').forEach(paint);
+
+                const inputs = () => Array.from(oNew.querySelectorAll('input'));
+                const stageEl = () => oNew.querySelector('select.mt-stage');
                 const open = () => {
                     oAdd.hidden = true;
                     oNew.hidden = false;
                     oWrap.scrollTop = oWrap.scrollHeight;
-                    inputs()[0].focus({
-                        preventScroll: true
-                    });
+                    inputs()[0].focus({ preventScroll: true });
                 };
                 const close = () => {
                     oNew.hidden = true;
                     oAdd.hidden = false;
-                    oAdd.focus({
-                        preventScroll: true
-                    });
+                    oAdd.focus({ preventScroll: true });
                 };
 
-                const save = () => {
-                    const vals = inputs().map(el => el.value.trim());
-                    if (!vals.some(Boolean)) {
+                const save = async () => {
+                    if (saving) return;
+                    const entries = inputs()
+                        .map(el => ({ type: el.dataset.type, value: el.value.replace(/\s+/g, ' ').trim(), el }))
+                        .filter(x => x.value);
+                    if (!entries.length) {
                         inputs().forEach(el => el.classList.add('is-invalid'));
                         inputs()[0].focus();
                         toast(sakaT('mt_toast_opt_empty'), true);
                         return;
                     }
-                    const tr = document.createElement('tr');
-                    tr.innerHTML = '<td class="mt-sl mt-no"></td>' +
-                        vals.map(v => `<td contenteditable="true">${esc(v)}</td>`).join('') +
-                        `<td class="mt-sr"><button type="button" class="mt-del" aria-label="Hapus baris" data-i18n-aria="mt_aria_delrow">${TRASH}</button></td>`;
-                    oBody.insertBefore(tr, oAdd);
-                    inputs().forEach(el => {
-                        el.value = '';
-                        el.classList.remove('is-invalid');
-                    });
-                    renumber();
-                    oWrap.scrollTop = oWrap.scrollHeight;
-                    inputs()[0].focus({
-                        preventScroll: true
-                    });
-                    refreshSelects(); // dropdown di tab Data ikut update
-                    toast(sakaT('mt_toast_opt', {
-                        n: oBody.children.length - 2
-                    }));
+                    const stage = stageEl();
+                    if (entries.some(x => x.type === 'status') && !stage.value) {
+                        stage.classList.add('is-invalid');
+                        stage.focus();
+                        toast(sakaT('mt_toast_stage'), true);
+                        return;
+                    }
+                    saving = true;
+                    let ok = 0;
+                    try {
+                        for (const x of entries) {
+                            try {
+                                const body = x.type === 'status'
+                                    ? { name: x.value, stage_key: stage.value }
+                                    : { type: x.type, value: x.value };
+                                const res = await sakaApi(endpoint(x.type), 'POST', body);
+                                if (!res) return;
+                                fill(slotFor(x.type), res.data);
+                                x.el.value = '';
+                                x.el.classList.remove('is-invalid');
+                                if (x.type === 'status') stage.value = '';
+                                ok++;
+                            } catch (err) {
+                                x.el.classList.add('is-invalid');
+                                x.el.focus();
+                                sakaAlert.error({ title: sakaT('mt_err_save'), message: errText(err) });
+                                break;
+                            }
+                        }
+                    } finally {
+                        saving = false;
+                    }
+                    if (ok) {
+                        refreshSelects(); // dropdown di tab Data ikut update
+                        oWrap.scrollTop = oWrap.scrollHeight;
+                        toast(sakaT('mt_toast_opt_saved', { n: ok }));
+                    }
                 };
 
                 oAdd.addEventListener('click', open);
@@ -1444,14 +1522,97 @@
                     if (a.dataset.act === 'save') save();
                     else close();
                 });
-                oBody.addEventListener('click', (e) => {
-                    const del = e.target.closest('.mt-del');
-                    if (!del) return;
-                    const tr = del.closest('tr');
-                    if (!tr || tr === oNew || !confirm('Hapus baris opsi ini?')) return;
-                    tr.remove();
-                    renumber();
-                    refreshSelects();
+
+                /* ---------- edit sel langsung: PATCH (sel berisi) / POST (sel kosong) ---------- */
+                const commit = async (s) => {
+                    const td = s.closest('td');
+                    if (!td) return;
+                    const type = td.dataset.type;
+                    const id = td.dataset.id;
+                    const orig = s.dataset.orig || '';
+                    const text = s.textContent.replace(/\s+/g, ' ').trim();
+                    if (text === orig || !text || busy.has(td)) {
+                        s.textContent = orig;
+                        return;
+                    }
+                    busy.add(td);
+                    try {
+                        const res = id
+                            ? await sakaApi(endpoint(type, id), 'PATCH', type === 'status' ? { name: text } : { value: text })
+                            : await sakaApi(endpoint(type), 'POST', { type, value: text });
+                        if (!res) return;
+                        fill(td, res.data);
+                        refreshSelects();
+                        toast(id ? sakaT('mt_toast_opt_upd') : sakaT('mt_toast_opt_saved', { n: 1 }));
+                    } catch (err) {
+                        s.textContent = orig;
+                        sakaAlert.error({ title: sakaT('mt_err_save'), message: errText(err) });
+                    } finally {
+                        busy.delete(td);
+                    }
+                };
+                oBody.addEventListener('focusin', (e) => {
+                    const s = e.target.closest('.mt-ctext');
+                    if (s) s.dataset.orig = s.textContent.replace(/\s+/g, ' ').trim();
+                });
+                oBody.addEventListener('focusout', (e) => {
+                    const s = e.target.closest('.mt-ctext');
+                    if (s) commit(s);
+                });
+                oBody.addEventListener('keydown', (e) => {
+                    const s = e.target.closest('.mt-ctext');
+                    if (!s) return;
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        s.blur();
+                    } else if (e.key === 'Escape') {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        s.textContent = s.dataset.orig || '';
+                        s.blur();
+                    }
+                });
+                oBody.addEventListener('paste', (e) => {
+                    if (!e.target.closest('.mt-ctext')) return;
+                    e.preventDefault();
+                    const t = (e.clipboardData || window.clipboardData).getData('text').replace(/\s+/g, ' ');
+                    document.execCommand('insertText', false, t);
+                });
+
+                /* ---------- hapus per sel (konfirmasi sakaAlert, hasil: dihapus / diarsipkan) ---------- */
+                oBody.addEventListener('click', async (e) => {
+                    const btn = e.target.closest('.mt-celldel');
+                    if (!btn) return;
+                    const td = btn.closest('td');
+                    const id = td.dataset.id;
+                    const type = td.dataset.type;
+                    if (!id || busy.has(td)) return;
+                    const ya = await sakaAlert.confirm({
+                        title: sakaT('mt_del_title'),
+                        message: sakaT('mt_del_msg', { name: cellText(td) }),
+                        confirmText: sakaT('mt_del_yes')
+                    });
+                    if (!ya) return;
+                    busy.add(td);
+                    try {
+                        const res = await sakaApi(endpoint(type, id), 'DELETE');
+                        if (!res) return;
+                        const tr = td.closest('tr');
+                        clear(td); // dikosongkan di tempat, kolom tidak bergeser
+                        if (!tr.querySelector('td[data-id]')) {
+                            tr.remove();
+                            renumber();
+                        }
+                        refreshSelects();
+                        sakaAlert.success({
+                            title: res.data.result === 'archived' ? sakaT('mt_del_archived') : sakaT('mt_del_done'),
+                            message: res.message
+                        });
+                    } catch (err) {
+                        sakaAlert.error({ title: sakaT('mt_err_del'), message: errText(err) });
+                    } finally {
+                        busy.delete(td);
+                    }
                 });
             })();
 

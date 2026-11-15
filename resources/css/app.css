@@ -3556,6 +3556,42 @@ html[data-theme="dark"] .mt-toast.err { color: #2A0A12; }
 }
 .mt-cancelbtn:hover { background: color-mix(in srgb, var(--error-color) 18%, transparent); color: var(--error-color); }
 
+/* Tab Opsi: sel diedit langsung, tombol hapus per sel, simbol status dari data-stage */
+.mt-table td[data-type] { white-space: nowrap; }
+.mt-ctext { display: inline-block; min-width: 72px; padding: 3px 6px; border-radius: 6px; outline: none; cursor: text; }
+.mt-ctext[contenteditable="false"] { cursor: default; }
+.mt-ctext:empty::before { content: "\2014"; color: var(--text-muted); opacity: 0.45; }
+.mt-ctext:focus { background: var(--input-bg); box-shadow: 0 0 0 2px var(--pink-accent); }
+.mt-celldel {
+    width: 24px;
+    height: 24px;
+    margin-left: 6px;
+    border: 0;
+    border-radius: 8px;
+    display: inline-grid;
+    place-items: center;
+    vertical-align: middle;
+    cursor: pointer;
+    background: color-mix(in srgb, var(--error-color) 14%, transparent);
+    opacity: 0;
+    transition: opacity 0.15s, background 0.2s;
+}
+.mt-celldel:hover { background: color-mix(in srgb, var(--error-color) 28%, transparent); }
+.mt-celldel svg { width: 14px; height: 14px; }
+.mt-table td:hover .mt-celldel, .mt-celldel:focus-visible { opacity: 1; }
+@media (hover: none) { .mt-celldel { opacity: 1; } }
+.mt-stage { margin-top: 6px; }
+.mt-stage.is-invalid { border-color: var(--error-color); }
+td[data-type="status"][data-stage] .mt-ctext::before { margin-right: 6px; color: var(--text-muted); }
+td[data-type="status"][data-stage="unapplied"] .mt-ctext::before { content: "\25CB"; }
+td[data-type="status"][data-stage="applied"] .mt-ctext::before { content: "\25D0"; }
+td[data-type="status"][data-stage="screening"] .mt-ctext::before { content: "\25D1"; }
+td[data-type="status"][data-stage="interview"] .mt-ctext::before { content: "\25C6"; }
+td[data-type="status"][data-stage="offering"] .mt-ctext::before { content: "\2605"; }
+td[data-type="status"][data-stage="accepted"] .mt-ctext::before { content: "\2713"; }
+td[data-type="status"][data-stage="cancelled"] .mt-ctext::before { content: "\2296"; }
+td[data-type="status"][data-stage="rejected"] .mt-ctext::before { content: "\2715"; }
+
 /* ===================================================================
    REVISI DATA MASTER: tombol upload pink, filter lengkap, kanban sticky
    =================================================================== */
