@@ -24,9 +24,38 @@ document.addEventListener('click', (e) => {
     if (hasNav) return;                                            // biar link / PJAX yang pindah halaman
     e.preventDefault();
     e.stopImmediatePropagation();
-    if (typeof sakaPjaxGo === 'function' && document.getElementById('app-sidebar')) sakaPjaxGo('/master-data');
-    else window.location.href = '/master-data';
+    if (typeof sakaPjaxGo === 'function' && document.getElementById('app-sidebar')) sakaPjaxGo('/master');
+    else window.location.href = '/master';
 }, true);
+
+/**
+ * Satu pintu untuk semua fetch JSON ke server (CSRF, Accept, sesi habis, error).
+ * - Sukses: mengembalikan JSON. Sesi habis (401/419): pindah ke login, mengembalikan null.
+ * - Gagal: melempar { status, message, errors } untuk ditangani pemanggil.
+ * - Body FormData dikirim apa adanya; browser mengisi Content-Type (boundary) sendiri.
+ */
+async function sakaApi(url, method = 'GET', body = null) {
+    const meta = document.querySelector('meta[name="csrf-token"]');
+    const token = meta ? meta.getAttribute('content') : (window.sakaCsrf || '');
+    const isForm = typeof FormData !== 'undefined' && body instanceof FormData;
+
+    const headers = { 'Accept': 'application/json', 'X-CSRF-TOKEN': token };
+    if (body && !isForm) headers['Content-Type'] = 'application/json';
+
+    const res = await fetch(url, {
+        method,
+        credentials: 'same-origin',
+        headers,
+        body: body ? (isForm ? body : JSON.stringify(body)) : null
+    });
+
+    if (res.status === 401 || res.status === 419) { window.location.assign('/login'); return null; }
+
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok) throw { status: res.status, message: json.message, errors: json.errors };
+    return json;
+}
+window.sakaApi = sakaApi;
 
 document.addEventListener('DOMContentLoaded', () => {
     console.log('SAKA Frontend Environment Initialized.');
@@ -597,16 +626,6 @@ function setupAvatarUpload() {
         msg.classList.toggle('is-error', !!bad);
     };
 
-    // Kembalikan null kalau sesi habis (sudah dialihkan ke login)
-    const send = async (url, options) => {
-        const meta = document.querySelector('meta[name="csrf-token"]');
-        const res = await fetch(url, Object.assign({
-            credentials: 'same-origin',
-            headers: { 'Accept': 'application/json', 'X-CSRF-TOKEN': meta ? meta.getAttribute('content') : '' }
-        }, options));
-        if (res.status === 401 || res.status === 419) { window.location.assign('/login'); return null; }
-        return res;
-    };
 
     pick.addEventListener('click', () => { if (!busy) input.click(); });
 
@@ -625,10 +644,8 @@ function setupAvatarUpload() {
         try {
             const fd = new FormData();
             fd.append('avatar', out.blob, 'avatar.jpg');
-            const res = await send(uploadUrl, { method: 'POST', body: fd });
-            if (!res) return;
-            if (!res.ok) { say('avatar_err_upload', true); return; }
-            const json = await res.json();
+            const json = await sakaApi(uploadUrl, 'POST', fd);
+            if (!json) return; // sesi habis, sudah dialihkan ke login
             sakaApplyAvatar(json.data.avatar_url);
             say('avatar_ok', false);
         } catch (err) {
@@ -643,9 +660,8 @@ function setupAvatarUpload() {
             if (busy) return;
             busy = true;
             try {
-                const res = await send(destroyUrl, { method: 'DELETE' });
-                if (!res) return;
-                if (!res.ok) { say('avatar_err_remove', true); return; }
+                const json = await sakaApi(destroyUrl, 'DELETE');
+                if (!json) return; // sesi habis, sudah dialihkan ke login
                 sakaApplyAvatar(null);
                 say('', false);
             } catch (err) {
@@ -677,19 +693,11 @@ function setupResetLinkButton() {
         busy = true;
         btn.disabled = true;
         try {
-            const meta = document.querySelector('meta[name="csrf-token"]');
-            const res = await fetch(url, {
-                method: 'POST',
-                credentials: 'same-origin',
-                headers: { 'Accept': 'application/json', 'X-CSRF-TOKEN': meta ? meta.getAttribute('content') : '' }
-            });
-            if (res.status === 401 || res.status === 419) { window.location.assign('/login'); return; }
-            let json = {};
-            try { json = await res.json(); } catch (e) { /* abaikan */ }
-            if (res.ok) window.sakaAlert.success({ title: 'Terkirim', message: json.message });
-            else fail(json.message || 'Gagal mengirim tautan, coba lagi.');
+            const json = await sakaApi(url, 'POST');
+            if (!json) return; // sesi habis, sudah dialihkan ke login
+            window.sakaAlert.success({ title: 'Terkirim', message: json.message });
         } catch (err) {
-            fail('Gagal mengirim tautan, coba lagi.');
+            fail((err && err.message) || 'Gagal mengirim tautan, coba lagi.');
         } finally {
             busy = false;
             btn.disabled = false;
@@ -1570,16 +1578,7 @@ function sakaSavePreference(change) {
         const body = sakaPrefPending;
         sakaPrefPending = {};
         try {
-            await fetch(window.sakaPrefUrl, {
-                method: 'PATCH',
-                credentials: 'same-origin',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Accept': 'application/json',
-                    'X-CSRF-TOKEN': window.sakaCsrf || ''
-                },
-                body: JSON.stringify(body)
-            });
+            await sakaApi(window.sakaPrefUrl, 'PATCH', body);
         } catch (e) { /* abaikan: tampilan sudah berubah, tersimpan lokal */ }
     }, 300);
 }
@@ -3625,34 +3624,24 @@ function setupProfileForm() {
 
     btn.addEventListener('click', async () => {
         clearErrors();
-        const meta = document.querySelector('meta[name="csrf-token"]');
         btn.disabled = true;
         try {
-            const res = await fetch(btn.dataset.updateUrl, {
-                method: 'PATCH',
-                credentials: 'same-origin',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Accept': 'application/json',
-                    'X-CSRF-TOKEN': meta ? meta.getAttribute('content') : ''
-                },
-                body: JSON.stringify({ name: nameInput.value })
-            });
-
-            // Sesi habis atau token CSRF kedaluwarsa: kembali ke login
-            if (res.status === 401 || res.status === 419) { window.location.href = '/login'; return; }
-
-            const json = await res.json().catch(() => ({}));
-
-            if (res.status === 422) {
-                const errs = json.errors || {};
-                if (errs.name) showError(nameInput, errs.name[0]);
-                return;
+            let json;
+            try {
+                json = await sakaApi(btn.dataset.updateUrl, 'PATCH', { name: nameInput.value });
+            } catch (err) {
+                if (err && err.status === 422) {
+                    const errs = err.errors || {};
+                    if (errs.name) showError(nameInput, errs.name[0]);
+                    return;
+                }
+                if (err && err.status) {
+                    window.sakaAlert.error({ title: 'Gagal menyimpan', message: err.message || 'Terjadi kesalahan, coba lagi.' });
+                    return;
+                }
+                throw err; // gangguan jaringan: ditangani catch di bawah
             }
-            if (!res.ok) {
-                window.sakaAlert.error({ title: 'Gagal menyimpan', message: json.message || 'Terjadi kesalahan, coba lagi.' });
-                return;
-            }
+            if (!json) return; // sesi habis, sudah dialihkan ke login
 
             // Tampilan ikut data terbaru dari server (email sudah huruf kecil)
             const d = json.data;
