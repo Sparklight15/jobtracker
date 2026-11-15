@@ -6,15 +6,6 @@
   </p>
 
   <img src="docs/image/poster-saka.gif" alt="Poster animasi SAKA" width="100%">
-
-  <p>
-    <a href="URL_WEBSITE_KAMU_DISINI" target="_blank">
-      <img src="https://img.shields.io/badge/VISIT_WEBSITE-007EC6?style=for-the-badge&logo=google-chrome&logoColor=white" alt="Visit Website">
-    </a>
-    <a href="URL_VIDEO_YOUTUBE_DISINI" target="_blank">
-      <img src="https://img.shields.io/badge/VIDEO_DEMO-E53935?style=for-the-badge&logo=youtube&logoColor=white" alt="Video Demo">
-    </a>
-  </p>
 </div>
 
 ---
@@ -35,7 +26,7 @@
 | 1 | **AI/ML Job Extractor** | Unggah poster atau *screenshot* loker, sistem akan otomatis membaca dan merapikan informasi penting (posisi, perusahaan, gaji, syarat, dll.) tanpa input detail loker satu per satu. |
 | 2 | **Kanban Board Interaktif** | Pantau tahapan lamaran kerja secara visual, mulai dari tahap lamaran dikirim hingga diterima atau ditolak. |
 | 3 | **Dashboard & Statistik** | Analisis tren lamaran, tingkat respon (*response rate*), dan pengingat *deadline* terdekat secara *real-time*. |
-| 4 | **Responsive & Modern UI** | Antarmuka yang bersih, cepat, dan nyaman diakses dari berbagai perangkat. |
+| 4 | **Responsive & Modern UI** | Antarmuka yang nyaman diakses dari berbagai perangkat. |
 
 ---
 
@@ -53,7 +44,7 @@
 
 | Status | Keterangan |
 | :---: | :--- |
-| **COMING SOON** | Panduan instalasi dan *local setup* untuk project ini akan segera diperbarui. Silakan kunjungi tautan **Visit Website** di atas untuk melihat langsung aplikasi yang sudah berjalan. |
+| **COMING SOON** | Panduan instalasi dan *local setup* untuk project ini akan segera diperbarui. |
 
 ---
 
@@ -63,6 +54,19 @@
 | :--- | :--- |
 | **Mockup** | [`docs/mockup`](https://github.com/Sparklight15/jobtracker/blob/main/docs/mockup) |
 | **Design Tool** | Claude Design |
+
+---
+
+## 6. Penutup
+
+| Kategori | Informasi Kontak & Tautan Terkait |
+| :--- | :--- |
+| **Email** | [emailkamu@domain.com](mailto:emailkamu@domain.com) |
+| **LinkedIn** | [linkedin.com/in/username](https://linkedin.com/in/username) |
+| **Website Profile** | [namaprofile.com](https://namaprofile.com) |
+| **Link Website Project** | [saka-jobtracker.com](https://saka-jobtracker.com) |
+| **Link Video Demo** | [Watch on YouTube](https://youtube.com/watch?v=dummy) |
+| **Link PPT** | [Download Presentation (Google Slides / PDF)](https://docs.google.com/presentation/d/dummy) |
 
 ---
 
