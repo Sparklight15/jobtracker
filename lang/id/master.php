@@ -15,6 +15,12 @@ return [
     'status_in_use' => 'Status ini masih dipakai lowongan. Pindahkan lowongan ke status lain dulu.',
     'last_required_status' => 'Status ini tidak bisa dihapus: harus selalu ada minimal satu status bermakna ":stage".',
     'status_changed' => 'Status lowongan diperbarui.',
+    'status_invalid' => 'Status tidak valid atau sudah diarsipkan.',
+    'option_invalid' => 'Pilihan tidak valid atau sudah diarsipkan.',
+
+    'job_created' => 'Lowongan ditambahkan.',
+    'job_updated' => 'Lowongan diperbarui.',
+    'job_deleted' => 'Lowongan dihapus.',
 
     'forbidden' => 'Kamu tidak punya akses ke data ini.',
     'not_found' => 'Data tidak ditemukan.',

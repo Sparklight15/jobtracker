@@ -5,6 +5,7 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\ResetPasswordController;
+use App\Http\Controllers\JobController;
 use App\Http\Controllers\MasterController;
 use App\Http\Controllers\OptionController;
 use App\Http\Controllers\Profile\AvatarController;
@@ -67,6 +68,10 @@ Route::middleware('auth')->group(function () {
         Route::post('/statuses', [StatusController::class, 'store'])->name('statuses.store');
         Route::patch('/statuses/{status}', [StatusController::class, 'update'])->name('statuses.update');
         Route::delete('/statuses/{status}', [StatusController::class, 'destroy'])->name('statuses.destroy');
+
+        Route::post('/jobs', [JobController::class, 'store'])->name('jobs.store');
+        Route::patch('/jobs/{job}', [JobController::class, 'update'])->name('jobs.update');
+        Route::delete('/jobs/{job}', [JobController::class, 'destroy'])->name('jobs.destroy');
     });
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
