@@ -483,6 +483,10 @@
                         @include('master.modal-select', ['k' => 'priority_id', 'type' => 'priority'])
                     </div>
                     <div class="form-row" style="margin:0;">
+                        <label>Dikirim ke</label>
+                        @include('master.modal-select', ['k' => 'sent_to_id', 'type' => 'sent_to'])
+                    </div>
+                    <div class="form-row" style="margin:0;">
                         <label data-i18n="lbl_deadline">Deadline Lowongan</label>
                         <input class="input-field" type="date" data-mk="deadline">
                     </div>
@@ -990,7 +994,7 @@
                     industry: L.industry_id || '', loc: L.location_id || '', work: L.work_system_id || '',
                     contract: L.contract_id || '', smin: s.salary_min || '', smax: s.salary_max || '',
                     source: L.source_id || '', link: s.link || '', deadline: s.deadline || '',
-                    applied: s.applied_at || '', sentTo: '', status: L.status_id || '', prio: L.priority_id || '',
+                    applied: s.applied_at || '', sentTo: L.sent_to_id || '', status: L.status_id || '', prio: L.priority_id || '',
                     cv: s.needs_cv, port: s.needs_portfolio, cover: s.needs_cover, cert: s.needs_cert,
                     recruiter: s.recruiter_name || '', contact: s.recruiter_contact || '', notes: s.notes || ''
                 };
