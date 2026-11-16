@@ -319,7 +319,9 @@
                                 <th class="mt-sr" data-head="Hapus" data-i18n="mt_th_delete">Hapus</th>
                             </tr>
                         </thead>
-                        <tbody id="mt-data-body"></tbody>
+                        <tbody id="mt-data-body">
+@include('master.job-rows')
+</tbody>
                     </table>
                 </div>
 
@@ -773,8 +775,8 @@
                 },
                 {
                     k: 'loc',
-                    t: 'text',
-                    ph: 'Lokasi'
+                    t: 'select',
+                    opsi: 8
                 },
                 {
                     k: 'work',
@@ -1161,7 +1163,8 @@
             };
 
             /* ---------- simpan baris ---------- */
-            const save = () => {
+            let posting = false;
+            const save = async () => {
                 const d = collect();
                 const els = (k) => newRow.querySelector(`[data-k="${k}"]`);
                 let bad = null,
@@ -1186,7 +1189,66 @@
                     return;
                 }
 
+                if (posting) return;
+                const idOf = (k) => {
+                    const o = els(k).selectedOptions && els(k).selectedOptions[0];
+                    return o && o.dataset.id ? +o.dataset.id : null;
+                };
+                const num = (v) => {
+                    const n = String(v || '').replace(/\D/g, '');
+                    return n ? +n : null;
+                };
+                const statusId = idOf('status');
+                if (!statusId) {
+                    els('status').classList.add('is-invalid');
+                    els('status').focus();
+                    toast('Pilih status lamaran.', true);
+                    return;
+                }
+                posting = true;
+                let saved;
+                try {
+                    saved = await sakaApi('/jobs', 'POST', {
+                        title: d.title,
+                        company: d.company,
+                        status_id: statusId,
+                        industry_id: idOf('industry'),
+                        location_id: idOf('loc'),
+                        work_system_id: idOf('work'),
+                        contract_id: idOf('contract'),
+                        source_id: idOf('source'),
+                        sent_to_id: idOf('sentTo'),
+                        priority_id: idOf('prio'),
+                        salary_min: num(d.smin),
+                        salary_max: num(d.smax),
+                        found_at: d.found || null,
+                        deadline: d.deadline || null,
+                        applied_at: d.applied || null,
+                        link: d.link || null,
+                        recruiter_name: d.recruiter || null,
+                        recruiter_contact: d.contact || null,
+                        needs_cv: d.cv,
+                        needs_portfolio: d.port,
+                        needs_cover: d.cover,
+                        needs_cert: d.cert,
+                        notes: d.notes || null
+                    });
+                } catch (err) {
+                    const first = err && err.errors ? Object.values(err.errors)[0] : null;
+                    sakaAlert.error({
+                        title: sakaT('mt_err_save'),
+                        message: (first && first[0]) || (err && err.status && err.message) || sakaT('mt_err_net')
+                    });
+                    return;
+                } finally {
+                    posting = false;
+                }
+                if (!saved) return;
+                d.found = saved.data.found_at || d.found;
+                d.applied = saved.data.applied_at || '';
+
                 const tr = buildRow(d);
+                tr.dataset.id = saved.data.id;
                 rows.push(tr);
                 addCard(tr, d);
                 resetNewRow();
@@ -1228,15 +1290,36 @@
             newRow.querySelector('#mt-save-row').addEventListener('click', save);
             newRow.querySelector('#mt-cancel-row').addEventListener('click', closeForm);
 
-            tbody.addEventListener('click', (e) => {
+            tbody.addEventListener('click', async (e) => {
                 const del = e.target.closest('.mt-del');
                 if (!del) return;
                 const tr = del.closest('tr');
-                if (!tr || tr === newRow || !confirm('Hapus baris ini?')) return;
-                const i = rows.indexOf(tr);
-                if (i > -1) rows.splice(i, 1);
-                removeCard(tr);
-                render();
+                if (!tr || tr === newRow || tr.dataset.busy) return;
+                const ya = await sakaAlert.confirm({
+                    title: sakaT('mt_delrow_title'),
+                    message: sakaT('mt_delrow_msg'),
+                    confirmText: sakaT('mt_del_yes')
+                });
+                if (!ya) return;
+                tr.dataset.busy = '1';
+                try {
+                    if (tr.dataset.id) {
+                        const res = await sakaApi('/jobs/' + tr.dataset.id, 'DELETE');
+                        if (!res) return;
+                    }
+                    const i = rows.indexOf(tr);
+                    if (i > -1) rows.splice(i, 1);
+                    removeCard(tr);
+                    render();
+                    sakaAlert.success({ title: sakaT('mt_del_done'), message: sakaT('mt_delrow_done') });
+                } catch (err) {
+                    sakaAlert.error({
+                        title: sakaT('mt_err_del'),
+                        message: (err && err.status && err.message) || sakaT('mt_err_net')
+                    });
+                } finally {
+                    delete tr.dataset.busy;
+                }
             });
             pager.addEventListener('click', (e) => {
                 const b = e.target.closest('[data-page]');
