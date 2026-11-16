@@ -53,7 +53,7 @@ class DashboardMetricsTest extends TestCase
     /**
      * @return array<string, mixed>
      */
-    private function run(?User $user = null): array
+    private function metrics(?User $user = null): array
     {
         return (new BuildDashboardMetricsAction)->execute(
             $user ?? $this->user,
@@ -64,7 +64,7 @@ class DashboardMetricsTest extends TestCase
 
     public function test_user_without_data_gets_zeros(): void
     {
-        $m = $this->run();
+        $m = $this->metrics();
 
         $this->assertSame(0, $m['applied']);
         $this->assertEquals(0.0, $m['response_rate']);
@@ -86,7 +86,7 @@ class DashboardMetricsTest extends TestCase
         $other = User::factory()->create();
         $this->job($this->makeStatus('Dilamar', StageKey::Applied, $other), ['applied_at' => '2026-10-10'], $other);
 
-        $this->assertSame(2, $this->run()['applied']);
+        $this->assertSame(2, $this->metrics()['applied']);
     }
 
     public function test_response_and_interview_rates_follow_status_history(): void
@@ -111,7 +111,7 @@ class DashboardMetricsTest extends TestCase
         $this->history($interviewed, $applied);
         $this->history($interviewed, $interview);
 
-        $m = $this->run();
+        $m = $this->metrics();
 
         $this->assertSame(4, $m['applied']);
         $this->assertEquals(75.0, $m['response_rate']);
@@ -124,7 +124,7 @@ class DashboardMetricsTest extends TestCase
         $this->job($applied, ['found_at' => '2026-10-01', 'applied_at' => '2026-10-03']);
         $this->job($applied, ['found_at' => '2026-10-01', 'applied_at' => '2026-10-05']);
 
-        $this->assertEquals(3.0, $this->run()['avg_days_to_apply']);
+        $this->assertEquals(3.0, $this->metrics()['avg_days_to_apply']);
     }
 
     public function test_ghosted_counts_only_old_jobs_still_in_applied_stage(): void
@@ -136,7 +136,7 @@ class DashboardMetricsTest extends TestCase
         $this->job($applied, ['status_changed_at' => now()->subDays(3)]);
         $this->job($screening, ['status_changed_at' => now()->subDays(20)]);
 
-        $this->assertSame(1, $this->run()['ghosted']);
+        $this->assertSame(1, $this->metrics()['ghosted']);
     }
 
     public function test_deadline_soon_counts_only_unapplied_jobs_due_within_seven_days(): void
@@ -150,7 +150,7 @@ class DashboardMetricsTest extends TestCase
         $this->job($unapplied, ['deadline' => today()->subDay()->toDateString()]);
         $this->job($applied, ['deadline' => today()->addDays(2)->toDateString()]);
 
-        $this->assertSame(2, $this->run()['deadline_soon']);
+        $this->assertSame(2, $this->metrics()['deadline_soon']);
     }
 
     public function test_delta_compares_with_the_previous_period_of_equal_length(): void
@@ -162,7 +162,7 @@ class DashboardMetricsTest extends TestCase
             $this->job($applied, ['applied_at' => $date]);
         }
 
-        $this->assertEquals(50.0, $this->run()['delta']['applied_pct']);
+        $this->assertEquals(50.0, $this->metrics()['delta']['applied_pct']);
     }
 
     public function test_weekly_sparkline_has_ten_buckets_ending_on_the_last_day(): void
@@ -172,7 +172,7 @@ class DashboardMetricsTest extends TestCase
         $this->job($applied, ['applied_at' => '2026-10-24']);
         $this->job($applied, ['applied_at' => '2026-10-23']);
 
-        $spark = $this->run()['spark_applied'];
+        $spark = $this->metrics()['spark_applied'];
 
         $this->assertCount(10, $spark);
         $this->assertSame(2, $spark[9]);
