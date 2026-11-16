@@ -21,6 +21,7 @@ return [
     'job_created' => 'Lowongan ditambahkan.',
     'job_updated' => 'Lowongan diperbarui.',
     'job_deleted' => 'Lowongan dihapus.',
+    'salary_range_invalid' => 'Gaji maksimum tidak boleh lebih kecil dari gaji minimum.',
 
     'forbidden' => 'Kamu tidak punya akses ke data ini.',
     'not_found' => 'Data tidak ditemukan.',
