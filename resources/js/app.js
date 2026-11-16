@@ -791,9 +791,59 @@ function setupKanbanModal() {
         cancelBtn.addEventListener('click', closeModal);
     }
     if (saveBtn) {
-        saveBtn.addEventListener('click', () => {
-            alert('Data lowongan berhasil disimpan ke Data Master & Kanban!');
-            closeModal();
+        let saving = false;
+        const fields = () => Array.from(modal.querySelectorAll('[data-mk]'));
+        const resetForm = () => fields().forEach(el => {
+            if (el.type === 'checkbox') el.checked = false;
+            else if (el.tagName === 'SELECT') el.selectedIndex = Math.max(0, Array.from(el.options).findIndex(o => o.defaultSelected));
+            else el.value = '';
+        });
+        saveBtn.addEventListener('click', async () => {
+            if (saving) return;
+            const body = {};
+            const labels = {};
+            fields().forEach(el => {
+                const k = el.dataset.mk;
+                if (el.type === 'checkbox') { body[k] = el.checked; return; }
+                let v = el.value.trim();
+                if (el.tagName === 'SELECT') labels[k] = v ? el.options[el.selectedIndex].text : '';
+                if (v === '') return;
+                if (k === 'salary_min' || k === 'salary_max') {
+                    v = v.replace(/\D/g, '');
+                    if (v === '') return;
+                    v = Number(v);
+                } else if (/_id$/.test(k)) {
+                    v = Number(v);
+                }
+                body[k] = v;
+            });
+            if (!body.title || !body.company) {
+                sakaAlert.error({ title: sakaT('mt_err_save'), message: 'Judul lowongan dan nama perusahaan wajib diisi.' });
+                return;
+            }
+            if (!body.status_id) {
+                sakaAlert.error({ title: sakaT('mt_err_save'), message: 'Pilih status lamaran.' });
+                return;
+            }
+            saving = true;
+            saveBtn.disabled = true;
+            try {
+                const saved = await sakaApi('/jobs', 'POST', body);
+                if (!saved) return;
+                closeModal();
+                resetForm();
+                modal.dispatchEvent(new CustomEvent('saka:job-created', { detail: { data: saved.data, labels } }));
+                sakaAlert.success({ title: saved.message || 'OK', message: '' });
+            } catch (err) {
+                const first = err && err.errors ? Object.values(err.errors)[0] : null;
+                sakaAlert.error({
+                    title: sakaT('mt_err_save'),
+                    message: (first && first[0]) || (err && err.status && err.message) || sakaT('mt_err_net')
+                });
+            } finally {
+                saving = false;
+                saveBtn.disabled = false;
+            }
         });
     }
 

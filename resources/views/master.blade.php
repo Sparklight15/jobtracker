@@ -414,23 +414,21 @@
                 <div style="display:grid; grid-template-columns: 1fr 1fr; gap:14px;">
                     <div class="form-row" style="margin:0;">
                         <label data-i18n="lbl_pos">Judul Lowongan / Posisi *</label>
-                        <input class="input-field" type="text" placeholder="cth: Frontend Developer"
+                        <input class="input-field" type="text" data-mk="title" placeholder="cth: Frontend Developer"
                             data-i18n-placeholder="mt_ph_pos">
                     </div>
                     <div class="form-row" style="margin:0;">
                         <label data-i18n="lbl_comp">Nama Perusahaan *</label>
-                        <input class="input-field" type="text" placeholder="cth: PT Maju Digital"
+                        <input class="input-field" type="text" data-mk="company" placeholder="cth: PT Maju Digital"
                             data-i18n-placeholder="mt_ph_comp">
                     </div>
                     <div class="form-row" style="margin:0;">
                         <label data-i18n="lbl_ind">Industri</label>
-                        <input class="input-field" type="text" placeholder="cth: Teknologi / E-commerce"
-                            data-i18n-placeholder="mt_ph_ind">
+                        @include('master.modal-select', ['k' => 'industry_id', 'type' => 'industry'])
                     </div>
                     <div class="form-row" style="margin:0;">
                         <label data-i18n="lbl_source">Sumber Lowongan</label>
-                        <input class="input-field" type="text" placeholder="cth: LinkedIn / JobStreet"
-                            data-i18n-placeholder="mt_ph_src">
+                        @include('master.modal-select', ['k' => 'source_id', 'type' => 'source'])
                     </div>
                 </div>
             </div>
@@ -443,31 +441,28 @@
                 <div style="display:grid; grid-template-columns: 1fr 1fr; gap:14px;">
                     <div class="form-row" style="margin:0;">
                         <label data-i18n="lbl_loc">Lokasi</label>
-                        <input class="input-field" type="text" placeholder="cth: Jakarta / Bandung"
-                            data-i18n-placeholder="mt_ph_loc">
+                        @include('master.modal-select', ['k' => 'location_id', 'type' => 'location'])
                     </div>
                     <div class="form-row" style="margin:0;">
                         <label data-i18n="lbl_workstyle">Sistem Kerja</label>
-                        <input class="input-field" type="text" placeholder="cth: WFO / WFH / Hybrid"
-                            data-i18n-placeholder="mt_ph_ws">
+                        @include('master.modal-select', ['k' => 'work_system_id', 'type' => 'work_system'])
                     </div>
                     <div class="form-row" style="margin:0;">
                         <label data-i18n="lbl_contract">Tipe Kontrak</label>
-                        <input class="input-field" type="text" placeholder="cth: Full-time / Magang"
-                            data-i18n-placeholder="mt_ph_ct">
+                        @include('master.modal-select', ['k' => 'contract_id', 'type' => 'contract'])
                     </div>
                     <div class="form-row" style="margin:0;">
                         <label data-i18n="lbl_link">Link Loker (URL)</label>
-                        <input class="input-field" type="url" placeholder="https://...">
+                        <input class="input-field" type="url" data-mk="link" placeholder="https://...">
                     </div>
                     <div class="form-row" style="margin:0;">
                         <label data-i18n="lbl_min_salary">Gaji Minimum</label>
-                        <input class="input-field" type="text" placeholder="cth: Rp 5.000.000"
+                        <input class="input-field" type="text" data-mk="salary_min" placeholder="cth: Rp 5.000.000"
                             data-i18n-placeholder="mt_ph_min">
                     </div>
                     <div class="form-row" style="margin:0;">
                         <label data-i18n="lbl_max_salary">Gaji Maksimum</label>
-                        <input class="input-field" type="text" placeholder="cth: Rp 8.000.000"
+                        <input class="input-field" type="text" data-mk="salary_max" placeholder="cth: Rp 8.000.000"
                             data-i18n-placeholder="mt_ph_max">
                     </div>
                 </div>
@@ -481,20 +476,19 @@
                 <div style="display:grid; grid-template-columns: 1fr 1fr; gap:14px;">
                     <div class="form-row" style="margin:0;">
                         <label data-i18n="lbl_status">Status Lamaran</label>
-                        <input class="input-field" type="text" value="Belum Dilamar">
+                        @include('master.modal-select', ['k' => 'status_id', 'type' => 'status'])
                     </div>
                     <div class="form-row" style="margin:0;">
                         <label data-i18n="lbl_prio">Skala Prioritas</label>
-                        <input class="input-field" type="text" placeholder="Tinggi / Sedang / Rendah"
-                            data-i18n-placeholder="mt_ph_prio">
+                        @include('master.modal-select', ['k' => 'priority_id', 'type' => 'priority'])
                     </div>
                     <div class="form-row" style="margin:0;">
                         <label data-i18n="lbl_deadline">Deadline Lowongan</label>
-                        <input class="input-field" type="date">
+                        <input class="input-field" type="date" data-mk="deadline">
                     </div>
                     <div class="form-row" style="margin:0;">
                         <label data-i18n="lbl_date_applied">Tanggal Melamar</label>
-                        <input class="input-field" type="date">
+                        <input class="input-field" type="date" data-mk="applied_at">
                     </div>
                 </div>
             </div>
@@ -507,27 +501,27 @@
                 <div style="display:grid; grid-template-columns: 1fr 1fr; gap:14px; margin-bottom:14px;">
                     <div class="form-row" style="margin:0;">
                         <label data-i18n="lbl_recruiter">Nama Recruiter</label>
-                        <input class="input-field" type="text" placeholder="cth: Rina Hartono"
+                        <input class="input-field" type="text" data-mk="recruiter_name" placeholder="cth: Rina Hartono"
                             data-i18n-placeholder="mt_ph_rec">
                     </div>
                     <div class="form-row" style="margin:0;">
                         <label data-i18n="lbl_contact">Kontak Recruiter</label>
-                        <input class="input-field" type="text" placeholder="cth: rina@email.com"
+                        <input class="input-field" type="text" data-mk="recruiter_contact" placeholder="cth: rina@email.com"
                             data-i18n-placeholder="mt_ph_contact">
                     </div>
                 </div>
                 <label style="margin-bottom:8px; font-weight:600; font-size:12px;" data-i18n="lbl_files">Kelengkapan
                     Berkas:</label>
                 <div style="display:flex; gap:16px; flex-wrap:wrap; font-size:13px;">
-                    <label style="display:flex; align-items:center; gap:6px; cursor:pointer;"><input type="checkbox"
+                    <label style="display:flex; align-items:center; gap:6px; cursor:pointer;"><input type="checkbox" data-mk="needs_cv"
                             style="accent-color:var(--link-color);"> <span data-i18n="chk_cv">Perlu CV</span></label>
-                    <label style="display:flex; align-items:center; gap:6px; cursor:pointer;"><input type="checkbox"
+                    <label style="display:flex; align-items:center; gap:6px; cursor:pointer;"><input type="checkbox" data-mk="needs_portfolio"
                             style="accent-color:var(--link-color);"> <span data-i18n="chk_portfolio">Perlu
                             Portofolio</span></label>
-                    <label style="display:flex; align-items:center; gap:6px; cursor:pointer;"><input type="checkbox"
+                    <label style="display:flex; align-items:center; gap:6px; cursor:pointer;"><input type="checkbox" data-mk="needs_cover"
                             style="accent-color:var(--link-color);"> <span data-i18n="chk_cover">Perlu Surat
                             Lamaran</span></label>
-                    <label style="display:flex; align-items:center; gap:6px; cursor:pointer;"><input type="checkbox"
+                    <label style="display:flex; align-items:center; gap:6px; cursor:pointer;"><input type="checkbox" data-mk="needs_cert"
                             style="accent-color:var(--link-color);"> <span data-i18n="chk_cert">Perlu
                             Sertifikat</span></label>
                 </div>
@@ -535,7 +529,7 @@
 
             <div class="form-row">
                 <label data-i18n="lbl_notes">Catatan Tambahan</label>
-                <input class="input-field" type="text" placeholder="cth: Syarat tambahan, max usia 27, dll...">
+                <input class="input-field" type="text" data-mk="notes" placeholder="cth: Syarat tambahan, max usia 27, dll...">
             </div>
 
             <div style="display:flex; gap:12px; margin-top:24px;">
@@ -985,6 +979,33 @@
                 bump(col, -1);
                 notifyKanban();
             };
+
+            /* ---------- lowongan baru dari modal "Form Lowongan Pekerjaan" ---------- */
+            const modalEl = document.getElementById('master-form-modal');
+            if (modalEl) modalEl.addEventListener('saka:job-created', (ev) => {
+                const s = ev.detail.data;
+                const L = ev.detail.labels || {};
+                const d = {
+                    found: s.found_at || '', title: s.title, company: s.company,
+                    industry: L.industry_id || '', loc: L.location_id || '', work: L.work_system_id || '',
+                    contract: L.contract_id || '', smin: s.salary_min || '', smax: s.salary_max || '',
+                    source: L.source_id || '', link: s.link || '', deadline: s.deadline || '',
+                    applied: s.applied_at || '', sentTo: '', status: L.status_id || '', prio: L.priority_id || '',
+                    cv: s.needs_cv, port: s.needs_portfolio, cover: s.needs_cover, cert: s.needs_cert,
+                    recruiter: s.recruiter_name || '', contact: s.recruiter_contact || '', notes: s.notes || ''
+                };
+                const tr = buildRow(d);
+                tr.dataset.id = s.id;
+                rows.push(tr);
+                addCard(tr, d, s);
+                if (searchEl && state.q) {
+                    searchEl.value = '';
+                    state.q = '';
+                }
+                if (filterCount()) resetFilter(false);
+                state.page = 1e9;
+                render();
+            });
 
             /* ---------- pindah kartu: menu "Pindah ke..." + drag and drop ---------- */
             const kbBoard = document.querySelector('.kb-board');
