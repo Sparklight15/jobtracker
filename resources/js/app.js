@@ -49,13 +49,32 @@ async function sakaApi(url, method = 'GET', body = null) {
         body: body ? (isForm ? body : JSON.stringify(body)) : null
     });
 
-    if (res.status === 401 || res.status === 419) { window.location.assign('/login'); return null; }
+    if (res.status === 401 || res.status === 419) { sakaSessionExpired(res.status); return null; }
 
     const json = await res.json().catch(() => ({}));
     if (!res.ok) throw { status: res.status, message: json.message, errors: json.errors };
     return json;
 }
 window.sakaApi = sakaApi;
+
+// Sesi habis (401) atau token CSRF kedaluwarsa (419): beri tahu dulu, jangan pindah halaman diam-diam.
+let sakaSessionShown = false;
+function sakaSessionExpired(status) {
+    if (sakaSessionShown || window.location.pathname === '/login') return;
+    sakaSessionShown = true;
+    const needLogin = status === 401;
+    const go = () => {
+        if (needLogin) window.location.assign('/login');
+        else window.location.reload();
+    };
+    const a = window.sakaAlert;
+    if (!a || typeof a.error !== 'function') { go(); return; }
+    Promise.resolve(a.error({
+        title: sakaT('err_sess_title'),
+        message: sakaT(needLogin ? 'err_sess_401' : 'err_sess_419'),
+        actions: [{ label: sakaT(needLogin ? 'err_sess_login' : 'err_sess_reload'), variant: 'primary', value: true }],
+    })).then(go, go);
+}
 
 document.addEventListener('DOMContentLoaded', () => {
     console.log('SAKA Frontend Environment Initialized.');
@@ -1065,6 +1084,11 @@ const translations = {
         mt_err_save: "Gagal menyimpan",
         mt_err_del: "Gagal menghapus",
         mt_err_net: "Tidak bisa terhubung ke server.",
+        err_sess_title: "Sesi berakhir",
+        err_sess_401: "Kamu perlu login lagi untuk melanjutkan.",
+        err_sess_419: "Halaman sudah terlalu lama terbuka. Muat ulang dulu, lalu coba lagi.",
+        err_sess_login: "Login lagi",
+        err_sess_reload: "Muat ulang",
         mt_stage_label: "Makna tahap",
         mt_stage_ph: "Makna tahap...",
         mt_toast_stage: "Pilih makna tahap untuk status baru.",
@@ -1449,6 +1473,11 @@ const translations = {
         mt_err_save: "Could not save",
         mt_err_del: "Could not delete",
         mt_err_net: "Cannot reach the server.",
+        err_sess_title: "Session ended",
+        err_sess_401: "Please log in again to continue.",
+        err_sess_419: "This page has been open too long. Reload it, then try again.",
+        err_sess_login: "Log in again",
+        err_sess_reload: "Reload",
         mt_stage_label: "Stage meaning",
         mt_stage_ph: "Stage meaning...",
         mt_toast_stage: "Pick a stage meaning for the new status.",
