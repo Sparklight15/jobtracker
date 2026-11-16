@@ -382,73 +382,7 @@
             <!-- TAB 3: VIEW KANBAN -->
             <div id="tab-content-kanban" class="tab-pane" style="display:none;">
                 <!-- Kanban Columns Container -->
-                <div class="kb-board">
-
-                    <!-- Col 1: Belum Dilamar -->
-                    <div class="kanban-col">
-                        <div class="kanban-col-header">
-                            <span class="card-label" data-i18n="col_unapplied">BELUM DILAMAR</span>
-                            <span class="kanban-count-badge">0</span>
-                        </div>
-                    </div>
-
-                    <!-- Col 2: Dilamar -->
-                    <div class="kanban-col">
-                        <div class="kanban-col-header">
-                            <span class="card-label" data-i18n="col_applied">DILAMAR</span>
-                            <span class="kanban-count-badge">0</span>
-                        </div>
-                    </div>
-
-                    <!-- Col 3: Screening -->
-                    <div class="kanban-col">
-                        <div class="kanban-col-header">
-                            <span class="card-label" data-i18n="col_screening">SCREENING</span>
-                            <span class="kanban-count-badge">0</span>
-                        </div>
-                    </div>
-
-                    <!-- Col 4: Interview -->
-                    <div class="kanban-col">
-                        <div class="kanban-col-header">
-                            <span class="card-label" data-i18n="col_interview">INTERVIEW</span>
-                            <span class="kanban-count-badge">0</span>
-                        </div>
-                    </div>
-
-                    <!-- Col 5: Offering -->
-                    <div class="kanban-col">
-                        <div class="kanban-col-header">
-                            <span class="card-label" data-i18n="col_offering">OFFERING</span>
-                            <span class="kanban-count-badge">0</span>
-                        </div>
-                    </div>
-
-                    <!-- Col 6: Diterima -->
-                    <div class="kanban-col">
-                        <div class="kanban-col-header">
-                            <span class="card-label" data-i18n="col_accepted">DITERIMA</span>
-                            <span class="kanban-count-badge">0</span>
-                        </div>
-                    </div>
-
-                    <!-- Col 7: Tidak Jadi -->
-                    <div class="kanban-col">
-                        <div class="kanban-col-header">
-                            <span class="card-label" data-i18n="col_cancelled">TIDAK JADI</span>
-                            <span class="kanban-count-badge">0</span>
-                        </div>
-                    </div>
-
-                    <!-- Col 8: Ditolak -->
-                    <div class="kanban-col">
-                        <div class="kanban-col-header">
-                            <span class="card-label" data-i18n="col_rejected">DITOLAK</span>
-                            <span class="kanban-count-badge">0</span>
-                        </div>
-                    </div>
-
-                </div>
+                @include('master.kanban-board')
             </div>
 
             <p id="opsi-hint" class="card-subtext" style="margin-top:12px; font-style:italic;"
@@ -997,17 +931,13 @@
             };
 
             /* ---------- sinkron ke papan Kanban ---------- */
-            const colIndex = (s) => {
-                const l = (s || '').toLowerCase();
-                if (/belum/.test(l)) return 0;
-                if (/screening/.test(l)) return 2;
-                if (/interview/.test(l)) return 3;
-                if (/offer/.test(l)) return 4;
-                if (/diterima/.test(l)) return 5;
-                if (/tidak jadi|batal/.test(l)) return 6;
-                if (/tolak/.test(l)) return 7;
-                if (/dilamar/.test(l)) return 1;
-                return 0;
+            const stageOfStatus = (id) => {
+                const board = document.querySelector('.kb-board');
+                try {
+                    return JSON.parse(board.dataset.stages || '{}')[id] || null;
+                } catch (e) {
+                    return null;
+                }
             };
             const notifyKanban = () => document.dispatchEvent(new CustomEvent('saka:langchange', {
                 detail: {
@@ -1021,11 +951,13 @@
                 b.dataset.total = String(Math.max(0, cur + delta));
                 b.textContent = b.dataset.total;
             };
-            const addCard = (tr, d) => {
-                const col = document.querySelectorAll('.kb-board .kanban-col')[colIndex(d.status)];
+            const addCard = (tr, d, saved) => {
+                const stage = stageOfStatus(saved && saved.status_id);
+                const col = stage && document.querySelector('.kb-board .kanban-col[data-kb-stage="' + stage + '"]');
                 if (!col) return;
                 const card = document.createElement('div');
                 card.className = 'kanban-card';
+                card.dataset.id = saved.id;
                 const key = {
                     bandung: 'loc_bandung',
                     jakarta: 'loc_jakarta',
@@ -1040,14 +972,16 @@
                     `<div style="display:flex; gap:6px; flex-wrap:wrap;">${pills.join(' ')}</div>`;
                 col.appendChild(card);
                 bump(col, 1);
-                tr._card = card;
-                tr._col = col;
                 notifyKanban();
             };
             const removeCard = (tr) => {
-                if (!tr._card) return;
-                tr._card.remove();
-                bump(tr._col, -1);
+                const id = tr.dataset.id;
+                if (!id) return;
+                const card = document.querySelector('.kb-board .kanban-card[data-id="' + id + '"]');
+                if (!card) return;
+                const col = card.closest('.kanban-col');
+                card.remove();
+                bump(col, -1);
                 notifyKanban();
             };
 
@@ -1250,7 +1184,7 @@
                 const tr = buildRow(d);
                 tr.dataset.id = saved.data.id;
                 rows.push(tr);
-                addCard(tr, d);
+                addCard(tr, d, saved.data);
                 resetNewRow();
                 if (searchEl && state.q) {
                     searchEl.value = '';
