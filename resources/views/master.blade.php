@@ -971,6 +971,7 @@
                     `<div class="card-subtext" style="margin:2px 0 10px 0;">${esc(d.title)}</div>` +
                     `<div style="display:flex; gap:6px; flex-wrap:wrap;">${pills.join(' ')}</div>`;
                 col.appendChild(card);
+                decorateCard(card);
                 bump(col, 1);
                 notifyKanban();
             };
@@ -984,6 +985,126 @@
                 bump(col, -1);
                 notifyKanban();
             };
+
+            /* ---------- pindah kartu: menu "Pindah ke..." + drag and drop ---------- */
+            const kbBoard = document.querySelector('.kb-board');
+            const kbCols = () => Array.from(document.querySelectorAll('.kb-board .kanban-col'));
+            const kbLabel = (col) => {
+                const l = col.querySelector('.card-label');
+                return l ? l.textContent.trim() : col.dataset.kbStage;
+            };
+            const syncRow = (saved) => {
+                const tr = rows.find(r => r.dataset.id === String(saved.id));
+                if (!tr) return;
+                tr.children[15].innerHTML = statusBadge(saved.status_name);
+                tr.children[13].textContent = fmtDate(saved.applied_at || '');
+            };
+            const moveCard = async (card, stage) => {
+                const to = document.querySelector('.kb-board .kanban-col[data-kb-stage="' + stage + '"]');
+                const from = card.closest('.kanban-col');
+                if (!to || to === from || card.dataset.busy) return;
+                card.dataset.busy = '1';
+                card.style.opacity = '.55';
+                try {
+                    const res = await sakaApi('/jobs/' + card.dataset.id + '/status', 'PATCH', {
+                        stage_key: stage
+                    });
+                    if (!res) return;
+                    to.appendChild(card);
+                    bump(from, -1);
+                    bump(to, 1);
+                    syncRow(res.data);
+                    notifyKanban();
+                } catch (err) {
+                    const first = err && err.errors ? Object.values(err.errors)[0] : null;
+                    sakaAlert.error({
+                        title: sakaT('mt_err_save'),
+                        message: (first && first[0]) || (err && err.status && err.message) || sakaT('mt_err_net')
+                    });
+                } finally {
+                    delete card.dataset.busy;
+                    card.style.opacity = '';
+                }
+            };
+            const closeMenu = () => {
+                document.querySelectorAll('.kb-menu').forEach(m => m.remove());
+            };
+            const openMenu = (card) => {
+                closeMenu();
+                const cur = card.closest('.kanban-col');
+                const menu = document.createElement('div');
+                menu.className = 'kb-menu';
+                menu.style.cssText = 'position:absolute; top:36px; right:10px; z-index:20; min-width:150px; padding:6px; ' +
+                    'background:var(--card-bg); border:1px solid var(--card-border); border-radius:12px; box-shadow:var(--card-shadow);';
+                kbCols().forEach(col => {
+                    if (col === cur) return;
+                    const item = document.createElement('button');
+                    item.type = 'button';
+                    item.textContent = kbLabel(col);
+                    item.style.cssText = 'display:block; width:100%; text-align:left; background:none; border:0; ' +
+                        'padding:6px 10px; border-radius:8px; font-size:12px; color:var(--text-main); cursor:pointer;';
+                    item.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        closeMenu();
+                        moveCard(card, col.dataset.kbStage);
+                    });
+                    menu.appendChild(item);
+                });
+                card.appendChild(menu);
+                setTimeout(() => {
+                    const off = (e) => {
+                        if (!menu.contains(e.target)) {
+                            closeMenu();
+                            document.removeEventListener('click', off);
+                        }
+                    };
+                    document.addEventListener('click', off);
+                }, 0);
+            };
+            const decorateCard = (card) => {
+                if (card.dataset.kbReady) return;
+                card.dataset.kbReady = '1';
+                card.draggable = true;
+                card.style.position = 'relative';
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = '⋯';
+                btn.setAttribute('aria-label', 'Pindah ke...');
+                btn.style.cssText = 'position:absolute; top:8px; right:10px; background:none; border:0; ' +
+                    'font-size:18px; line-height:1; color:var(--text-muted); cursor:pointer;';
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    openMenu(card);
+                });
+                card.appendChild(btn);
+                card.addEventListener('dragstart', (e) => {
+                    closeMenu();
+                    e.dataTransfer.setData('text/plain', card.dataset.id);
+                    e.dataTransfer.effectAllowed = 'move';
+                });
+            };
+            if (kbBoard) {
+                kbBoard.querySelectorAll('.kanban-card').forEach(decorateCard);
+                kbBoard.addEventListener('dragover', (e) => {
+                    const col = e.target.closest('.kanban-col');
+                    if (!col) return;
+                    e.preventDefault();
+                    col.style.outline = '2px dashed var(--pink-accent)';
+                });
+                kbBoard.addEventListener('dragleave', (e) => {
+                    const col = e.target.closest('.kanban-col');
+                    if (col && !col.contains(e.relatedTarget)) col.style.outline = '';
+                });
+                kbBoard.addEventListener('drop', (e) => {
+                    const col = e.target.closest('.kanban-col');
+                    if (!col) return;
+                    e.preventDefault();
+                    col.style.outline = '';
+                    const id = e.dataTransfer.getData('text/plain');
+                    const card = id && kbBoard.querySelector('.kanban-card[data-id="' + id + '"]');
+                    if (card) moveCard(card, col.dataset.kbStage);
+                });
+            }
 
             /* ---------- render + pagination ---------- */
             /* ---------- filter popup: state + pencocokan baris ---------- */
