@@ -44,10 +44,10 @@
         <td>{{ $dash($job->sentTo?->value) }}</td>
         <td><span class="status-badge {{ $statusClass }}">{{ $job->status->name }}</span></td>
         <td>@if ($job->priority)<span class="status-badge {{ $prioClass }}">{{ $job->priority->value }}</span>@else - @endif</td>
-        <td class="c"><input type="checkbox" class="mt-check" disabled @checked($job->needs_cv) aria-label="centang" data-i18n-aria="mt_aria_check"></td>
-        <td class="c"><input type="checkbox" class="mt-check" disabled @checked($job->needs_portfolio) aria-label="centang" data-i18n-aria="mt_aria_check"></td>
-        <td class="c"><input type="checkbox" class="mt-check" disabled @checked($job->needs_cover) aria-label="centang" data-i18n-aria="mt_aria_check"></td>
-        <td class="c"><input type="checkbox" class="mt-check" disabled @checked($job->needs_cert) aria-label="centang" data-i18n-aria="mt_aria_check"></td>
+        <td class="c"><input type="checkbox" class="mt-check" @checked($job->needs_cv) aria-label="centang" data-i18n-aria="mt_aria_check"></td>
+        <td class="c"><input type="checkbox" class="mt-check" @checked($job->needs_portfolio) aria-label="centang" data-i18n-aria="mt_aria_check"></td>
+        <td class="c"><input type="checkbox" class="mt-check" @checked($job->needs_cover) aria-label="centang" data-i18n-aria="mt_aria_check"></td>
+        <td class="c"><input type="checkbox" class="mt-check" @checked($job->needs_cert) aria-label="centang" data-i18n-aria="mt_aria_check"></td>
         <td>{{ $dash($job->recruiter_name) }}</td>
         <td>{{ $dash($job->recruiter_contact) }}</td>
         <td class="mt-note" title="{{ $job->notes }}">{{ $dash($job->notes) }}</td>

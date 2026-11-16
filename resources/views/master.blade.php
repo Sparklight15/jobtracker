@@ -92,7 +92,7 @@
                                         <div class="mt-flabel" data-i18n="sm_dim_industry">Industri</div>
                                         <div class="kb-chips"></div>
                                     </div>
-                                    <div class="mt-fgroup" data-fkey="lokasi" data-fcol="Lokasi">
+                                    <div class="mt-fgroup" data-fkey="lokasi" data-fcol="Lokasi" data-fopsi="8">
                                         <div class="mt-flabel" data-i18n="kb_filter_loc">Lokasi</div>
                                         <div class="kb-chips"></div>
                                     </div>
@@ -1395,6 +1395,30 @@
                     });
                 } finally {
                     delete tr.dataset.busy;
+                }
+            });
+            /* ---------- centang berkas (CV/Portofolio/Surat/Sertifikat): simpan per klik ---------- */
+            const CHK_FIELDS = ['needs_cv', 'needs_portfolio', 'needs_cover', 'needs_cert'];
+            tbody.addEventListener('change', async (e) => {
+                const el = e.target;
+                if (!el.matches || !el.matches('input.mt-check')) return;
+                const tr = el.closest('tr');
+                if (!tr || !tr.dataset.id) return;
+                const field = CHK_FIELDS[Array.from(tr.querySelectorAll('input.mt-check')).indexOf(el)];
+                if (!field) return;
+                const want = el.checked;
+                el.disabled = true;
+                try {
+                    const res = await sakaApi('/jobs/' + tr.dataset.id, 'PATCH', { [field]: want });
+                    if (!res) el.checked = !want;
+                } catch (err) {
+                    el.checked = !want;
+                    sakaAlert.error({
+                        title: sakaT('mt_err_save'),
+                        message: (err && err.status && err.message) || sakaT('mt_err_net')
+                    });
+                } finally {
+                    el.disabled = false;
                 }
             });
             pager.addEventListener('click', (e) => {
