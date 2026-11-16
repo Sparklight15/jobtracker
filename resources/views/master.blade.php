@@ -1397,6 +1397,176 @@
                     delete tr.dataset.busy;
                 }
             });
+            /* ---------- edit sel langsung di tabel Data: klik sel, Enter/pindah fokus = simpan, Esc = batal ---------- */
+            const CELL = {
+                1: { f: 'found_at', t: 'date' }, 2: { f: 'title', t: 'text' }, 3: { f: 'company', t: 'text' },
+                4: { f: 'industry_id', t: 'opt', o: 1 }, 5: { f: 'location_id', t: 'opt', o: 8 },
+                6: { f: 'work_system_id', t: 'opt', o: 2 }, 7: { f: 'contract_id', t: 'opt', o: 3 },
+                8: { f: 'salary_min', t: 'num' }, 9: { f: 'salary_max', t: 'num' },
+                10: { f: 'source_id', t: 'opt', o: 4 }, 11: { f: 'link', t: 'text' },
+                12: { f: 'deadline', t: 'date' }, 13: { f: 'applied_at', t: 'date' },
+                14: { f: 'sent_to_id', t: 'opt', o: 5 }, 15: { f: 'status_id', t: 'opt', o: 6 },
+                16: { f: 'priority_id', t: 'opt', o: 7 },
+                21: { f: 'recruiter_name', t: 'text' }, 22: { f: 'recruiter_contact', t: 'text' }, 23: { f: 'notes', t: 'text' }
+            };
+            const REQUIRED = ['title', 'company', 'status_id'];
+            const isoOf = (txt) => {
+                const m = String(txt).trim().match(/^(\d{1,2})\s+([A-Za-z]{3})\s+(\d{4})$/);
+                if (!m) return '';
+                const mo = BULAN.findIndex(b => b.toLowerCase() === m[2].toLowerCase());
+                return mo < 0 ? '' : m[3] + '-' + String(mo + 1).padStart(2, '0') + '-' + m[1].padStart(2, '0');
+            };
+            const placeCard = (id, stage) => {
+                const card = document.querySelector('.kb-board .kanban-card[data-id="' + id + '"]');
+                const to = stage && document.querySelector('.kb-board .kanban-col[data-kb-stage="' + stage + '"]');
+                if (!card || !to) return;
+                const from = card.closest('.kanban-col');
+                if (from === to) return;
+                to.appendChild(card);
+                bump(from, -1);
+                bump(to, 1);
+                notifyKanban();
+            };
+            const refreshCard = (tr) => {
+                const card = document.querySelector('.kb-board .kanban-card[data-id="' + tr.dataset.id + '"]');
+                if (!card) return;
+                const txt = (i) => {
+                    const v = tr.children[i].textContent.trim();
+                    return v === '-' ? '' : v;
+                };
+                const company = card.querySelector('b');
+                const title = card.querySelector('.card-subtext');
+                const box = card.querySelector('div[style*="flex-wrap"]');
+                if (company) company.textContent = txt(3);
+                if (title) title.textContent = txt(2);
+                if (box) {
+                    box.innerHTML = '';
+                    const loc = txt(5);
+                    const src = txt(10);
+                    if (loc) {
+                        const s = document.createElement('span');
+                        s.className = 'kanban-pill';
+                        const k = { bandung: 'loc_bandung', jakarta: 'loc_jakarta', remote: 'loc_remote' }[loc.toLowerCase()];
+                        if (k) s.setAttribute('data-i18n', k);
+                        s.textContent = loc;
+                        box.appendChild(s);
+                    }
+                    if (src) {
+                        const s = document.createElement('span');
+                        s.className = 'kanban-pill';
+                        s.textContent = src;
+                        box.appendChild(s);
+                    }
+                }
+                notifyKanban();
+            };
+            const startCellEdit = (tr, td, cfg) => {
+                const items = cfg.t === 'opt' ? optionItems(cfg.o) : [];
+                const html = td.innerHTML;
+                const shown = td.textContent.replace(/\s+/g, ' ').trim();
+                const a = td.querySelector('a');
+                let cur;
+                if (cfg.t === 'opt') {
+                    const it = items.find(o => o.teks === shown);
+                    cur = it ? String(it.id) : '';
+                } else if (cfg.t === 'num') cur = shown.replace(/\D/g, '');
+                else if (cfg.t === 'date') cur = isoOf(shown);
+                else if (cfg.f === 'link') cur = a ? a.getAttribute('href') : '';
+                else cur = shown === '-' ? '' : shown;
+
+                let el;
+                if (cfg.t === 'opt') {
+                    el = document.createElement('select');
+                    const base = cfg.f === 'status_id' ? '' : '<option value="">-</option>';
+                    el.innerHTML = base + items.map(o => `<option value="${o.id}">${esc(o.teks)}</option>`).join('');
+                    el.value = cur;
+                } else {
+                    el = document.createElement('input');
+                    el.type = cfg.t === 'date' ? 'date' : 'text';
+                    if (cfg.t === 'num') el.inputMode = 'numeric';
+                    el.value = cur;
+                }
+                el.className = 'mt-in mt-edit';
+                const conv = (s) => {
+                    if (cfg.t === 'num') {
+                        const d = s.replace(/\D/g, '');
+                        return d === '' ? null : Number(d);
+                    }
+                    if (cfg.t === 'opt') return s === '' ? null : Number(s);
+                    return s === '' ? null : s;
+                };
+                td.innerHTML = '';
+                td.appendChild(el);
+                el.focus();
+
+                let finished = false;
+                const restore = () => { td.innerHTML = html; };
+                const finish = async (save) => {
+                    if (finished) return;
+                    finished = true;
+                    if (!save) { restore(); return; }
+                    const raw = el.value.trim();
+                    const val = conv(raw);
+                    if (val === conv(cur)) { restore(); return; }
+                    if (val === null && REQUIRED.includes(cfg.f)) {
+                        restore();
+                        sakaAlert.error({ title: sakaT('mt_err_save'), message: 'Kolom ini wajib diisi.' });
+                        return;
+                    }
+                    const label = cfg.t === 'opt' && raw !== '' ? el.options[el.selectedIndex].text : '';
+                    tr.dataset.busy = '1';
+                    td.style.opacity = '.55';
+                    try {
+                        const res = await sakaApi('/jobs/' + tr.dataset.id, 'PATCH', { [cfg.f]: val });
+                        if (!res) { restore(); return; }
+                        const s = res.data;
+                        const f = cfg.f;
+                        if (f === 'title') td.innerHTML = '<b>' + esc(s.title) + '</b>';
+                        else if (f === 'link') td.innerHTML = s.link ?
+                            `<a class="mt-link" href="${esc(s.link)}" target="_blank" rel="noopener">${esc(s.link.replace(/^https?:\/\//, ''))}</a>` : '-';
+                        else if (f === 'notes') { td.textContent = s.notes || '-'; td.title = s.notes || ''; }
+                        else if (cfg.t === 'num') td.textContent = fmtRp(s[f] || '');
+                        else if (cfg.t === 'date') td.textContent = fmtDate(s[f] || '');
+                        else if (f === 'status_id') td.innerHTML = statusBadge(label);
+                        else if (f === 'priority_id') td.innerHTML = prioBadge(label);
+                        else if (cfg.t === 'opt') td.textContent = label || '-';
+                        else td.textContent = s[f] || '-';
+
+                        if (f === 'status_id') {
+                            tr.children[13].textContent = fmtDate(s.applied_at || '');
+                            placeCard(tr.dataset.id, stageOfStatus(s.status_id));
+                        }
+                        if (['title', 'company', 'location_id', 'source_id'].includes(f)) refreshCard(tr);
+                    } catch (err) {
+                        restore();
+                        const first = err && err.errors ? Object.values(err.errors)[0] : null;
+                        sakaAlert.error({
+                            title: sakaT('mt_err_save'),
+                            message: (first && first[0]) || (err && err.status && err.message) || sakaT('mt_err_net')
+                        });
+                    } finally {
+                        delete tr.dataset.busy;
+                        td.style.opacity = '';
+                    }
+                };
+                el.addEventListener('blur', () => finish(true));
+                if (cfg.t === 'opt') el.addEventListener('change', () => el.blur());
+                el.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') { e.preventDefault(); el.blur(); }
+                    else if (e.key === 'Escape') { e.preventDefault(); finish(false); }
+                });
+            };
+            tbody.addEventListener('click', (e) => {
+                if (e.target.closest('a, input, select, button')) return;
+                const td = e.target.closest('td');
+                const tr = td && td.parentElement;
+                if (!tr || !tr.dataset.id || tr.dataset.busy) return;
+                if (tr.classList.contains('mt-newrow') || tr.classList.contains('mt-addrow')) return;
+                const cfg = CELL[Array.prototype.indexOf.call(tr.children, td)];
+                if (!cfg || td.querySelector('.mt-edit')) return;
+                startCellEdit(tr, td, cfg);
+            });
+
             /* ---------- centang berkas (CV/Portofolio/Surat/Sertifikat): simpan per klik ---------- */
             const CHK_FIELDS = ['needs_cv', 'needs_portfolio', 'needs_cover', 'needs_cert'];
             tbody.addEventListener('change', async (e) => {
