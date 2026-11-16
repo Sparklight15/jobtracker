@@ -4,15 +4,18 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Actions\Jobs\ChangeJobStatusAction;
 use App\Actions\Jobs\CreateJobAction;
 use App\Actions\Jobs\DeleteJobAction;
 use App\Actions\Jobs\UpdateJobAction;
 use App\Enums\OptionType;
+use App\Http\Requests\Jobs\ChangeJobStatusRequest;
 use App\Http\Requests\Jobs\StoreJobRequest;
 use App\Http\Requests\Jobs\UpdateJobRequest;
 use App\Models\JobPosting;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Validation\ValidationException;
 
 class JobController extends Controller
 {
@@ -33,6 +36,26 @@ class JobController extends Controller
         return response()->json([
             'message' => __('master.job_updated'),
             'data' => $this->payload($job),
+        ]);
+    }
+
+    public function status(ChangeJobStatusRequest $request, JobPosting $job, ChangeJobStatusAction $change): JsonResponse
+    {
+        $status = $request->targetStatus();
+
+        if ($status === null) {
+            throw ValidationException::withMessages(['stage_key' => __('master.status_invalid')]);
+        }
+
+        $job = $change->execute($job, $status);
+
+        return response()->json([
+            'message' => __('master.status_changed'),
+            'data' => [
+                ...$this->payload($job),
+                'stage_key' => $status->stage_key->value,
+                'status_name' => $status->name,
+            ],
         ]);
     }
 

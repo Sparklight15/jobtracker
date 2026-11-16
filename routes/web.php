@@ -72,6 +72,7 @@ Route::middleware('auth')->group(function () {
         Route::post('/jobs', [JobController::class, 'store'])->name('jobs.store');
         Route::patch('/jobs/{job}', [JobController::class, 'update'])->name('jobs.update');
         Route::delete('/jobs/{job}', [JobController::class, 'destroy'])->name('jobs.destroy');
+        Route::patch('/jobs/{job}/status', [JobController::class, 'status'])->name('jobs.status');
     });
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
