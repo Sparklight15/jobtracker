@@ -1,0 +1,803 @@
+﻿===== config\saka.php =====
+<?php
+
+use App\Enums\OptionType;
+use App\Enums\StageKey;
+
+/*
+|--------------------------------------------------------------------------
+| Data bawaan SAKA
+|--------------------------------------------------------------------------
+| Diisi otomatis ke akun baru oleh RegisterUserAction.
+| Urutan di bawah = urutan tampil (sort_order dimulai dari 1).
+| Opsi "priority" memakai `weight` (1 = paling penting) untuk pengurutan dan dashboard.
+*/
+
+return [
+
+    'statuses' => [
+        ['name' => 'Belum Dilamar', 'stage_key' => StageKey::Unapplied->value],
+        ['name' => 'Dilamar', 'stage_key' => StageKey::Applied->value],
+        ['name' => 'Screening', 'stage_key' => StageKey::Screening->value],
+        ['name' => 'Interview', 'stage_key' => StageKey::Interview->value],
+        ['name' => 'Offering', 'stage_key' => StageKey::Offering->value],
+        ['name' => 'Diterima', 'stage_key' => StageKey::Accepted->value],
+        ['name' => 'Tidak Jadi', 'stage_key' => StageKey::Cancelled->value],
+        ['name' => 'Ditolak', 'stage_key' => StageKey::Rejected->value],
+    ],
+
+    'options' => [
+
+        OptionType::Priority->value => [
+            ['value' => 'Tinggi', 'weight' => 1],
+            ['value' => 'Sedang', 'weight' => 2],
+            ['value' => 'Rendah', 'weight' => 3],
+        ],
+
+        OptionType::Industry->value => [
+            ['value' => 'Teknologi'],
+            ['value' => 'Retail & E-commerce'],
+            ['value' => 'Konsultan'],
+            ['value' => 'Perbankan & Keuangan'],
+            ['value' => 'Pendidikan'],
+            ['value' => 'Kesehatan'],
+            ['value' => 'Manufaktur'],
+            ['value' => 'Media & Kreatif'],
+        ],
+
+        OptionType::WorkSystem->value => [
+            ['value' => 'WFO/On-Site'],
+            ['value' => 'Hybrid'],
+            ['value' => 'WFH/Remote'],
+        ],
+
+        OptionType::Contract->value => [
+            ['value' => 'Full-time'],
+            ['value' => 'Magang'],
+            ['value' => 'Kontrak'],
+            ['value' => 'Freelance'],
+            ['value' => 'Part-time'],
+        ],
+
+        OptionType::Source->value => [
+            ['value' => 'LinkedIn'],
+            ['value' => 'JobStreet'],
+            ['value' => 'Glints'],
+            ['value' => 'Kalibrr'],
+            ['value' => 'Instagram'],
+            ['value' => 'WA Grup'],
+        ],
+
+        OptionType::SentTo->value => [
+            ['value' => 'Email HR'],
+            ['value' => 'Portal Karir'],
+            ['value' => 'WhatsApp'],
+            ['value' => 'Website Perusahaan'],
+        ],
+
+        OptionType::Location->value => [
+            ['value' => 'Jakarta'],
+            ['value' => 'Bandung'],
+            ['value' => 'Surabaya'],
+            ['value' => 'Yogyakarta'],
+            ['value' => 'Remote'],
+        ],
+
+    ],
+
+    'locales' => ['id', 'en'],
+    'themes' => ['light', 'dark'],
+];
+
+===== app\Enums\StageKey.php =====
+<?php
+
+declare(strict_types=1);
+
+namespace App\Enums;
+
+/**
+ * Makna sebuah status lamaran. Nama status boleh diganti user,
+ * tetapi seluruh metrik dan aturan bisnis memakai kunci ini.
+ */
+enum StageKey: string
+{
+    case Unapplied = 'unapplied';
+    case Applied = 'applied';
+    case Screening = 'screening';
+    case Interview = 'interview';
+    case Offering = 'offering';
+    case Accepted = 'accepted';
+    case Cancelled = 'cancelled';
+    case Rejected = 'rejected';
+
+    /** Wajib selalu ada minimal satu status per user dengan makna ini. */
+    public function isRequired(): bool
+    {
+        return in_array($this, [self::Unapplied, self::Applied], true);
+    }
+
+    /** Tahap yang berarti lamaran sudah dikirim ("Tidak Jadi" bisa berarti tidak jadi melamar). */
+    public function meansApplied(): bool
+    {
+        return ! in_array($this, [self::Unapplied, self::Cancelled], true);
+    }
+}
+
+===== app\Models\JobPosting.php =====
+<?php
+
+namespace App\Models;
+
+use App\Enums\OptionType;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
+class JobPosting extends Model
+{
+    use SoftDeletes;
+
+    /**
+     * Relasi yang dimuat sekaligus (eager loading) saat lowongan ditampilkan.
+     *
+     * @var list<string>
+     */
+    public const DISPLAY_RELATIONS = [
+        'status', 'industry', 'workSystem', 'contract', 'source', 'sentTo', 'priority', 'location',
+    ];
+
+    /**
+     * `user_id` sengaja tidak masuk: pemilik selalu dari relasi, tidak dari input.
+     *
+     * @var list<string>
+     */
+    protected $fillable = [
+        'status_id',
+        'title',
+        'company',
+        'industry_id',
+        'work_system_id',
+        'contract_id',
+        'source_id',
+        'sent_to_id',
+        'priority_id',
+        'location_id',
+        'salary_min',
+        'salary_max',
+        'found_at',
+        'deadline',
+        'applied_at',
+        'status_changed_at',
+        'link',
+        'recruiter_name',
+        'recruiter_contact',
+        'needs_cv',
+        'needs_portfolio',
+        'needs_cover',
+        'needs_cert',
+        'notes',
+        'image_path',
+    ];
+
+    /**
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'salary_min' => 'integer',
+            'salary_max' => 'integer',
+            'found_at' => 'date',
+            'deadline' => 'date',
+            'applied_at' => 'date',
+            'status_changed_at' => 'datetime',
+            'needs_cv' => 'boolean',
+            'needs_portfolio' => 'boolean',
+            'needs_cover' => 'boolean',
+            'needs_cert' => 'boolean',
+        ];
+    }
+
+    /**
+     * @return BelongsTo<User, $this>
+     */
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    /**
+     * withTrashed: status terarsip tetap tampil di lowongan lama.
+     *
+     * @return BelongsTo<Status, $this>
+     */
+    public function status(): BelongsTo
+    {
+        return $this->belongsTo(Status::class)->withTrashed();
+    }
+
+    /**
+     * @return HasMany<StatusHistory, $this>
+     */
+    public function statusHistories(): HasMany
+    {
+        return $this->hasMany(StatusHistory::class);
+    }
+
+    /**
+     * withTrashed: label opsi terarsip tetap tampil di lowongan lama.
+     *
+     * @return BelongsTo<Option, $this>
+     */
+    private function optionRelation(OptionType $type): BelongsTo
+    {
+        return $this->belongsTo(Option::class, $type->jobPostingColumn())->withTrashed();
+    }
+
+    /**
+     * @return BelongsTo<Option, $this>
+     */
+    public function industry(): BelongsTo
+    {
+        return $this->optionRelation(OptionType::Industry);
+    }
+
+    /**
+     * @return BelongsTo<Option, $this>
+     */
+    public function workSystem(): BelongsTo
+    {
+        return $this->optionRelation(OptionType::WorkSystem);
+    }
+
+    /**
+     * @return BelongsTo<Option, $this>
+     */
+    public function contract(): BelongsTo
+    {
+        return $this->optionRelation(OptionType::Contract);
+    }
+
+    /**
+     * @return BelongsTo<Option, $this>
+     */
+    public function source(): BelongsTo
+    {
+        return $this->optionRelation(OptionType::Source);
+    }
+
+    /**
+     * @return BelongsTo<Option, $this>
+     */
+    public function sentTo(): BelongsTo
+    {
+        return $this->optionRelation(OptionType::SentTo);
+    }
+
+    /**
+     * @return BelongsTo<Option, $this>
+     */
+    public function priority(): BelongsTo
+    {
+        return $this->optionRelation(OptionType::Priority);
+    }
+
+    /**
+     * @return BelongsTo<Option, $this>
+     */
+    public function location(): BelongsTo
+    {
+        return $this->optionRelation(OptionType::Location);
+    }
+}
+
+===== app\Models\StatusHistory.php =====
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+class StatusHistory extends Model
+{
+    // Tabel ini hanya punya `changed_at`, tanpa created_at/updated_at.
+    public $timestamps = false;
+
+    /**
+     * @var list<string>
+     */
+    protected $fillable = [
+        'job_posting_id',
+        'from_status_id',
+        'to_status_id',
+        'changed_at',
+    ];
+
+    /**
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'changed_at' => 'datetime',
+        ];
+    }
+
+    /**
+     * @return BelongsTo<JobPosting, $this>
+     */
+    public function jobPosting(): BelongsTo
+    {
+        return $this->belongsTo(JobPosting::class)->withTrashed();
+    }
+
+    /**
+     * @return BelongsTo<Status, $this>
+     */
+    public function fromStatus(): BelongsTo
+    {
+        return $this->belongsTo(Status::class, 'from_status_id')->withTrashed();
+    }
+
+    /**
+     * @return BelongsTo<Status, $this>
+     */
+    public function toStatus(): BelongsTo
+    {
+        return $this->belongsTo(Status::class, 'to_status_id')->withTrashed();
+    }
+}
+
+===== tests\Feature\Dashboard\DashboardMetricsTest.php =====
+<?php
+
+namespace Tests\Feature\Dashboard;
+
+use App\Actions\Dashboard\BuildDashboardMetricsAction;
+use App\Enums\StageKey;
+use App\Models\JobPosting;
+use App\Models\Status;
+use App\Models\StatusHistory;
+use App\Models\User;
+use Carbon\CarbonImmutable;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Tests\TestCase;
+
+class DashboardMetricsTest extends TestCase
+{
+    use DatabaseTransactions;
+
+    private User $user;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->user = User::factory()->create();
+    }
+
+    private function makeStatus(string $name, StageKey $stage, ?User $owner = null): Status
+    {
+        $owner ??= $this->user;
+
+        return $owner->statuses()->create([
+            'name' => $name, 'stage_key' => $stage, 'sort_order' => (int) $owner->statuses()->max('sort_order') + 1,
+        ]);
+    }
+
+    /**
+     * @param  array<string, mixed>  $extra
+     */
+    private function job(Status $status, array $extra = [], ?User $owner = null): JobPosting
+    {
+        return ($owner ?? $this->user)->jobPostings()->create(array_merge([
+            'status_id' => $status->id, 'title' => 'Dev', 'company' => 'PT A',
+        ], $extra));
+    }
+
+    private function history(JobPosting $job, Status $to): void
+    {
+        StatusHistory::create([
+            'job_posting_id' => $job->id, 'from_status_id' => null, 'to_status_id' => $to->id, 'changed_at' => now(),
+        ]);
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function metrics(?User $user = null): array
+    {
+        return (new BuildDashboardMetricsAction)->execute(
+            $user ?? $this->user,
+            CarbonImmutable::parse('2026-10-01'),
+            CarbonImmutable::parse('2026-10-30'),
+        );
+    }
+
+    public function test_user_without_data_gets_zeros(): void
+    {
+        $m = $this->metrics();
+
+        $this->assertSame(0, $m['applied']);
+        $this->assertEquals(0.0, $m['response_rate']);
+        $this->assertEquals(0.0, $m['interview_rate']);
+        $this->assertEquals(0.0, $m['avg_days_to_apply']);
+        $this->assertSame(0, $m['ghosted']);
+        $this->assertSame(0, $m['deadline_soon']);
+        $this->assertNull($m['delta']['applied_pct']);
+        $this->assertCount(10, $m['spark_applied']);
+    }
+
+    public function test_applied_counts_only_the_period_own_and_active_jobs(): void
+    {
+        $applied = $this->makeStatus('Dilamar', StageKey::Applied);
+        $this->job($applied, ['applied_at' => '2026-10-05']);
+        $this->job($applied, ['applied_at' => '2026-10-30']);
+        $this->job($applied, ['applied_at' => '2026-09-30']);
+        $this->job($applied, ['applied_at' => '2026-10-10'])->delete();
+        $other = User::factory()->create();
+        $this->job($this->makeStatus('Dilamar', StageKey::Applied, $other), ['applied_at' => '2026-10-10'], $other);
+
+        $this->assertSame(2, $this->metrics()['applied']);
+    }
+
+    public function test_response_and_interview_rates_follow_status_history(): void
+    {
+        $applied = $this->makeStatus('Dilamar', StageKey::Applied);
+        $screening = $this->makeStatus('Screening', StageKey::Screening);
+        $interview = $this->makeStatus('Interview', StageKey::Interview);
+        $rejected = $this->makeStatus('Ditolak', StageKey::Rejected);
+
+        $silent = $this->job($applied, ['applied_at' => '2026-10-02']);
+        $this->history($silent, $applied);
+
+        $screened = $this->job($applied, ['applied_at' => '2026-10-03']);
+        $this->history($screened, $applied);
+        $this->history($screened, $screening);
+
+        $turnedDown = $this->job($applied, ['applied_at' => '2026-10-04']);
+        $this->history($turnedDown, $applied);
+        $this->history($turnedDown, $rejected);
+
+        $interviewed = $this->job($applied, ['applied_at' => '2026-10-05']);
+        $this->history($interviewed, $applied);
+        $this->history($interviewed, $interview);
+
+        $m = $this->metrics();
+
+        $this->assertSame(4, $m['applied']);
+        $this->assertEquals(75.0, $m['response_rate']);
+        $this->assertEquals(25.0, $m['interview_rate']);
+    }
+
+    public function test_average_days_from_found_to_applied(): void
+    {
+        $applied = $this->makeStatus('Dilamar', StageKey::Applied);
+        $this->job($applied, ['found_at' => '2026-10-01', 'applied_at' => '2026-10-03']);
+        $this->job($applied, ['found_at' => '2026-10-01', 'applied_at' => '2026-10-05']);
+
+        $this->assertEquals(3.0, $this->metrics()['avg_days_to_apply']);
+    }
+
+    public function test_ghosted_counts_only_old_jobs_still_in_applied_stage(): void
+    {
+        $applied = $this->makeStatus('Dilamar', StageKey::Applied);
+        $screening = $this->makeStatus('Screening', StageKey::Screening);
+
+        $this->job($applied, ['status_changed_at' => now()->subDays(20)]);
+        $this->job($applied, ['status_changed_at' => now()->subDays(3)]);
+        $this->job($screening, ['status_changed_at' => now()->subDays(20)]);
+
+        $this->assertSame(1, $this->metrics()['ghosted']);
+    }
+
+    public function test_deadline_soon_counts_only_unapplied_jobs_due_within_seven_days(): void
+    {
+        $unapplied = $this->makeStatus('Belum Dilamar', StageKey::Unapplied);
+        $applied = $this->makeStatus('Dilamar', StageKey::Applied);
+
+        $this->job($unapplied, ['deadline' => today()->addDays(3)->toDateString()]);
+        $this->job($unapplied, ['deadline' => today()->toDateString()]);
+        $this->job($unapplied, ['deadline' => today()->addDays(10)->toDateString()]);
+        $this->job($unapplied, ['deadline' => today()->subDay()->toDateString()]);
+        $this->job($applied, ['deadline' => today()->addDays(2)->toDateString()]);
+
+        $this->assertSame(2, $this->metrics()['deadline_soon']);
+    }
+
+    public function test_delta_compares_with_the_previous_period_of_equal_length(): void
+    {
+        $applied = $this->makeStatus('Dilamar', StageKey::Applied);
+        $this->job($applied, ['applied_at' => '2026-09-10']);
+        $this->job($applied, ['applied_at' => '2026-09-20']);
+        foreach (['2026-10-02', '2026-10-03', '2026-10-04'] as $date) {
+            $this->job($applied, ['applied_at' => $date]);
+        }
+
+        $this->assertEquals(50.0, $this->metrics()['delta']['applied_pct']);
+    }
+
+    public function test_weekly_sparkline_has_ten_buckets_ending_on_the_last_day(): void
+    {
+        $applied = $this->makeStatus('Dilamar', StageKey::Applied);
+        $this->job($applied, ['applied_at' => '2026-10-30']);
+        $this->job($applied, ['applied_at' => '2026-10-24']);
+        $this->job($applied, ['applied_at' => '2026-10-23']);
+
+        $spark = $this->metrics()['spark_applied'];
+
+        $this->assertCount(10, $spark);
+        $this->assertSame(2, $spark[9]);
+        $this->assertSame(1, $spark[8]);
+    }
+}
+
+===== tests\Feature\Dashboard\DashboardMetricsTest.php.saka-bak =====
+<?php
+
+namespace Tests\Feature\Dashboard;
+
+use App\Actions\Dashboard\BuildDashboardMetricsAction;
+use App\Enums\StageKey;
+use App\Models\JobPosting;
+use App\Models\Status;
+use App\Models\StatusHistory;
+use App\Models\User;
+use Carbon\CarbonImmutable;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Tests\TestCase;
+
+class DashboardMetricsTest extends TestCase
+{
+    use DatabaseTransactions;
+
+    private User $user;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->user = User::factory()->create();
+    }
+
+    private function makeStatus(string $name, StageKey $stage, ?User $owner = null): Status
+    {
+        $owner ??= $this->user;
+
+        return $owner->statuses()->create([
+            'name' => $name, 'stage_key' => $stage, 'sort_order' => (int) $owner->statuses()->max('sort_order') + 1,
+        ]);
+    }
+
+    /**
+     * @param  array<string, mixed>  $extra
+     */
+    private function job(Status $status, array $extra = [], ?User $owner = null): JobPosting
+    {
+        return ($owner ?? $this->user)->jobPostings()->create(array_merge([
+            'status_id' => $status->id, 'title' => 'Dev', 'company' => 'PT A',
+        ], $extra));
+    }
+
+    private function history(JobPosting $job, Status $to): void
+    {
+        StatusHistory::create([
+            'job_posting_id' => $job->id, 'from_status_id' => null, 'to_status_id' => $to->id, 'changed_at' => now(),
+        ]);
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function run(?User $user = null): array
+    {
+        return (new BuildDashboardMetricsAction)->execute(
+            $user ?? $this->user,
+            CarbonImmutable::parse('2026-10-01'),
+            CarbonImmutable::parse('2026-10-30'),
+        );
+    }
+
+    public function test_user_without_data_gets_zeros(): void
+    {
+        $m = $this->run();
+
+        $this->assertSame(0, $m['applied']);
+        $this->assertEquals(0.0, $m['response_rate']);
+        $this->assertEquals(0.0, $m['interview_rate']);
+        $this->assertEquals(0.0, $m['avg_days_to_apply']);
+        $this->assertSame(0, $m['ghosted']);
+        $this->assertSame(0, $m['deadline_soon']);
+        $this->assertNull($m['delta']['applied_pct']);
+        $this->assertCount(10, $m['spark_applied']);
+    }
+
+    public function test_applied_counts_only_the_period_own_and_active_jobs(): void
+    {
+        $applied = $this->makeStatus('Dilamar', StageKey::Applied);
+        $this->job($applied, ['applied_at' => '2026-10-05']);
+        $this->job($applied, ['applied_at' => '2026-10-30']);
+        $this->job($applied, ['applied_at' => '2026-09-30']);
+        $this->job($applied, ['applied_at' => '2026-10-10'])->delete();
+        $other = User::factory()->create();
+        $this->job($this->makeStatus('Dilamar', StageKey::Applied, $other), ['applied_at' => '2026-10-10'], $other);
+
+        $this->assertSame(2, $this->run()['applied']);
+    }
+
+    public function test_response_and_interview_rates_follow_status_history(): void
+    {
+        $applied = $this->makeStatus('Dilamar', StageKey::Applied);
+        $screening = $this->makeStatus('Screening', StageKey::Screening);
+        $interview = $this->makeStatus('Interview', StageKey::Interview);
+        $rejected = $this->makeStatus('Ditolak', StageKey::Rejected);
+
+        $silent = $this->job($applied, ['applied_at' => '2026-10-02']);
+        $this->history($silent, $applied);
+
+        $screened = $this->job($applied, ['applied_at' => '2026-10-03']);
+        $this->history($screened, $applied);
+        $this->history($screened, $screening);
+
+        $turnedDown = $this->job($applied, ['applied_at' => '2026-10-04']);
+        $this->history($turnedDown, $applied);
+        $this->history($turnedDown, $rejected);
+
+        $interviewed = $this->job($applied, ['applied_at' => '2026-10-05']);
+        $this->history($interviewed, $applied);
+        $this->history($interviewed, $interview);
+
+        $m = $this->run();
+
+        $this->assertSame(4, $m['applied']);
+        $this->assertEquals(75.0, $m['response_rate']);
+        $this->assertEquals(25.0, $m['interview_rate']);
+    }
+
+    public function test_average_days_from_found_to_applied(): void
+    {
+        $applied = $this->makeStatus('Dilamar', StageKey::Applied);
+        $this->job($applied, ['found_at' => '2026-10-01', 'applied_at' => '2026-10-03']);
+        $this->job($applied, ['found_at' => '2026-10-01', 'applied_at' => '2026-10-05']);
+
+        $this->assertEquals(3.0, $this->run()['avg_days_to_apply']);
+    }
+
+    public function test_ghosted_counts_only_old_jobs_still_in_applied_stage(): void
+    {
+        $applied = $this->makeStatus('Dilamar', StageKey::Applied);
+        $screening = $this->makeStatus('Screening', StageKey::Screening);
+
+        $this->job($applied, ['status_changed_at' => now()->subDays(20)]);
+        $this->job($applied, ['status_changed_at' => now()->subDays(3)]);
+        $this->job($screening, ['status_changed_at' => now()->subDays(20)]);
+
+        $this->assertSame(1, $this->run()['ghosted']);
+    }
+
+    public function test_deadline_soon_counts_only_unapplied_jobs_due_within_seven_days(): void
+    {
+        $unapplied = $this->makeStatus('Belum Dilamar', StageKey::Unapplied);
+        $applied = $this->makeStatus('Dilamar', StageKey::Applied);
+
+        $this->job($unapplied, ['deadline' => today()->addDays(3)->toDateString()]);
+        $this->job($unapplied, ['deadline' => today()->toDateString()]);
+        $this->job($unapplied, ['deadline' => today()->addDays(10)->toDateString()]);
+        $this->job($unapplied, ['deadline' => today()->subDay()->toDateString()]);
+        $this->job($applied, ['deadline' => today()->addDays(2)->toDateString()]);
+
+        $this->assertSame(2, $this->run()['deadline_soon']);
+    }
+
+    public function test_delta_compares_with_the_previous_period_of_equal_length(): void
+    {
+        $applied = $this->makeStatus('Dilamar', StageKey::Applied);
+        $this->job($applied, ['applied_at' => '2026-09-10']);
+        $this->job($applied, ['applied_at' => '2026-09-20']);
+        foreach (['2026-10-02', '2026-10-03', '2026-10-04'] as $date) {
+            $this->job($applied, ['applied_at' => $date]);
+        }
+
+        $this->assertEquals(50.0, $this->run()['delta']['applied_pct']);
+    }
+
+    public function test_weekly_sparkline_has_ten_buckets_ending_on_the_last_day(): void
+    {
+        $applied = $this->makeStatus('Dilamar', StageKey::Applied);
+        $this->job($applied, ['applied_at' => '2026-10-30']);
+        $this->job($applied, ['applied_at' => '2026-10-24']);
+        $this->job($applied, ['applied_at' => '2026-10-23']);
+
+        $spark = $this->run()['spark_applied'];
+
+        $this->assertCount(10, $spark);
+        $this->assertSame(2, $spark[9]);
+        $this->assertSame(1, $spark[8]);
+    }
+}
+
+===== tests\Feature\Dashboard\DashboardPageTest.php =====
+<?php
+
+namespace Tests\Feature\Dashboard;
+
+use App\Enums\StageKey;
+use App\Models\User;
+use Carbon\CarbonImmutable;
+use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Tests\TestCase;
+
+class DashboardPageTest extends TestCase
+{
+    use DatabaseTransactions;
+
+    private User $user;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->withoutVite();
+        $this->user = User::factory()->create();
+    }
+
+    public function test_guest_is_redirected_to_login(): void
+    {
+        $this->get('/dashboard')->assertRedirect('/login');
+    }
+
+    public function test_default_range_is_last_30_days(): void
+    {
+        $response = $this->actingAs($this->user)->get('/dashboard');
+
+        $response->assertOk();
+        $period = $response->viewData('metrics')['period'];
+        $today = CarbonImmutable::today();
+
+        $this->assertSame($today->toDateString(), $period['to']);
+        $this->assertSame($today->subDays(29)->toDateString(), $period['from']);
+    }
+
+    public function test_custom_range_is_used(): void
+    {
+        $response = $this->actingAs($this->user)->get('/dashboard?from=2026-10-01&to=2026-10-31');
+
+        $response->assertOk();
+        $this->assertSame('2026-10-01', $response->viewData('metrics')['period']['from']);
+        $this->assertSame('2026-10-31', $response->viewData('metrics')['period']['to']);
+    }
+
+    public function test_from_after_to_is_rejected(): void
+    {
+        $this->actingAs($this->user)
+            ->get('/dashboard?from=2026-11-10&to=2026-11-01')
+            ->assertSessionHasErrors('to');
+    }
+
+    public function test_only_one_date_is_rejected(): void
+    {
+        $this->actingAs($this->user)
+            ->get('/dashboard?from=2026-11-01')
+            ->assertSessionHasErrors('to');
+    }
+
+    public function test_applied_count_uses_applied_over_total_format(): void
+    {
+        $status = $this->user->statuses()->create([
+            'name' => 'Dilamar', 'stage_key' => StageKey::Applied,
+            'sort_order' => (int) $this->user->statuses()->max('sort_order') + 1,
+        ]);
+
+        $this->user->jobPostings()->create([
+            'status_id' => $status->id, 'title' => 'Dev', 'company' => 'PT A',
+            'found_at' => '2026-10-08', 'applied_at' => '2026-10-10',
+        ]);
+
+        $this->actingAs($this->user)
+            ->get('/dashboard?from=2026-10-01&to=2026-10-31')
+            ->assertOk()
+            ->assertViewHas('totalJobs', 1)
+            ->assertSee('1/1');
+    }
+}
+

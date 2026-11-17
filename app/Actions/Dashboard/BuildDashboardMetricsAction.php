@@ -4,141 +4,138 @@ declare(strict_types=1);
 
 namespace App\Actions\Dashboard;
 
+use App\Enums\DashboardState;
 use App\Enums\StageKey;
-use App\Models\StatusHistory;
 use App\Models\User;
+use App\Services\Dashboard\ApplicationStatsService;
+use App\Services\Dashboard\MetricSparklineService;
 use Carbon\CarbonImmutable;
 
 /**
- * Menghitung metrik kartu Dashboard. Semua aturan memakai stage_key, bukan nama status.
+ * Menyusun metrik kartu Dashboard. Semua aturan memakai stage_key, bukan nama status.
  * Periode ditentukan oleh applied_at; pembanding = rentang sama panjang tepat sebelumnya.
  */
 final class BuildDashboardMetricsAction
 {
-    private const SPARK_WEEKS = 10;
+    public function __construct(
+        private readonly ApplicationStatsService $stats,
+        private readonly MetricSparklineService $sparklines,
+    ) {}
 
     /**
      * @return array<string, mixed>
      */
     public function execute(User $user, CarbonImmutable $from, CarbonImmutable $to): array
     {
-        $length = (int) $from->diffInDays($to) + 1;
-        $prevTo = $from->subDay();
-        $prevFrom = $prevTo->subDays($length - 1);
+        [$previousFrom, $previousTo] = $this->previousRange($from, $to);
 
-        $current = $this->summarize($user, $from, $to);
-        $previous = $this->summarize($user, $prevFrom, $prevTo);
+        $current = $this->summarizePeriod($user, $from, $to);
+        $previous = $this->summarizePeriod($user, $previousFrom, $previousTo);
+        $totalJobs = $user->jobPostings()->count();
 
         return [
             'period' => ['from' => $from->toDateString(), 'to' => $to->toDateString()],
+            'state' => $this->state($totalJobs, $current['applied']),
+            'total_jobs' => $totalJobs,
             'applied' => $current['applied'],
             'response_rate' => $current['response_rate'],
             'interview_rate' => $current['interview_rate'],
             'avg_days_to_apply' => $current['avg_days'],
             'ghosted' => $this->ghosted($user),
             'deadline_soon' => $this->deadlineSoon($user),
-            'delta' => [
-                'applied_pct' => $previous['applied'] > 0
-                    ? round(($current['applied'] - $previous['applied']) / $previous['applied'] * 100, 1)
-                    : null,
-                'response_rate' => round($current['response_rate'] - $previous['response_rate'], 1),
-                'interview_rate' => round($current['interview_rate'] - $previous['interview_rate'], 1),
-                'avg_days' => round($current['avg_days'] - $previous['avg_days'], 1),
-            ],
-            'spark_applied' => $this->weeklyApplied($user, $to),
+            'delta' => $this->deltas($current, $previous),
+            'spark' => $this->sparklines->weekly($user, $to),
         ];
     }
 
     /**
-     * @return array{applied: int, response_rate: float, interview_rate: float, avg_days: float}
+     * @return array{0: CarbonImmutable, 1: CarbonImmutable}
      */
-    private function summarize(User $user, CarbonImmutable $from, CarbonImmutable $to): array
+    private function previousRange(CarbonImmutable $from, CarbonImmutable $to): array
     {
-        $jobs = $user->jobPostings()
-            ->whereBetween('applied_at', [$from->toDateString(), $to->toDateString()])
-            ->get(['id', 'found_at', 'applied_at']);
+        $length = (int) $from->diffInDays($to) + 1;
+        $previousTo = $from->subDay();
 
-        $total = $jobs->count();
+        return [$previousTo->subDays($length - 1), $previousTo];
+    }
 
-        if ($total === 0) {
-            return ['applied' => 0, 'response_rate' => 0.0, 'interview_rate' => 0.0, 'avg_days' => 0.0];
+    /**
+     * @return array{applied: int, response_rate: float|null, interview_rate: float|null, avg_days: float|null}
+     */
+    private function summarizePeriod(User $user, CarbonImmutable $from, CarbonImmutable $to): array
+    {
+        $jobs = $this->stats->appliedBetween($user, $from->toDateString(), $to->toDateString());
+
+        return $this->stats->summarize($jobs);
+    }
+
+    private function state(int $totalJobs, int $appliedInPeriod): DashboardState
+    {
+        if ($totalJobs === 0) {
+            return DashboardState::NoJobs;
         }
 
-        $ids = $jobs->pluck('id')->all();
-        $responded = $this->reached($ids, [
-            StageKey::Screening, StageKey::Interview, StageKey::Offering, StageKey::Accepted, StageKey::Rejected,
-        ]);
-        $interviewed = $this->reached($ids, [StageKey::Interview, StageKey::Offering, StageKey::Accepted]);
+        if ($appliedInPeriod === 0) {
+            return DashboardState::EmptyPeriod;
+        }
 
-        $days = $jobs->avg(fn ($job) => max(0, (int) $job->found_at->diffInDays($job->applied_at)));
-
-        return [
-            'applied' => $total,
-            'response_rate' => round($responded / $total * 100, 1),
-            'interview_rate' => round($interviewed / $total * 100, 1),
-            'avg_days' => round((float) $days, 1),
-        ];
+        return DashboardState::Ready;
     }
 
     /**
-     * Jumlah lowongan yang pernah masuk salah satu tahap (menurut riwayat status).
+     * Delta null = tidak ada pembanding yang bermakna (periode lalu kosong), tampil "–".
      *
-     * @param  list<int>  $jobIds
-     * @param  list<StageKey>  $stages
+     * @param  array{applied: int, response_rate: float|null, interview_rate: float|null, avg_days: float|null}  $current
+     * @param  array{applied: int, response_rate: float|null, interview_rate: float|null, avg_days: float|null}  $previous
+     * @return array{applied_pct: float|null, response_rate: float|null, interview_rate: float|null, avg_days: float|null}
      */
-    private function reached(array $jobIds, array $stages): int
+    private function deltas(array $current, array $previous): array
     {
-        $values = array_map(fn (StageKey $stage) => $stage->value, $stages);
-
-        return StatusHistory::query()
-            ->whereIn('job_posting_id', $jobIds)
-            ->whereHas('toStatus', fn ($query) => $query->whereIn('stage_key', $values))
-            ->distinct()
-            ->count('job_posting_id');
+        return [
+            'applied_pct' => $this->percentChange($current['applied'], $previous['applied']),
+            'response_rate' => $this->difference($current['response_rate'], $previous['response_rate']),
+            'interview_rate' => $this->difference($current['interview_rate'], $previous['interview_rate']),
+            'avg_days' => $this->difference($current['avg_days'], $previous['avg_days']),
+        ];
     }
 
-    /** Masih berstatus "Dilamar" tetapi tidak berubah lebih dari 14 hari. */
+    private function percentChange(int $current, int $previous): ?float
+    {
+        if ($previous === 0) {
+            return null;
+        }
+
+        return round(($current - $previous) / $previous * 100, 1);
+    }
+
+    private function difference(?float $current, ?float $previous): ?float
+    {
+        if ($current === null || $previous === null) {
+            return null;
+        }
+
+        return round($current - $previous, 1);
+    }
+
+    /** Masih berstatus "Dilamar" tetapi tidak berubah melebihi batas hari di config. */
     private function ghosted(User $user): int
     {
+        $limit = (int) config('saka.dashboard.ghosted_after_days');
+
         return $user->jobPostings()
             ->whereHas('status', fn ($query) => $query->where('stage_key', StageKey::Applied->value))
-            ->where('status_changed_at', '<', now()->subDays(14))
+            ->where('status_changed_at', '<', now()->subDays($limit))
             ->count();
     }
 
-    /** Belum dilamar, deadline dalam 7 hari ke depan (hari ini ikut). */
+    /** Belum dilamar, deadline dalam jendela hari di config (hari ini ikut). */
     private function deadlineSoon(User $user): int
     {
+        $window = (int) config('saka.dashboard.deadline_window_days');
+
         return $user->jobPostings()
             ->whereHas('status', fn ($query) => $query->where('stage_key', StageKey::Unapplied->value))
-            ->whereBetween('deadline', [today()->toDateString(), today()->addDays(7)->toDateString()])
+            ->whereBetween('deadline', [today()->toDateString(), today()->addDays($window)->toDateString()])
             ->count();
-    }
-
-    /**
-     * Jumlah lamaran per blok 7 hari, 10 blok, blok terakhir berakhir pada $to.
-     *
-     * @return list<int>
-     */
-    private function weeklyApplied(User $user, CarbonImmutable $to): array
-    {
-        $first = $to->subDays(self::SPARK_WEEKS * 7 - 1);
-
-        $dates = $user->jobPostings()
-            ->whereBetween('applied_at', [$first->toDateString(), $to->toDateString()])
-            ->pluck('applied_at')
-            ->map(fn ($date) => $date->toDateString());
-
-        $series = [];
-
-        for ($i = 0; $i < self::SPARK_WEEKS; $i++) {
-            $end = $to->subDays(7 * (self::SPARK_WEEKS - 1 - $i));
-            $start = $end->subDays(6)->toDateString();
-            $stop = $end->toDateString();
-
-            $series[] = $dates->filter(fn (string $d) => $d >= $start && $d <= $stop)->count();
-        }
-
-        return $series;
     }
 }

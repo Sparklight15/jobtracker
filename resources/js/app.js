@@ -102,6 +102,7 @@ function initPageContent() {
 
     // 3. Pop-up Filter & Kalender
     setupPopups();
+    setupDateRange();
 
     // 4. Toggle Password (Auth)
     setupPasswordToggle('toggle-password', 'password-input');
@@ -767,6 +768,30 @@ function setupPopups() {
     });
 }
 
+// Filter periode Dashboard: chip mengisi tanggal, tombol Terapkan memuat ulang halaman
+// dengan ?from=&to= (server yang memvalidasi dan menghitung ulang semua kartu).
+function setupDateRange() {
+    const from = document.getElementById('cal-from');
+    const to = document.getElementById('cal-to');
+    const apply = document.getElementById('cal-apply');
+    if (!from || !to || !apply) return;
+
+    document.querySelectorAll('.popup-chip[data-from]').forEach(chip => {
+        chip.addEventListener('click', () => {
+            from.value = chip.dataset.from;
+            to.value = chip.dataset.to;
+        });
+    });
+
+    apply.addEventListener('click', () => {
+        if (!from.value || !to.value || from.value > to.value) {
+            window.sakaAlert.error({ title: sakaT('cal_invalid_title'), message: sakaT('cal_invalid') });
+            return;
+        }
+        sakaPjaxGo(`/dashboard?from=${from.value}&to=${to.value}`);
+    });
+}
+
 function setupKanbanModal() {
     const modal = document.getElementById('master-form-modal');
     const openUploadBtn = document.getElementById('open-modal-upload');
@@ -1140,6 +1165,16 @@ const translations = {
         cal_pick_range: "Pilih Periode Tanggal",
         cal_last_30: "30 Hari Terakhir",
         cal_last_6m: "6 Bulan Terakhir",
+        cal_invalid_title: "Tanggal tidak valid",
+        cal_invalid: "Isi kedua tanggal, dan tanggal awal tidak boleh setelah tanggal akhir.",
+        empty_banner_title: "Dashboard-mu masih kosong",
+        empty_banner_text: "Simpan lowongan pertamamu, lalu metrik dan grafik akan terisi otomatis.",
+        empty_banner_cta: "Tambah lowongan pertama",
+        empty_period_title: "Tidak ada lamaran pada periode ini",
+        empty_period_text: "Coba perluas rentang tanggalnya untuk melihat lamaranmu.",
+        empty_period_cta: "Lihat 6 bulan terakhir",
+empty_chart: "Belum ada lamaran pada rentang waktu grafik ini.",
+        empty_deadline: "Tidak ada deadline dalam waktu dekat.",
         cal_from: "Dari Tanggal",
         cal_to: "Sampai Tanggal",
         cal_apply: "Terapkan Tanggal",
@@ -1151,7 +1186,7 @@ const translations = {
         title_appearance: "Tampilan & Bahasa",
         lbl_lang_pref: "Bahasa",
         lbl_theme_pref: "Tema",
-        metric_vs_last: "vs bulan lalu",
+        metric_vs_last: "vs periode lalu",
         metric_applied: "Total Dilamar",
         metric_response: "Response Rate",
         metric_interview: "Interview Rate",
@@ -1529,6 +1564,16 @@ const translations = {
         cal_pick_range: "Pick Date Range",
         cal_last_30: "Last 30 Days",
         cal_last_6m: "Last 6 Months",
+        cal_invalid_title: "Invalid date",
+        cal_invalid: "Fill in both dates, and the start date can't be after the end date.",
+        empty_banner_title: "Your dashboard is still empty",
+        empty_banner_text: "Save your first job and the metrics and charts will fill in automatically.",
+        empty_banner_cta: "Add your first job",
+        empty_period_title: "No applications in this period",
+        empty_period_text: "Try widening the date range to see your applications.",
+        empty_period_cta: "View last 6 months",
+empty_chart: "No applications in this chart's date range yet.",
+        empty_deadline: "No upcoming deadlines.",
         cal_from: "From Date",
         cal_to: "To Date",
         cal_apply: "Apply Dates",
@@ -1540,7 +1585,7 @@ const translations = {
         title_appearance: "Appearance & Language",
         lbl_lang_pref: "Language",
         lbl_theme_pref: "Theme",
-        metric_vs_last: "vs last month",
+        metric_vs_last: "vs previous period",
         metric_applied: "Total Applied",
         metric_response: "Response Rate",
         metric_interview: "Interview Rate",
@@ -1842,29 +1887,15 @@ function setupLineChart() {
     const PAD = { l: 30, r: 10, t: 14, b: 28 };
 
     // ---- DATA ----------------------------------------------------
-    // Data contoh. Untuk data asli dari Laravel, isi sebelum app.js jalan:
+    // Data dari server (BuildDashboardChartsAction), dikirim lewat <script> di dashboard.blade.php:
     // window.sakaLineChartData = { "7": [{date:"2026-10-29", applied:2, resp:1}, ...], "30": [...], "90": [...] }
-    const makeSeries = (end, stepDays, applied, resp) => {
-        const endDate = new Date(end + 'T00:00:00');
-        return applied.map((a, i) => {
-            const d = new Date(endDate);
-            d.setDate(endDate.getDate() - (applied.length - 1 - i) * stepDays);
-            return { date: d, applied: a, resp: resp[i] };
-        });
-    };
-
-    const sampleData = {
-        '7':  makeSeries('2026-11-04', 1, [2, 3, 2, 4, 3, 5, 4],                      [1, 1, 1, 2, 1, 2, 2]),
-        '30': makeSeries('2026-11-04', 3, [3, 2, 4, 3, 5, 4, 6, 5, 7, 6],             [1, 1, 2, 1, 2, 2, 3, 2, 3, 3]),
-        '90': makeSeries('2026-11-04', 7, [4, 6, 5, 8, 7, 9, 8, 11, 10, 12, 11, 14, 13], [1, 2, 2, 3, 3, 4, 3, 5, 4, 6, 5, 7, 6])
-    };
-
+    // date = hari terakhir blok. Tanpa data, Blade tidak menggambar kartu ini sama sekali.
     const externalData = window.sakaLineChartData;
-    const DATA = externalData
-        ? Object.fromEntries(Object.entries(externalData).map(([k, rows]) => [
-            k, rows.map(r => ({ date: new Date(r.date + 'T00:00:00'), applied: r.applied, resp: r.resp }))
-        ]))
-        : sampleData;
+    if (!externalData) return;
+
+    const DATA = Object.fromEntries(Object.entries(externalData).map(([k, rows]) => [
+        k, rows.map(r => ({ date: new Date(r.date + 'T00:00:00'), applied: r.applied, resp: r.resp }))
+    ]));
 
     // ---- STATE ---------------------------------------------------
     let range = '30';
@@ -2078,27 +2109,17 @@ function setupApplicationsChart() {
     const PAD = { l: 30, r: 10, t: 22, b: 28 };
 
     // ---- DATA ----------------------------------------------------
-    // Data contoh. Untuk data asli dari Laravel, isi sebelum app.js jalan:
+    // Data dari server (BuildDashboardChartsAction), dikirim lewat <script> di dashboard.blade.php:
     // window.sakaApplicationsChartData = {
-    //   week:  [{date:"2026-09-14", count:4}, ...],   // date = hari pertama minggu
+    //   week:  [{date:"2026-09-14", count:4}, ...],   // date = hari pertama blok 7 hari
     //   month: [{date:"2026-06-01", count:5}, ...]    // date = tanggal 1 bulan tsb
     // }
-    const weekSample = [4, 6, 5, 8, 7, 9, 5, 4].map((count, i, arr) => {
-        const d = new Date('2026-11-02T00:00:00');
-        d.setDate(d.getDate() - (arr.length - 1 - i) * 7);
-        return { date: d, count };
-    });
-    const monthSample = [5, 7, 6, 10, 12, 8].map((count, i, arr) => {
-        const d = new Date('2026-11-01T00:00:00');
-        d.setMonth(d.getMonth() - (arr.length - 1 - i));
-        return { date: d, count };
-    });
-
+    // Tanpa data, Blade tidak menggambar kartu ini sama sekali.
     const ext = window.sakaApplicationsChartData;
+    if (!ext) return;
+
     const parse = (rows) => rows.map(r => ({ date: new Date(r.date + 'T00:00:00'), count: r.count }));
-    const DATA = ext
-        ? { week: parse(ext.week || []), month: parse(ext.month || []) }
-        : { week: weekSample, month: monthSample };
+    const DATA = { week: parse(ext.week || []), month: parse(ext.month || []) };
 
     // ---- STATE ---------------------------------------------------
     let range = 'week';
@@ -2377,7 +2398,7 @@ function setupSourceDonut() {
 
     // ---- DATA ----------------------------------------------------
     // Sumber data: satu objek per lamaran (lihat SAKA_SAMPLE_APPLICATIONS di atas)
-    const APPS = (window.sakaSegmentData || SAKA_SAMPLE_APPLICATIONS).map(r => {
+const APPS = (window.sakaSegmentData || []).map(r => {
         const o = { responded: Number(r.responded) > 0 ? 1 : 0 };
         DIMS.forEach(d => { o[d] = String(r[d] == null ? '' : r[d]).trim(); });
         return o;
@@ -2592,7 +2613,7 @@ function setupSegmentMatrix() {
     const OTHER = '\u0000other';
 
     // ---- DATA ----------------------------------------------------
-    const DATA = (window.sakaSegmentData || SAKA_SAMPLE_APPLICATIONS).map(r => {
+const DATA = (window.sakaSegmentData || []).map(r => {
         const o = { responded: Number(r.responded) > 0 ? 1 : 0 };
         DIMS.forEach(d => { o[d] = String(r[d] == null ? '' : r[d]).trim(); });
         return o;
@@ -2854,7 +2875,7 @@ function setupTopLocations() {
     const CTX_D = dotPath(CONTEXT);
 
     // ---- Data ------------------------------------------------------
-    const APPS = (window.sakaSegmentData || SAKA_SAMPLE_APPLICATIONS)
+const APPS = (window.sakaSegmentData || [])
         .map(r => String(r.location == null ? '' : r.location).trim())
         .filter(Boolean);
 
@@ -3062,7 +3083,7 @@ function setupListingHeatmap() {
         if (typeof v === 'string') v = v.replace(' ', 'T');
         return v instanceof Date ? v : new Date(v);
     };
-    const raw = (window.sakaListingData && window.sakaListingData.length) ? window.sakaListingData : makeSample();
+const raw = window.sakaListingData || [];
     const stamps = raw.map(toDate).filter(d => !isNaN(d));
 
     // ---- Agregasi: per hari & per bulan, 12 slot jam -------------------

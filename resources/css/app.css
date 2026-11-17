@@ -4668,3 +4668,57 @@ input::-ms-clear {
     background-position: right 12px center;
     background-size: 16px 16px;
 }
+
+/* --- KEADAAN KOSONG DASHBOARD (akun baru / periode tanpa lamaran) --- */
+.empty-banner {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 16px;
+    padding: 18px 22px;
+    border-radius: 22px;
+    box-shadow: var(--card-shadow);
+}
+.empty-banner-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-main);
+}
+.empty-banner-text {
+    margin-top: 2px;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+.empty-banner .btn-main-auth {
+    display: inline-flex;
+    align-items: center;
+    width: auto;
+    height: 38px;
+    padding: 0 18px;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+/* --- PLACEHOLDER GRAFIK KOSONG --- */
+.chart-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 220px;
+    padding: 24px;
+    text-align: center;
+    color: var(--text-muted);
+}
+.chart-empty svg {
+    opacity: 0.55;
+}
+.chart-empty p {
+    max-width: 240px;
+    font-size: 13px;
+    line-height: 1.5;
+}

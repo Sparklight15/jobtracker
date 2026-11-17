@@ -84,6 +84,34 @@ return [
 
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Patokan angka Dashboard
+    |--------------------------------------------------------------------------
+    | Ubah angka di sini, bukan di kode.
+    */
+    'dashboard' => [
+        'default_range_days' => 30,
+        'long_range_months' => 6,
+        'ghosted_after_days' => 14,
+        'deadline_window_days' => 7,
+        'deadline_rows' => 5,
+
+        // Grafik "Jeda Lamaran": [min hari, maks hari]; null = tanpa batas atas.
+        'delay_buckets' => [[0, 1], [2, 3], [4, 6], [7, 10], [11, null]],
+        'spark_weeks' => 10,
+        'listing_max' => 5000,
+        'bar_weeks' => 8,
+        'bar_months' => 6,
+
+        // Grafik "Dikirim vs Dibalas": kunci = panjang jendela (hari), tiap titik = satu blok `step_days` hari.
+        'funnel_ranges' => [
+            7 => ['step_days' => 1, 'points' => 7],
+            30 => ['step_days' => 3, 'points' => 10],
+            90 => ['step_days' => 7, 'points' => 13],
+        ],
+    ],
+
     'locales' => ['id', 'en'],
     'themes' => ['light', 'dark'],
 ];
