@@ -24,9 +24,57 @@ document.addEventListener('click', (e) => {
     if (hasNav) return;                                            // biar link / PJAX yang pindah halaman
     e.preventDefault();
     e.stopImmediatePropagation();
-    if (typeof sakaPjaxGo === 'function' && document.getElementById('app-sidebar')) sakaPjaxGo('/master-data');
-    else window.location.href = '/master-data';
+    if (typeof sakaPjaxGo === 'function' && document.getElementById('app-sidebar')) sakaPjaxGo('/master');
+    else window.location.href = '/master';
 }, true);
+
+/**
+ * Satu pintu untuk semua fetch JSON ke server (CSRF, Accept, sesi habis, error).
+ * - Sukses: mengembalikan JSON. Sesi habis (401/419): pindah ke login, mengembalikan null.
+ * - Gagal: melempar { status, message, errors } untuk ditangani pemanggil.
+ * - Body FormData dikirim apa adanya; browser mengisi Content-Type (boundary) sendiri.
+ */
+async function sakaApi(url, method = 'GET', body = null) {
+    const meta = document.querySelector('meta[name="csrf-token"]');
+    const token = meta ? meta.getAttribute('content') : (window.sakaCsrf || '');
+    const isForm = typeof FormData !== 'undefined' && body instanceof FormData;
+
+    const headers = { 'Accept': 'application/json', 'X-CSRF-TOKEN': token };
+    if (body && !isForm) headers['Content-Type'] = 'application/json';
+
+    const res = await fetch(url, {
+        method,
+        credentials: 'same-origin',
+        headers,
+        body: body ? (isForm ? body : JSON.stringify(body)) : null
+    });
+
+    if (res.status === 401 || res.status === 419) { sakaSessionExpired(res.status); return null; }
+
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok) throw { status: res.status, message: json.message, errors: json.errors };
+    return json;
+}
+window.sakaApi = sakaApi;
+
+// Sesi habis (401) atau token CSRF kedaluwarsa (419): beri tahu dulu, jangan pindah halaman diam-diam.
+let sakaSessionShown = false;
+function sakaSessionExpired(status) {
+    if (sakaSessionShown || window.location.pathname === '/login') return;
+    sakaSessionShown = true;
+    const needLogin = status === 401;
+    const go = () => {
+        if (needLogin) window.location.assign('/login');
+        else window.location.reload();
+    };
+    const a = window.sakaAlert;
+    if (!a || typeof a.error !== 'function') { go(); return; }
+    Promise.resolve(a.error({
+        title: sakaT('err_sess_title'),
+        message: sakaT(needLogin ? 'err_sess_401' : 'err_sess_419'),
+        actions: [{ label: sakaT(needLogin ? 'err_sess_login' : 'err_sess_reload'), variant: 'primary', value: true }],
+    })).then(go, go);
+}
 
 document.addEventListener('DOMContentLoaded', () => {
     console.log('SAKA Frontend Environment Initialized.');
@@ -54,6 +102,7 @@ function initPageContent() {
 
     // 3. Pop-up Filter & Kalender
     setupPopups();
+    setupDateRange();
 
     // 4. Toggle Password (Auth)
     setupPasswordToggle('toggle-password', 'password-input');
@@ -597,16 +646,6 @@ function setupAvatarUpload() {
         msg.classList.toggle('is-error', !!bad);
     };
 
-    // Kembalikan null kalau sesi habis (sudah dialihkan ke login)
-    const send = async (url, options) => {
-        const meta = document.querySelector('meta[name="csrf-token"]');
-        const res = await fetch(url, Object.assign({
-            credentials: 'same-origin',
-            headers: { 'Accept': 'application/json', 'X-CSRF-TOKEN': meta ? meta.getAttribute('content') : '' }
-        }, options));
-        if (res.status === 401 || res.status === 419) { window.location.assign('/login'); return null; }
-        return res;
-    };
 
     pick.addEventListener('click', () => { if (!busy) input.click(); });
 
@@ -625,10 +664,8 @@ function setupAvatarUpload() {
         try {
             const fd = new FormData();
             fd.append('avatar', out.blob, 'avatar.jpg');
-            const res = await send(uploadUrl, { method: 'POST', body: fd });
-            if (!res) return;
-            if (!res.ok) { say('avatar_err_upload', true); return; }
-            const json = await res.json();
+            const json = await sakaApi(uploadUrl, 'POST', fd);
+            if (!json) return; // sesi habis, sudah dialihkan ke login
             sakaApplyAvatar(json.data.avatar_url);
             say('avatar_ok', false);
         } catch (err) {
@@ -643,9 +680,8 @@ function setupAvatarUpload() {
             if (busy) return;
             busy = true;
             try {
-                const res = await send(destroyUrl, { method: 'DELETE' });
-                if (!res) return;
-                if (!res.ok) { say('avatar_err_remove', true); return; }
+                const json = await sakaApi(destroyUrl, 'DELETE');
+                if (!json) return; // sesi habis, sudah dialihkan ke login
                 sakaApplyAvatar(null);
                 say('', false);
             } catch (err) {
@@ -677,19 +713,11 @@ function setupResetLinkButton() {
         busy = true;
         btn.disabled = true;
         try {
-            const meta = document.querySelector('meta[name="csrf-token"]');
-            const res = await fetch(url, {
-                method: 'POST',
-                credentials: 'same-origin',
-                headers: { 'Accept': 'application/json', 'X-CSRF-TOKEN': meta ? meta.getAttribute('content') : '' }
-            });
-            if (res.status === 401 || res.status === 419) { window.location.assign('/login'); return; }
-            let json = {};
-            try { json = await res.json(); } catch (e) { /* abaikan */ }
-            if (res.ok) window.sakaAlert.success({ title: 'Terkirim', message: json.message });
-            else fail(json.message || 'Gagal mengirim tautan, coba lagi.');
+            const json = await sakaApi(url, 'POST');
+            if (!json) return; // sesi habis, sudah dialihkan ke login
+            window.sakaAlert.success({ title: 'Terkirim', message: json.message });
         } catch (err) {
-            fail('Gagal mengirim tautan, coba lagi.');
+            fail((err && err.message) || 'Gagal mengirim tautan, coba lagi.');
         } finally {
             busy = false;
             btn.disabled = false;
@@ -740,9 +768,32 @@ function setupPopups() {
     });
 }
 
+// Filter periode Dashboard: chip mengisi tanggal, tombol Terapkan memuat ulang halaman
+// dengan ?from=&to= (server yang memvalidasi dan menghitung ulang semua kartu).
+function setupDateRange() {
+    const from = document.getElementById('cal-from');
+    const to = document.getElementById('cal-to');
+    const apply = document.getElementById('cal-apply');
+    if (!from || !to || !apply) return;
+
+    document.querySelectorAll('.popup-chip[data-from]').forEach(chip => {
+        chip.addEventListener('click', () => {
+            from.value = chip.dataset.from;
+            to.value = chip.dataset.to;
+        });
+    });
+
+    apply.addEventListener('click', () => {
+        if (!from.value || !to.value || from.value > to.value) {
+            window.sakaAlert.error({ title: sakaT('cal_invalid_title'), message: sakaT('cal_invalid') });
+            return;
+        }
+        sakaPjaxGo(`/dashboard?from=${from.value}&to=${to.value}`);
+    });
+}
+
 function setupKanbanModal() {
     const modal = document.getElementById('master-form-modal');
-    const openUploadBtn = document.getElementById('open-modal-upload');
     const openManualBtn = document.getElementById('open-modal-manual');
     const closeBtn = document.getElementById('close-modal-btn');
     const cancelBtn = document.getElementById('cancel-modal-btn');
@@ -770,9 +821,6 @@ function setupKanbanModal() {
         modal.style.display = 'none';
     };
 
-    if (openUploadBtn) {
-        openUploadBtn.addEventListener('click', () => openModal('Upload & Validasi Ekstraksi Gambar Loker'));
-    }
     if (openManualBtn) {
         openManualBtn.addEventListener('click', () => openModal('Tambah Lowongan Baru'));
     }
@@ -783,9 +831,59 @@ function setupKanbanModal() {
         cancelBtn.addEventListener('click', closeModal);
     }
     if (saveBtn) {
-        saveBtn.addEventListener('click', () => {
-            alert('Data lowongan berhasil disimpan ke Data Master & Kanban!');
-            closeModal();
+        let saving = false;
+        const fields = () => Array.from(modal.querySelectorAll('[data-mk]'));
+        const resetForm = () => fields().forEach(el => {
+            if (el.type === 'checkbox') el.checked = false;
+            else if (el.tagName === 'SELECT') el.selectedIndex = Math.max(0, Array.from(el.options).findIndex(o => o.defaultSelected));
+            else el.value = '';
+        });
+        saveBtn.addEventListener('click', async () => {
+            if (saving) return;
+            const body = {};
+            const labels = {};
+            fields().forEach(el => {
+                const k = el.dataset.mk;
+                if (el.type === 'checkbox') { body[k] = el.checked; return; }
+                let v = el.value.trim();
+                if (el.tagName === 'SELECT') labels[k] = v ? el.options[el.selectedIndex].text : '';
+                if (v === '') return;
+                if (k === 'salary_min' || k === 'salary_max') {
+                    v = v.replace(/\D/g, '');
+                    if (v === '') return;
+                    v = Number(v);
+                } else if (/_id$/.test(k)) {
+                    v = Number(v);
+                }
+                body[k] = v;
+            });
+            if (!body.title || !body.company) {
+                sakaAlert.error({ title: sakaT('mt_err_save'), message: 'Judul lowongan dan nama perusahaan wajib diisi.' });
+                return;
+            }
+            if (!body.status_id) {
+                sakaAlert.error({ title: sakaT('mt_err_save'), message: 'Pilih status lamaran.' });
+                return;
+            }
+            saving = true;
+            saveBtn.disabled = true;
+            try {
+                const saved = await sakaApi('/jobs', 'POST', body);
+                if (!saved) return;
+                closeModal();
+                resetForm();
+                modal.dispatchEvent(new CustomEvent('saka:job-created', { detail: { data: saved.data, labels } }));
+                sakaAlert.success({ title: saved.message || 'OK', message: '' });
+            } catch (err) {
+                const first = err && err.errors ? Object.values(err.errors)[0] : null;
+                sakaAlert.error({
+                    title: sakaT('mt_err_save'),
+                    message: (first && first[0]) || (err && err.status && err.message) || sakaT('mt_err_net')
+                });
+            } finally {
+                saving = false;
+                saveBtn.disabled = false;
+            }
         });
     }
 
@@ -998,6 +1096,28 @@ const translations = {
         mt_of_zero: "0 dari 0",
         mt_add_loker_hint: "Klik untuk menambah loker baru...",
         mt_opsi_hint: "* Klik sel pada tabel opsi untuk mengedit langsung",
+        mt_aria_delcell: "Hapus opsi ini",
+        mt_del_title: "Hapus opsi?",
+        mt_del_msg: "Opsi {name} akan dihapus. Kalau pernah dipakai lowongan, opsi dipindah ke arsip.",
+        mt_del_yes: "Ya, Hapus",
+        mt_del_done: "Dihapus",
+        mt_del_archived: "Diarsipkan",
+        mt_err_save: "Gagal menyimpan",
+        mt_err_del: "Gagal menghapus",
+        mt_err_net: "Tidak bisa terhubung ke server.",
+        err_sess_title: "Sesi berakhir",
+        err_sess_401: "Kamu perlu login lagi untuk melanjutkan.",
+        err_sess_419: "Halaman sudah terlalu lama terbuka. Muat ulang dulu, lalu coba lagi.",
+        err_sess_login: "Login lagi",
+        err_sess_reload: "Muat ulang",
+        mt_stage_label: "Makna tahap",
+        mt_stage_ph: "Makna tahap...",
+        mt_toast_stage: "Pilih makna tahap untuk status baru.",
+        mt_toast_opt_upd: "Opsi diperbarui",
+        mt_toast_opt_saved: "{n} opsi tersimpan",
+        mt_delrow_title: "Hapus lowongan?",
+        mt_delrow_msg: "Lowongan ini akan dihapus dari Data Master. Riwayat statusnya tetap tersimpan.",
+        mt_delrow_done: "Lowongan dihapus.",
         master_label: "Data Master",
         master_title_1: "semua lowongan",
         master_title_2: "tercatat di sini.",
@@ -1041,6 +1161,16 @@ const translations = {
         cal_pick_range: "Pilih Periode Tanggal",
         cal_last_30: "30 Hari Terakhir",
         cal_last_6m: "6 Bulan Terakhir",
+        cal_invalid_title: "Tanggal tidak valid",
+        cal_invalid: "Isi kedua tanggal, dan tanggal awal tidak boleh setelah tanggal akhir.",
+        empty_banner_title: "Dashboard-mu masih kosong",
+        empty_banner_text: "Simpan lowongan pertamamu, lalu metrik dan grafik akan terisi otomatis.",
+        empty_banner_cta: "Tambah lowongan pertama",
+        empty_period_title: "Tidak ada lamaran pada periode ini",
+        empty_period_text: "Coba perluas rentang tanggalnya untuk melihat lamaranmu.",
+        empty_period_cta: "Lihat 6 bulan terakhir",
+empty_chart: "Belum ada lamaran pada rentang waktu grafik ini.",
+        empty_deadline: "Tidak ada deadline dalam waktu dekat.",
         cal_from: "Dari Tanggal",
         cal_to: "Sampai Tanggal",
         cal_apply: "Terapkan Tanggal",
@@ -1052,7 +1182,7 @@ const translations = {
         title_appearance: "Tampilan & Bahasa",
         lbl_lang_pref: "Bahasa",
         lbl_theme_pref: "Tema",
-        metric_vs_last: "vs bulan lalu",
+        metric_vs_last: "vs periode lalu",
         metric_applied: "Total Dilamar",
         metric_response: "Response Rate",
         metric_interview: "Interview Rate",
@@ -1365,6 +1495,28 @@ const translations = {
         mt_of_zero: "0 of 0",
         mt_add_loker_hint: "Click to add a new job...",
         mt_opsi_hint: "* Click a cell in the options table to edit it directly",
+        mt_aria_delcell: "Delete this option",
+        mt_del_title: "Delete option?",
+        mt_del_msg: "Option {name} will be deleted. If a job has used it, it is moved to the archive.",
+        mt_del_yes: "Yes, Delete",
+        mt_del_done: "Deleted",
+        mt_del_archived: "Archived",
+        mt_err_save: "Could not save",
+        mt_err_del: "Could not delete",
+        mt_err_net: "Cannot reach the server.",
+        err_sess_title: "Session ended",
+        err_sess_401: "Please log in again to continue.",
+        err_sess_419: "This page has been open too long. Reload it, then try again.",
+        err_sess_login: "Log in again",
+        err_sess_reload: "Reload",
+        mt_stage_label: "Stage meaning",
+        mt_stage_ph: "Stage meaning...",
+        mt_toast_stage: "Pick a stage meaning for the new status.",
+        mt_toast_opt_upd: "Option updated",
+        mt_toast_opt_saved: "{n} option(s) saved",
+        mt_delrow_title: "Delete job?",
+        mt_delrow_msg: "This job will be removed from Master Data. Its status history is kept.",
+        mt_delrow_done: "Job deleted.",
         master_label: "Master Data",
         master_title_1: "all your jobs,",
         master_title_2: "recorded here.",
@@ -1408,6 +1560,16 @@ const translations = {
         cal_pick_range: "Pick Date Range",
         cal_last_30: "Last 30 Days",
         cal_last_6m: "Last 6 Months",
+        cal_invalid_title: "Invalid date",
+        cal_invalid: "Fill in both dates, and the start date can't be after the end date.",
+        empty_banner_title: "Your dashboard is still empty",
+        empty_banner_text: "Save your first job and the metrics and charts will fill in automatically.",
+        empty_banner_cta: "Add your first job",
+        empty_period_title: "No applications in this period",
+        empty_period_text: "Try widening the date range to see your applications.",
+        empty_period_cta: "View last 6 months",
+empty_chart: "No applications in this chart's date range yet.",
+        empty_deadline: "No upcoming deadlines.",
         cal_from: "From Date",
         cal_to: "To Date",
         cal_apply: "Apply Dates",
@@ -1419,7 +1581,7 @@ const translations = {
         title_appearance: "Appearance & Language",
         lbl_lang_pref: "Language",
         lbl_theme_pref: "Theme",
-        metric_vs_last: "vs last month",
+        metric_vs_last: "vs previous period",
         metric_applied: "Total Applied",
         metric_response: "Response Rate",
         metric_interview: "Interview Rate",
@@ -1570,16 +1732,7 @@ function sakaSavePreference(change) {
         const body = sakaPrefPending;
         sakaPrefPending = {};
         try {
-            await fetch(window.sakaPrefUrl, {
-                method: 'PATCH',
-                credentials: 'same-origin',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Accept': 'application/json',
-                    'X-CSRF-TOKEN': window.sakaCsrf || ''
-                },
-                body: JSON.stringify(body)
-            });
+            await sakaApi(window.sakaPrefUrl, 'PATCH', body);
         } catch (e) { /* abaikan: tampilan sudah berubah, tersimpan lokal */ }
     }, 300);
 }
@@ -1730,29 +1883,15 @@ function setupLineChart() {
     const PAD = { l: 30, r: 10, t: 14, b: 28 };
 
     // ---- DATA ----------------------------------------------------
-    // Data contoh. Untuk data asli dari Laravel, isi sebelum app.js jalan:
+    // Data dari server (BuildDashboardChartsAction), dikirim lewat <script> di dashboard.blade.php:
     // window.sakaLineChartData = { "7": [{date:"2026-10-29", applied:2, resp:1}, ...], "30": [...], "90": [...] }
-    const makeSeries = (end, stepDays, applied, resp) => {
-        const endDate = new Date(end + 'T00:00:00');
-        return applied.map((a, i) => {
-            const d = new Date(endDate);
-            d.setDate(endDate.getDate() - (applied.length - 1 - i) * stepDays);
-            return { date: d, applied: a, resp: resp[i] };
-        });
-    };
-
-    const sampleData = {
-        '7':  makeSeries('2026-11-04', 1, [2, 3, 2, 4, 3, 5, 4],                      [1, 1, 1, 2, 1, 2, 2]),
-        '30': makeSeries('2026-11-04', 3, [3, 2, 4, 3, 5, 4, 6, 5, 7, 6],             [1, 1, 2, 1, 2, 2, 3, 2, 3, 3]),
-        '90': makeSeries('2026-11-04', 7, [4, 6, 5, 8, 7, 9, 8, 11, 10, 12, 11, 14, 13], [1, 2, 2, 3, 3, 4, 3, 5, 4, 6, 5, 7, 6])
-    };
-
+    // date = hari terakhir blok. Tanpa data, Blade tidak menggambar kartu ini sama sekali.
     const externalData = window.sakaLineChartData;
-    const DATA = externalData
-        ? Object.fromEntries(Object.entries(externalData).map(([k, rows]) => [
-            k, rows.map(r => ({ date: new Date(r.date + 'T00:00:00'), applied: r.applied, resp: r.resp }))
-        ]))
-        : sampleData;
+    if (!externalData) return;
+
+    const DATA = Object.fromEntries(Object.entries(externalData).map(([k, rows]) => [
+        k, rows.map(r => ({ date: new Date(r.date + 'T00:00:00'), applied: r.applied, resp: r.resp }))
+    ]));
 
     // ---- STATE ---------------------------------------------------
     let range = '30';
@@ -1966,27 +2105,17 @@ function setupApplicationsChart() {
     const PAD = { l: 30, r: 10, t: 22, b: 28 };
 
     // ---- DATA ----------------------------------------------------
-    // Data contoh. Untuk data asli dari Laravel, isi sebelum app.js jalan:
+    // Data dari server (BuildDashboardChartsAction), dikirim lewat <script> di dashboard.blade.php:
     // window.sakaApplicationsChartData = {
-    //   week:  [{date:"2026-09-14", count:4}, ...],   // date = hari pertama minggu
+    //   week:  [{date:"2026-09-14", count:4}, ...],   // date = hari pertama blok 7 hari
     //   month: [{date:"2026-06-01", count:5}, ...]    // date = tanggal 1 bulan tsb
     // }
-    const weekSample = [4, 6, 5, 8, 7, 9, 5, 4].map((count, i, arr) => {
-        const d = new Date('2026-11-02T00:00:00');
-        d.setDate(d.getDate() - (arr.length - 1 - i) * 7);
-        return { date: d, count };
-    });
-    const monthSample = [5, 7, 6, 10, 12, 8].map((count, i, arr) => {
-        const d = new Date('2026-11-01T00:00:00');
-        d.setMonth(d.getMonth() - (arr.length - 1 - i));
-        return { date: d, count };
-    });
-
+    // Tanpa data, Blade tidak menggambar kartu ini sama sekali.
     const ext = window.sakaApplicationsChartData;
+    if (!ext) return;
+
     const parse = (rows) => rows.map(r => ({ date: new Date(r.date + 'T00:00:00'), count: r.count }));
-    const DATA = ext
-        ? { week: parse(ext.week || []), month: parse(ext.month || []) }
-        : { week: weekSample, month: monthSample };
+    const DATA = { week: parse(ext.week || []), month: parse(ext.month || []) };
 
     // ---- STATE ---------------------------------------------------
     let range = 'week';
@@ -2265,7 +2394,7 @@ function setupSourceDonut() {
 
     // ---- DATA ----------------------------------------------------
     // Sumber data: satu objek per lamaran (lihat SAKA_SAMPLE_APPLICATIONS di atas)
-    const APPS = (window.sakaSegmentData || SAKA_SAMPLE_APPLICATIONS).map(r => {
+const APPS = (window.sakaSegmentData || []).map(r => {
         const o = { responded: Number(r.responded) > 0 ? 1 : 0 };
         DIMS.forEach(d => { o[d] = String(r[d] == null ? '' : r[d]).trim(); });
         return o;
@@ -2480,7 +2609,7 @@ function setupSegmentMatrix() {
     const OTHER = '\u0000other';
 
     // ---- DATA ----------------------------------------------------
-    const DATA = (window.sakaSegmentData || SAKA_SAMPLE_APPLICATIONS).map(r => {
+const DATA = (window.sakaSegmentData || []).map(r => {
         const o = { responded: Number(r.responded) > 0 ? 1 : 0 };
         DIMS.forEach(d => { o[d] = String(r[d] == null ? '' : r[d]).trim(); });
         return o;
@@ -2742,7 +2871,7 @@ function setupTopLocations() {
     const CTX_D = dotPath(CONTEXT);
 
     // ---- Data ------------------------------------------------------
-    const APPS = (window.sakaSegmentData || SAKA_SAMPLE_APPLICATIONS)
+const APPS = (window.sakaSegmentData || [])
         .map(r => String(r.location == null ? '' : r.location).trim())
         .filter(Boolean);
 
@@ -2950,7 +3079,7 @@ function setupListingHeatmap() {
         if (typeof v === 'string') v = v.replace(' ', 'T');
         return v instanceof Date ? v : new Date(v);
     };
-    const raw = (window.sakaListingData && window.sakaListingData.length) ? window.sakaListingData : makeSample();
+const raw = window.sakaListingData || [];
     const stamps = raw.map(toDate).filter(d => !isNaN(d));
 
     // ---- Agregasi: per hari & per bulan, 12 slot jam -------------------
@@ -3625,34 +3754,24 @@ function setupProfileForm() {
 
     btn.addEventListener('click', async () => {
         clearErrors();
-        const meta = document.querySelector('meta[name="csrf-token"]');
         btn.disabled = true;
         try {
-            const res = await fetch(btn.dataset.updateUrl, {
-                method: 'PATCH',
-                credentials: 'same-origin',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Accept': 'application/json',
-                    'X-CSRF-TOKEN': meta ? meta.getAttribute('content') : ''
-                },
-                body: JSON.stringify({ name: nameInput.value })
-            });
-
-            // Sesi habis atau token CSRF kedaluwarsa: kembali ke login
-            if (res.status === 401 || res.status === 419) { window.location.href = '/login'; return; }
-
-            const json = await res.json().catch(() => ({}));
-
-            if (res.status === 422) {
-                const errs = json.errors || {};
-                if (errs.name) showError(nameInput, errs.name[0]);
-                return;
+            let json;
+            try {
+                json = await sakaApi(btn.dataset.updateUrl, 'PATCH', { name: nameInput.value });
+            } catch (err) {
+                if (err && err.status === 422) {
+                    const errs = err.errors || {};
+                    if (errs.name) showError(nameInput, errs.name[0]);
+                    return;
+                }
+                if (err && err.status) {
+                    window.sakaAlert.error({ title: 'Gagal menyimpan', message: err.message || 'Terjadi kesalahan, coba lagi.' });
+                    return;
+                }
+                throw err; // gangguan jaringan: ditangani catch di bawah
             }
-            if (!res.ok) {
-                window.sakaAlert.error({ title: 'Gagal menyimpan', message: json.message || 'Terjadi kesalahan, coba lagi.' });
-                return;
-            }
+            if (!json) return; // sesi habis, sudah dialihkan ke login
 
             // Tampilan ikut data terbaru dari server (email sudah huruf kecil)
             const d = json.data;

@@ -18,4 +18,16 @@ enum StageKey: string
     case Accepted = 'accepted';
     case Cancelled = 'cancelled';
     case Rejected = 'rejected';
+
+    /** Wajib selalu ada minimal satu status per user dengan makna ini. */
+    public function isRequired(): bool
+    {
+        return in_array($this, [self::Unapplied, self::Applied], true);
+    }
+
+    /** Tahap yang berarti lamaran sudah dikirim ("Tidak Jadi" bisa berarti tidak jadi melamar). */
+    public function meansApplied(): bool
+    {
+        return ! in_array($this, [self::Unapplied, self::Cancelled], true);
+    }
 }

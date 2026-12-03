@@ -3556,6 +3556,42 @@ html[data-theme="dark"] .mt-toast.err { color: #2A0A12; }
 }
 .mt-cancelbtn:hover { background: color-mix(in srgb, var(--error-color) 18%, transparent); color: var(--error-color); }
 
+/* Tab Opsi: sel diedit langsung, tombol hapus per sel, simbol status dari data-stage */
+.mt-table td[data-type] { white-space: nowrap; }
+.mt-ctext { display: inline-block; min-width: 72px; padding: 3px 6px; border-radius: 6px; outline: none; cursor: text; }
+.mt-ctext[contenteditable="false"] { cursor: default; }
+.mt-ctext:empty::before { content: "\2014"; color: var(--text-muted); opacity: 0.45; }
+.mt-ctext:focus { background: var(--input-bg); box-shadow: 0 0 0 2px var(--pink-accent); }
+.mt-celldel {
+    width: 24px;
+    height: 24px;
+    margin-left: 6px;
+    border: 0;
+    border-radius: 8px;
+    display: inline-grid;
+    place-items: center;
+    vertical-align: middle;
+    cursor: pointer;
+    background: color-mix(in srgb, var(--error-color) 14%, transparent);
+    opacity: 0;
+    transition: opacity 0.15s, background 0.2s;
+}
+.mt-celldel:hover { background: color-mix(in srgb, var(--error-color) 28%, transparent); }
+.mt-celldel svg { width: 14px; height: 14px; }
+.mt-table td:hover .mt-celldel, .mt-celldel:focus-visible { opacity: 1; }
+@media (hover: none) { .mt-celldel { opacity: 1; } }
+.mt-stage { margin-top: 6px; }
+.mt-stage.is-invalid { border-color: var(--error-color); }
+td[data-type="status"][data-stage] .mt-ctext::before { margin-right: 6px; color: var(--text-muted); }
+td[data-type="status"][data-stage="unapplied"] .mt-ctext::before { content: "\25CB"; }
+td[data-type="status"][data-stage="applied"] .mt-ctext::before { content: "\25D0"; }
+td[data-type="status"][data-stage="screening"] .mt-ctext::before { content: "\25D1"; }
+td[data-type="status"][data-stage="interview"] .mt-ctext::before { content: "\25C6"; }
+td[data-type="status"][data-stage="offering"] .mt-ctext::before { content: "\2605"; }
+td[data-type="status"][data-stage="accepted"] .mt-ctext::before { content: "\2713"; }
+td[data-type="status"][data-stage="cancelled"] .mt-ctext::before { content: "\2296"; }
+td[data-type="status"][data-stage="rejected"] .mt-ctext::before { content: "\2715"; }
+
 /* ===================================================================
    REVISI DATA MASTER: tombol upload pink, filter lengkap, kanban sticky
    =================================================================== */
@@ -3906,7 +3942,7 @@ html.pjax-busy { cursor: progress; }
     transition: box-shadow .2s ease, filter .2s ease;
 }
 .avatar-edit:hover .avatar-edit-face { box-shadow: 0 0 0 4px color-mix(in srgb, var(--pink-accent) 28%, transparent); filter: brightness(.94); }
-.avatar-edit-face.has-photo { font-size: 0; }
+.avatar-edit-face.has-photo { background-image: var(--avatar-url); background-size: cover; background-position: center; color: transparent; font-size: 0; }
 .avatar-edit-badge {
     position: absolute; right: -2px; bottom: -2px; width: 24px; height: 24px; border-radius: 50%;
     display: grid; place-items: center;
@@ -4631,4 +4667,58 @@ input::-ms-clear {
     background-repeat: no-repeat;
     background-position: right 12px center;
     background-size: 16px 16px;
+}
+
+/* --- KEADAAN KOSONG DASHBOARD (akun baru / periode tanpa lamaran) --- */
+.empty-banner {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 16px;
+    padding: 18px 22px;
+    border-radius: 22px;
+    box-shadow: var(--card-shadow);
+}
+.empty-banner-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-main);
+}
+.empty-banner-text {
+    margin-top: 2px;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+.empty-banner .btn-main-auth {
+    display: inline-flex;
+    align-items: center;
+    width: auto;
+    height: 38px;
+    padding: 0 18px;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+/* --- PLACEHOLDER GRAFIK KOSONG --- */
+.chart-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 220px;
+    padding: 24px;
+    text-align: center;
+    color: var(--text-muted);
+}
+.chart-empty svg {
+    opacity: 0.55;
+}
+.chart-empty p {
+    max-width: 240px;
+    font-size: 13px;
+    line-height: 1.5;
 }

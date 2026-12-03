@@ -17,4 +17,12 @@ enum OptionType: string
     case Source = 'source';
     case SentTo = 'sent_to';
     case Location = 'location';
+
+    /**
+     * Nama kolom relasi di tabel job_postings untuk jenis opsi ini.
+     */
+    public function jobPostingColumn(): string
+    {
+        return $this->value.'_id';
+    }
 }

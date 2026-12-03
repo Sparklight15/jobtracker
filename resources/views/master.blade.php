@@ -24,6 +24,8 @@
         rel="stylesheet">
 
     <!-- Vite CSS & JS -->
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
@@ -90,7 +92,7 @@
                                         <div class="mt-flabel" data-i18n="sm_dim_industry">Industri</div>
                                         <div class="kb-chips"></div>
                                     </div>
-                                    <div class="mt-fgroup" data-fkey="lokasi" data-fcol="Lokasi">
+                                    <div class="mt-fgroup" data-fkey="lokasi" data-fcol="Lokasi" data-fopsi="8">
                                         <div class="mt-flabel" data-i18n="kb_filter_loc">Lokasi</div>
                                         <div class="kb-chips"></div>
                                     </div>
@@ -263,23 +265,6 @@
 
                     </div>
 
-                    <!-- Aksi: upload gambar loker (tambah manual = isi baris paling bawah tabel) -->
-                    <div class="mt-actions">
-                        <button id="open-modal-upload" type="button"
-                            class="btn-outline-auth kb-btn kb-btn--sm kb-btn--upload" title="Upload Gambar Loker"
-                            aria-label="Upload Gambar Loker" data-i18n-title="btn_upload_img"
-                            data-i18n-aria="btn_upload_img">
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
-                                stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round" aria-hidden="true">
-                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2">
-                                </rect>
-                                <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                                <polyline points="21 15 16 10 5 21"></polyline>
-                            </svg>
-                            <span data-i18n="btn_upload_img">Upload Gambar Loker</span>
-                        </button>
-                    </div>
                 </div>
             </div>
 
@@ -318,99 +303,7 @@
                             </tr>
                         </thead>
                         <tbody id="mt-data-body">
-                            <tr>
-                                <td class="mt-sl mt-no">
-                                    1</td>
-                                <td>01 Okt 2026</td>
-                                <td><b>Marketing Intern</b></td>
-                                <td>PT Besok Sukses Money Maker</td>
-                                <td>Retail & E-commerce</td>
-                                <td>Bandung</td>
-                                <td>WFO/On-Site</td>
-                                <td>Magang</td>
-                                <td class="num">Rp 4.000.000</td>
-                                <td class="num">Rp 7.500.000</td>
-                                <td>LinkedIn</td>
-                                <td class="mt-link">linkedin.com/jobs/1000</td>
-                                <td>10 Nov 2026</td>
-                                <td>-</td>
-                                <td>Email HR</td>
-                                <td><span class="status-badge"
-                                        style="background:var(--pill-bg); color:var(--text-muted);">○ Belum
-                                        Dilamar</span></td>
-                                <td><span class="status-badge badge-high">Tinggi</span></td>
-                                <td class="c"><input type="checkbox" checked class="mt-check"
-                                        aria-label="centang" data-i18n-aria="mt_aria_check"></td>
-                                <td class="c"><input type="checkbox" class="mt-check" aria-label="centang"
-                                        data-i18n-aria="mt_aria_check">
-                                </td>
-                                <td class="c"><input type="checkbox" checked class="mt-check"
-                                        aria-label="centang" data-i18n-aria="mt_aria_check"></td>
-                                <td class="c"><input type="checkbox" checked class="mt-check"
-                                        aria-label="centang" data-i18n-aria="mt_aria_check"></td>
-                                <td>Rina Hartono</td>
-                                <td>rina@pt.id</td>
-                                <td class="mt-note">Syarat tambahan:
-                                    maks. usia 27, S1 semua jurusan</td>
-                                <td><span class="mt-thumb">▦</span>
-                                </td>
-                                <td class="mt-sr">
-                                    <button type="button" class="mt-del" aria-label="Hapus baris"
-                                        data-i18n-aria="mt_aria_delrow">
-                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
-                                            stroke="var(--error-color)" stroke-width="2" stroke-linecap="round"
-                                            stroke-linejoin="round">
-                                            <path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"></path>
-                                        </svg>
-                                    </button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="mt-sl mt-no">
-                                    2</td>
-                                <td>02 Okt 2026</td>
-                                <td><b>Staff Admin</b></td>
-                                <td>CV Pasti Diterima Abadi</td>
-                                <td>Konsultan</td>
-                                <td>Jakarta</td>
-                                <td>Hybrid</td>
-                                <td>Full-time</td>
-                                <td class="num">Rp 6.000.000</td>
-                                <td class="num">Rp 9.500.000</td>
-                                <td>JobStreet</td>
-                                <td class="mt-link">jobstreet.com/jobs/1001</td>
-                                <td>11 Nov 2026</td>
-                                <td>-</td>
-                                <td>Portal karir</td>
-                                <td><span class="status-badge badge-dilamar">➤ Dilamar</span></td>
-                                <td><span class="status-badge badge-med">Sedang</span></td>
-                                <td class="c"><input type="checkbox" checked class="mt-check"
-                                        aria-label="centang" data-i18n-aria="mt_aria_check"></td>
-                                <td class="c"><input type="checkbox" checked class="mt-check"
-                                        aria-label="centang" data-i18n-aria="mt_aria_check"></td>
-                                <td class="c"><input type="checkbox" class="mt-check" aria-label="centang"
-                                        data-i18n-aria="mt_aria_check">
-                                </td>
-                                <td class="c"><input type="checkbox" class="mt-check" aria-label="centang"
-                                        data-i18n-aria="mt_aria_check">
-                                </td>
-                                <td>Rina Hartono</td>
-                                <td>rina@cv.id</td>
-                                <td class="mt-note">Syarat tambahan:
-                                    maks. usia 27, S1 semua jurusan</td>
-                                <td><span class="mt-thumb">▦</span>
-                                </td>
-                                <td class="mt-sr">
-                                    <button type="button" class="mt-del" aria-label="Hapus baris"
-                                        data-i18n-aria="mt_aria_delrow">
-                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
-                                            stroke="var(--error-color)" stroke-width="2" stroke-linecap="round"
-                                            stroke-linejoin="round">
-                                            <path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"></path>
-                                        </svg>
-                                    </button>
-                                </td>
-                            </tr>
+                            @include('master.job-rows')
                         </tbody>
                     </table>
                 </div>
@@ -448,183 +341,18 @@
                                 <th data-i18n="mt_th_sentto">Lamaran Dikirim Ke</th>
                                 <th data-i18n="lbl_status">Status Lamaran</th>
                                 <th data-i18n="lbl_prio">Skala Prioritas</th>
+                                <th data-i18n="kb_filter_loc">Lokasi</th>
                                 <th class="mt-sr" data-i18n="mt_th_action">Aksi</th>
                             </tr>
                         </thead>
                         <tbody id="mt-opsi-body">
-                            <tr>
-                                <td class="mt-sl mt-no">
-                                    1</td>
-                                <td contenteditable="true">Retail & E-commerce</td>
-                                <td contenteditable="true">WFO/On-Site</td>
-                                <td contenteditable="true">Magang</td>
-                                <td contenteditable="true">LinkedIn</td>
-                                <td contenteditable="true">Email HR</td>
-                                <td contenteditable="true">○ Belum Dilamar</td>
-                                <td contenteditable="true">Tinggi</td>
-                                <td class="mt-sr">
-                                    <button type="button" class="mt-del" aria-label="Hapus baris"
-                                        data-i18n-aria="mt_aria_delrow">
-                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
-                                            stroke="var(--error-color)" stroke-width="2" stroke-linecap="round"
-                                            stroke-linejoin="round">
-                                            <path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"></path>
-                                        </svg>
-                                    </button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="mt-sl mt-no">
-                                    2</td>
-                                <td contenteditable="true">Konsultan</td>
-                                <td contenteditable="true">Hybrid</td>
-                                <td contenteditable="true">Full-time</td>
-                                <td contenteditable="true">JobStreet</td>
-                                <td contenteditable="true">Portal Karir</td>
-                                <td contenteditable="true">➤ Dilamar</td>
-                                <td contenteditable="true">Sedang</td>
-                                <td class="mt-sr">
-                                    <button type="button" class="mt-del" aria-label="Hapus baris"
-                                        data-i18n-aria="mt_aria_delrow">
-                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
-                                            stroke="var(--error-color)" stroke-width="2" stroke-linecap="round"
-                                            stroke-linejoin="round">
-                                            <path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"></path>
-                                        </svg>
-                                    </button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="mt-sl mt-no">
-                                    3</td>
-                                <td contenteditable="true">Teknologi</td>
-                                <td contenteditable="true">WFH/Remote</td>
-                                <td contenteditable="true">Kontrak</td>
-                                <td contenteditable="true">Glints</td>
-                                <td contenteditable="true">WhatsApp</td>
-                                <td contenteditable="true">Screening</td>
-                                <td contenteditable="true">Rendah</td>
-                                <td class="mt-sr">
-                                    <button type="button" class="mt-del" aria-label="Hapus baris"
-                                        data-i18n-aria="mt_aria_delrow">
-                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
-                                            stroke="var(--error-color)" stroke-width="2" stroke-linecap="round"
-                                            stroke-linejoin="round">
-                                            <path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"></path>
-                                        </svg>
-                                    </button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="mt-sl mt-no">
-                                    4</td>
-                                <td contenteditable="true">Perbankan & Keuangan</td>
-                                <td contenteditable="true"></td>
-                                <td contenteditable="true">Freelance</td>
-                                <td contenteditable="true">Kalibrr</td>
-                                <td contenteditable="true">Website Perusahaan</td>
-                                <td contenteditable="true">Interview</td>
-                                <td contenteditable="true"></td>
-                                <td class="mt-sr">
-                                    <button type="button" class="mt-del" aria-label="Hapus baris"
-                                        data-i18n-aria="mt_aria_delrow">
-                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
-                                            stroke="var(--error-color)" stroke-width="2" stroke-linecap="round"
-                                            stroke-linejoin="round">
-                                            <path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"></path>
-                                        </svg>
-                                    </button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="mt-sl mt-no">
-                                    5</td>
-                                <td contenteditable="true">Pendidikan</td>
-                                <td contenteditable="true"></td>
-                                <td contenteditable="true">Part-time</td>
-                                <td contenteditable="true">Instagram</td>
-                                <td contenteditable="true"></td>
-                                <td contenteditable="true">Offering</td>
-                                <td contenteditable="true"></td>
-                                <td class="mt-sr">
-                                    <button type="button" class="mt-del" aria-label="Hapus baris"
-                                        data-i18n-aria="mt_aria_delrow">
-                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
-                                            stroke="var(--error-color)" stroke-width="2" stroke-linecap="round"
-                                            stroke-linejoin="round">
-                                            <path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"></path>
-                                        </svg>
-                                    </button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="mt-sl mt-no">
-                                    6</td>
-                                <td contenteditable="true">Kesehatan</td>
-                                <td contenteditable="true"></td>
-                                <td contenteditable="true"></td>
-                                <td contenteditable="true">WA Grup</td>
-                                <td contenteditable="true"></td>
-                                <td contenteditable="true">Diterima</td>
-                                <td contenteditable="true"></td>
-                                <td class="mt-sr">
-                                    <button type="button" class="mt-del" aria-label="Hapus baris"
-                                        data-i18n-aria="mt_aria_delrow">
-                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
-                                            stroke="var(--error-color)" stroke-width="2" stroke-linecap="round"
-                                            stroke-linejoin="round">
-                                            <path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"></path>
-                                        </svg>
-                                    </button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="mt-sl mt-no">
-                                    7</td>
-                                <td contenteditable="true">Manufaktur</td>
-                                <td contenteditable="true"></td>
-                                <td contenteditable="true"></td>
-                                <td contenteditable="true"></td>
-                                <td contenteditable="true"></td>
-                                <td contenteditable="true">Tidak Jadi</td>
-                                <td contenteditable="true"></td>
-                                <td class="mt-sr">
-                                    <button type="button" class="mt-del" aria-label="Hapus baris"
-                                        data-i18n-aria="mt_aria_delrow">
-                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
-                                            stroke="var(--error-color)" stroke-width="2" stroke-linecap="round"
-                                            stroke-linejoin="round">
-                                            <path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"></path>
-                                        </svg>
-                                    </button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="mt-sl mt-no">
-                                    8</td>
-                                <td contenteditable="true">Media & Kreatif</td>
-                                <td contenteditable="true"></td>
-                                <td contenteditable="true"></td>
-                                <td contenteditable="true"></td>
-                                <td contenteditable="true"></td>
-                                <td contenteditable="true">Ditolak</td>
-                                <td contenteditable="true"></td>
-                                <td class="mt-sr">
-                                    <button type="button" class="mt-del" aria-label="Hapus baris"
-                                        data-i18n-aria="mt_aria_delrow">
-                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
-                                            stroke="var(--error-color)" stroke-width="2" stroke-linecap="round"
-                                            stroke-linejoin="round">
-                                            <path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"></path>
-                                        </svg>
-                                    </button>
-                                </td>
-                            </tr>
+                            @include('master.option-rows')
                             <tr id="mt-opsi-addrow" class="mt-addrow" tabindex="0" role="button"
                                 aria-label="Tambah opsi baru" data-i18n-aria="mt_aria_addopt">
                                 <td class="mt-sl mt-no mt-add">
                                     +</td>
-                                <td colspan="7" class="mt-add-hint">Klik untuk menambah opsi baru...</td>
+                                <td colspan="8" class="mt-add-hint" data-i18n="mt_add_option_hint">Klik untuk
+                                    menambah opsi baru...</td>
                                 <td class="mt-sr">
                                     <button type="button" class="mt-addbtn" tabindex="-1"
                                         aria-hidden="true">+</button>
@@ -638,129 +366,7 @@
             <!-- TAB 3: VIEW KANBAN -->
             <div id="tab-content-kanban" class="tab-pane" style="display:none;">
                 <!-- Kanban Columns Container -->
-                <div class="kb-board">
-
-                    <!-- Col 1: Belum Dilamar -->
-                    <div class="kanban-col">
-                        <div class="kanban-col-header">
-                            <span class="card-label" data-i18n="col_unapplied">BELUM DILAMAR</span>
-                            <span class="kanban-count-badge">3</span>
-                        </div>
-                        <div class="kanban-card">
-                            <b style="font-size:15px; color:var(--text-main);">PT Maju Digital</b>
-                            <div class="card-subtext" style="margin:2px 0 10px 0;" data-i18n="pos_ui">UI Designer
-                            </div>
-                            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                                <span class="kanban-pill" data-i18n="loc_bandung">Bandung</span> <span
-                                    class="kanban-pill">LinkedIn</span>
-                            </div>
-                        </div>
-                        <div class="kanban-card">
-                            <b style="font-size:15px; color:var(--text-main);">Studio Kopi</b>
-                            <div class="card-subtext" style="margin:2px 0 10px 0;" data-i18n="pos_writer">Content
-                                Writer
-                            </div>
-                            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                                <span class="kanban-pill" data-i18n="loc_remote">Remote</span> <span
-                                    class="kanban-pill">Instagram</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Col 2: Dilamar -->
-                    <div class="kanban-col">
-                        <div class="kanban-col-header">
-                            <span class="card-label" data-i18n="col_applied">DILAMAR</span>
-                            <span class="kanban-count-badge">5</span>
-                        </div>
-                        <div class="kanban-card">
-                            <b style="font-size:15px; color:var(--text-main);">Nusa Tech</b>
-                            <div class="card-subtext" style="margin:2px 0 10px 0;" data-i18n="pos_fe">Frontend Dev
-                            </div>
-                            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                                <span class="kanban-pill" data-i18n="loc_jakarta">Jakarta</span> <span
-                                    class="kanban-pill" data-i18n="dl_nov">Deadline 8 Nov</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Col 3: Screening -->
-                    <div class="kanban-col">
-                        <div class="kanban-col-header">
-                            <span class="card-label" data-i18n="col_screening">SCREENING</span>
-                            <span class="kanban-count-badge">2</span>
-                        </div>
-                        <div class="kanban-card">
-                            <b style="font-size:15px; color:var(--text-main);">Kreasi Co</b>
-                            <div class="card-subtext" style="margin:2px 0 10px 0;" data-i18n="pos_intern">Product
-                                Intern
-                            </div>
-                            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                                <span class="kanban-pill" data-i18n="loc_bandung">Bandung</span> <span
-                                    class="kanban-pill" data-i18n="portal_career">Situs karier</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Col 4: Interview -->
-                    <div class="kanban-col">
-                        <div class="kanban-col-header">
-                            <span class="card-label" data-i18n="col_interview">INTERVIEW</span>
-                            <span class="kanban-count-badge">3</span>
-                        </div>
-                        <div class="kanban-card">
-                            <b style="font-size:15px; color:var(--text-main);">Warna Labs</b>
-                            <div class="card-subtext" style="margin:2px 0 10px 0;" data-i18n="pos_ux">UX Researcher
-                            </div>
-                            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                                <span class="kanban-pill" data-i18n="loc_remote">Remote</span> <span
-                                    class="kanban-pill">WA grup</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Col 5: Offering -->
-                    <div class="kanban-col">
-                        <div class="kanban-col-header">
-                            <span class="card-label" data-i18n="col_offering">OFFERING</span>
-                            <span class="kanban-count-badge">1</span>
-                        </div>
-                        <div class="kanban-card">
-                            <b style="font-size:15px; color:var(--text-main);">Langit Media</b>
-                            <div class="card-subtext" style="margin:2px 0 10px 0;" data-i18n="pos_designer">Designer
-                            </div>
-                            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                                <span class="kanban-pill" data-i18n="loc_jakarta">Jakarta</span> <span
-                                    class="kanban-pill">LinkedIn</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Col 6: Diterima -->
-                    <div class="kanban-col">
-                        <div class="kanban-col-header">
-                            <span class="card-label" data-i18n="col_accepted">DITERIMA</span>
-                            <span class="kanban-count-badge">2</span>
-                        </div>
-                    </div>
-
-                    <!-- Col 7: Tidak Jadi -->
-                    <div class="kanban-col">
-                        <div class="kanban-col-header">
-                            <span class="card-label" data-i18n="col_cancelled">TIDAK JADI</span>
-                            <span class="kanban-count-badge">1</span>
-                        </div>
-                    </div>
-
-                    <!-- Col 8: Ditolak -->
-                    <div class="kanban-col">
-                        <div class="kanban-col-header">
-                            <span class="card-label" data-i18n="col_rejected">DITOLAK</span>
-                            <span class="kanban-count-badge">4</span>
-                        </div>
-                    </div>
-
-                </div>
+                @include('master.kanban-board')
             </div>
 
             <p id="opsi-hint" class="card-subtext" style="margin-top:12px; font-style:italic;"
@@ -792,23 +398,21 @@
                 <div style="display:grid; grid-template-columns: 1fr 1fr; gap:14px;">
                     <div class="form-row" style="margin:0;">
                         <label data-i18n="lbl_pos">Judul Lowongan / Posisi *</label>
-                        <input class="input-field" type="text" placeholder="cth: Frontend Developer"
-                            data-i18n-placeholder="mt_ph_pos">
+                        <input class="input-field" type="text" data-mk="title"
+                            placeholder="cth: Frontend Developer" data-i18n-placeholder="mt_ph_pos">
                     </div>
                     <div class="form-row" style="margin:0;">
                         <label data-i18n="lbl_comp">Nama Perusahaan *</label>
-                        <input class="input-field" type="text" placeholder="cth: PT Maju Digital"
-                            data-i18n-placeholder="mt_ph_comp">
+                        <input class="input-field" type="text" data-mk="company"
+                            placeholder="cth: PT Maju Digital" data-i18n-placeholder="mt_ph_comp">
                     </div>
                     <div class="form-row" style="margin:0;">
                         <label data-i18n="lbl_ind">Industri</label>
-                        <input class="input-field" type="text" placeholder="cth: Teknologi / E-commerce"
-                            data-i18n-placeholder="mt_ph_ind">
+                        @include('master.modal-select', ['k' => 'industry_id', 'type' => 'industry'])
                     </div>
                     <div class="form-row" style="margin:0;">
                         <label data-i18n="lbl_source">Sumber Lowongan</label>
-                        <input class="input-field" type="text" placeholder="cth: LinkedIn / JobStreet"
-                            data-i18n-placeholder="mt_ph_src">
+                        @include('master.modal-select', ['k' => 'source_id', 'type' => 'source'])
                     </div>
                 </div>
             </div>
@@ -821,32 +425,29 @@
                 <div style="display:grid; grid-template-columns: 1fr 1fr; gap:14px;">
                     <div class="form-row" style="margin:0;">
                         <label data-i18n="lbl_loc">Lokasi</label>
-                        <input class="input-field" type="text" placeholder="cth: Jakarta / Bandung"
-                            data-i18n-placeholder="mt_ph_loc">
+                        @include('master.modal-select', ['k' => 'location_id', 'type' => 'location'])
                     </div>
                     <div class="form-row" style="margin:0;">
                         <label data-i18n="lbl_workstyle">Sistem Kerja</label>
-                        <input class="input-field" type="text" placeholder="cth: WFO / WFH / Hybrid"
-                            data-i18n-placeholder="mt_ph_ws">
+                        @include('master.modal-select', ['k' => 'work_system_id', 'type' => 'work_system'])
                     </div>
                     <div class="form-row" style="margin:0;">
                         <label data-i18n="lbl_contract">Tipe Kontrak</label>
-                        <input class="input-field" type="text" placeholder="cth: Full-time / Magang"
-                            data-i18n-placeholder="mt_ph_ct">
+                        @include('master.modal-select', ['k' => 'contract_id', 'type' => 'contract'])
                     </div>
                     <div class="form-row" style="margin:0;">
                         <label data-i18n="lbl_link">Link Loker (URL)</label>
-                        <input class="input-field" type="url" placeholder="https://...">
+                        <input class="input-field" type="url" data-mk="link" placeholder="https://...">
                     </div>
                     <div class="form-row" style="margin:0;">
                         <label data-i18n="lbl_min_salary">Gaji Minimum</label>
-                        <input class="input-field" type="text" placeholder="cth: Rp 5.000.000"
-                            data-i18n-placeholder="mt_ph_min">
+                        <input class="input-field" type="text" data-mk="salary_min"
+                            placeholder="cth: Rp 5.000.000" data-i18n-placeholder="mt_ph_min">
                     </div>
                     <div class="form-row" style="margin:0;">
                         <label data-i18n="lbl_max_salary">Gaji Maksimum</label>
-                        <input class="input-field" type="text" placeholder="cth: Rp 8.000.000"
-                            data-i18n-placeholder="mt_ph_max">
+                        <input class="input-field" type="text" data-mk="salary_max"
+                            placeholder="cth: Rp 8.000.000" data-i18n-placeholder="mt_ph_max">
                     </div>
                 </div>
             </div>
@@ -859,20 +460,23 @@
                 <div style="display:grid; grid-template-columns: 1fr 1fr; gap:14px;">
                     <div class="form-row" style="margin:0;">
                         <label data-i18n="lbl_status">Status Lamaran</label>
-                        <input class="input-field" type="text" value="Belum Dilamar">
+                        @include('master.modal-select', ['k' => 'status_id', 'type' => 'status'])
                     </div>
                     <div class="form-row" style="margin:0;">
                         <label data-i18n="lbl_prio">Skala Prioritas</label>
-                        <input class="input-field" type="text" placeholder="Tinggi / Sedang / Rendah"
-                            data-i18n-placeholder="mt_ph_prio">
+                        @include('master.modal-select', ['k' => 'priority_id', 'type' => 'priority'])
+                    </div>
+                    <div class="form-row" style="margin:0;">
+                        <label>Dikirim ke</label>
+                        @include('master.modal-select', ['k' => 'sent_to_id', 'type' => 'sent_to'])
                     </div>
                     <div class="form-row" style="margin:0;">
                         <label data-i18n="lbl_deadline">Deadline Lowongan</label>
-                        <input class="input-field" type="date">
+                        <input class="input-field" type="date" data-mk="deadline">
                     </div>
                     <div class="form-row" style="margin:0;">
                         <label data-i18n="lbl_date_applied">Tanggal Melamar</label>
-                        <input class="input-field" type="date">
+                        <input class="input-field" type="date" data-mk="applied_at">
                     </div>
                 </div>
             </div>
@@ -885,35 +489,40 @@
                 <div style="display:grid; grid-template-columns: 1fr 1fr; gap:14px; margin-bottom:14px;">
                     <div class="form-row" style="margin:0;">
                         <label data-i18n="lbl_recruiter">Nama Recruiter</label>
-                        <input class="input-field" type="text" placeholder="cth: Rina Hartono"
-                            data-i18n-placeholder="mt_ph_rec">
+                        <input class="input-field" type="text" data-mk="recruiter_name"
+                            placeholder="cth: Rina Hartono" data-i18n-placeholder="mt_ph_rec">
                     </div>
                     <div class="form-row" style="margin:0;">
                         <label data-i18n="lbl_contact">Kontak Recruiter</label>
-                        <input class="input-field" type="text" placeholder="cth: rina@email.com"
-                            data-i18n-placeholder="mt_ph_contact">
+                        <input class="input-field" type="text" data-mk="recruiter_contact"
+                            placeholder="cth: rina@email.com" data-i18n-placeholder="mt_ph_contact">
                     </div>
                 </div>
                 <label style="margin-bottom:8px; font-weight:600; font-size:12px;" data-i18n="lbl_files">Kelengkapan
                     Berkas:</label>
                 <div style="display:flex; gap:16px; flex-wrap:wrap; font-size:13px;">
                     <label style="display:flex; align-items:center; gap:6px; cursor:pointer;"><input type="checkbox"
-                            style="accent-color:var(--link-color);"> <span data-i18n="chk_cv">Perlu CV</span></label>
+                            data-mk="needs_cv" style="accent-color:var(--link-color);"> <span
+                            data-i18n="chk_cv">Perlu CV</span></label>
                     <label style="display:flex; align-items:center; gap:6px; cursor:pointer;"><input type="checkbox"
-                            style="accent-color:var(--link-color);"> <span data-i18n="chk_portfolio">Perlu
+                            data-mk="needs_portfolio" style="accent-color:var(--link-color);"> <span
+                            data-i18n="chk_portfolio">Perlu
                             Portofolio</span></label>
                     <label style="display:flex; align-items:center; gap:6px; cursor:pointer;"><input type="checkbox"
-                            style="accent-color:var(--link-color);"> <span data-i18n="chk_cover">Perlu Surat
+                            data-mk="needs_cover" style="accent-color:var(--link-color);"> <span
+                            data-i18n="chk_cover">Perlu Surat
                             Lamaran</span></label>
                     <label style="display:flex; align-items:center; gap:6px; cursor:pointer;"><input type="checkbox"
-                            style="accent-color:var(--link-color);"> <span data-i18n="chk_cert">Perlu
+                            data-mk="needs_cert" style="accent-color:var(--link-color);"> <span
+                            data-i18n="chk_cert">Perlu
                             Sertifikat</span></label>
                 </div>
             </div>
 
             <div class="form-row">
                 <label data-i18n="lbl_notes">Catatan Tambahan</label>
-                <input class="input-field" type="text" placeholder="cth: Syarat tambahan, max usia 27, dll...">
+                <input class="input-field" type="text" data-mk="notes"
+                    placeholder="cth: Syarat tambahan, max usia 27, dll...">
             </div>
 
             <div style="display:flex; gap:12px; margin-top:24px;">
@@ -1087,8 +696,8 @@
                 },
                 {
                     k: 'loc',
-                    t: 'text',
-                    ph: 'Lokasi'
+                    t: 'select',
+                    opsi: 8
                 },
                 {
                     k: 'work',
@@ -1227,21 +836,29 @@
                 }
             });
 
-            const optionsFor = (idx) => {
+            const OPSI_COLS = @json($optionColumns);
+            const optionItems = (idx) => {
                 const out = [];
-                document.querySelectorAll('#tab-content-opsi tbody tr').forEach(tr => {
-                    if (tr.children.length < 9) return; // lewati baris "+ tambah opsi"
-                    const v = (tr.children[idx].textContent || '').trim();
-                    if (v && !out.includes(v)) out.push(v);
-                });
+                document.querySelectorAll(`#mt-opsi-body td[data-type="${OPSI_COLS[idx - 1]}"][data-id]`)
+                    .forEach(td => {
+                        const teks = (td.textContent || '').trim();
+                        if (teks && !out.some(o => o.teks === teks)) out.push({
+                            id: +td.dataset.id,
+                            teks
+                        });
+                    });
                 return out;
             };
+            const optionsFor = (idx) => optionItems(idx).map(o => o.teks);
             const refreshSelects = () => {
                 newRow.querySelectorAll('select[data-opsi]').forEach(sel => {
                     const cur = sel.value;
-                    const list = optionsFor(+sel.dataset.opsi);
+                    const items = optionItems(+sel.dataset.opsi);
+                    const idOf = Object.fromEntries(items.map(o => [o.teks, o.id]));
+                    const list = items.map(o => o.teks);
                     sel.innerHTML = '<option value="">-</option>' + list.map(v =>
-                        `<option value="${esc(v)}">${esc(v)}</option>`).join('');
+                        `<option value="${esc(v)}" data-id="${idOf[v]}">${esc(v)}</option>`).join(
+                        '');
                     if (list.includes(cur)) sel.value = cur;
                     else if (sel.dataset.k === 'status') {
                         const d = list.find(v => /belum/i.test(v));
@@ -1292,7 +909,7 @@
                     `<a class="mt-link" href="${esc(d.link)}" target="_blank" rel="noopener">${esc(d.link.replace(/^https?:\/\//, ''))}</a>` :
                     '-';
                 tr.innerHTML =
-                    '<td class="mt-sl mt-no"></td>' +
+                    '<td class="mt-sl mt-no"><span class="mt-num"></span></td>' +
                     `<td>${fmtDate(d.found)}</td><td><b>${esc(d.title)}</b></td><td>${esc(d.company)}</td>` +
                     `<td>${dash(d.industry)}</td><td>${dash(d.loc)}</td><td>${dash(d.work)}</td><td>${dash(d.contract)}</td>` +
                     `<td class="num">${fmtRp(d.smin)}</td><td class="num">${fmtRp(d.smax)}</td><td>${dash(d.source)}</td>` +
@@ -1306,17 +923,13 @@
             };
 
             /* ---------- sinkron ke papan Kanban ---------- */
-            const colIndex = (s) => {
-                const l = (s || '').toLowerCase();
-                if (/belum/.test(l)) return 0;
-                if (/screening/.test(l)) return 2;
-                if (/interview/.test(l)) return 3;
-                if (/offer/.test(l)) return 4;
-                if (/diterima/.test(l)) return 5;
-                if (/tidak jadi|batal/.test(l)) return 6;
-                if (/tolak/.test(l)) return 7;
-                if (/dilamar/.test(l)) return 1;
-                return 0;
+            const stageOfStatus = (id) => {
+                const board = document.querySelector('.kb-board');
+                try {
+                    return JSON.parse(board.dataset.stages || '{}')[id] || null;
+                } catch (e) {
+                    return null;
+                }
             };
             const notifyKanban = () => document.dispatchEvent(new CustomEvent('saka:langchange', {
                 detail: {
@@ -1330,11 +943,14 @@
                 b.dataset.total = String(Math.max(0, cur + delta));
                 b.textContent = b.dataset.total;
             };
-            const addCard = (tr, d) => {
-                const col = document.querySelectorAll('.kb-board .kanban-col')[colIndex(d.status)];
+            const addCard = (tr, d, saved) => {
+                const stage = stageOfStatus(saved && saved.status_id);
+                const col = stage && document.querySelector('.kb-board .kanban-col[data-kb-stage="' + stage +
+                    '"]');
                 if (!col) return;
                 const card = document.createElement('div');
                 card.className = 'kanban-card';
+                card.dataset.id = saved.id;
                 const key = {
                     bandung: 'loc_bandung',
                     jakarta: 'loc_jakarta',
@@ -1348,17 +964,186 @@
                     `<div class="card-subtext" style="margin:2px 0 10px 0;">${esc(d.title)}</div>` +
                     `<div style="display:flex; gap:6px; flex-wrap:wrap;">${pills.join(' ')}</div>`;
                 col.appendChild(card);
+                decorateCard(card);
                 bump(col, 1);
-                tr._card = card;
-                tr._col = col;
                 notifyKanban();
             };
             const removeCard = (tr) => {
-                if (!tr._card) return;
-                tr._card.remove();
-                bump(tr._col, -1);
+                const id = tr.dataset.id;
+                if (!id) return;
+                const card = document.querySelector('.kb-board .kanban-card[data-id="' + id + '"]');
+                if (!card) return;
+                const col = card.closest('.kanban-col');
+                card.remove();
+                bump(col, -1);
                 notifyKanban();
             };
+
+            /* ---------- lowongan baru dari modal "Form Lowongan Pekerjaan" ---------- */
+            const modalEl = document.getElementById('master-form-modal');
+            if (modalEl) modalEl.addEventListener('saka:job-created', (ev) => {
+                const s = ev.detail.data;
+                const L = ev.detail.labels || {};
+                const d = {
+                    found: s.found_at || '',
+                    title: s.title,
+                    company: s.company,
+                    industry: L.industry_id || '',
+                    loc: L.location_id || '',
+                    work: L.work_system_id || '',
+                    contract: L.contract_id || '',
+                    smin: s.salary_min || '',
+                    smax: s.salary_max || '',
+                    source: L.source_id || '',
+                    link: s.link || '',
+                    deadline: s.deadline || '',
+                    applied: s.applied_at || '',
+                    sentTo: L.sent_to_id || '',
+                    status: L.status_id || '',
+                    prio: L.priority_id || '',
+                    cv: s.needs_cv,
+                    port: s.needs_portfolio,
+                    cover: s.needs_cover,
+                    cert: s.needs_cert,
+                    recruiter: s.recruiter_name || '',
+                    contact: s.recruiter_contact || '',
+                    notes: s.notes || ''
+                };
+                const tr = buildRow(d);
+                tr.dataset.id = s.id;
+                rows.push(tr);
+                addCard(tr, d, s);
+                if (searchEl && state.q) {
+                    searchEl.value = '';
+                    state.q = '';
+                }
+                if (filterCount()) resetFilter(false);
+                state.page = 1e9;
+                render();
+            });
+
+            /* ---------- pindah kartu: menu "Pindah ke..." + drag and drop ---------- */
+            const kbBoard = document.querySelector('.kb-board');
+            const kbCols = () => Array.from(document.querySelectorAll('.kb-board .kanban-col'));
+            const kbLabel = (col) => {
+                const l = col.querySelector('.card-label');
+                return l ? l.textContent.trim() : col.dataset.kbStage;
+            };
+            const syncRow = (saved) => {
+                const tr = rows.find(r => r.dataset.id === String(saved.id));
+                if (!tr) return;
+                tr.children[15].innerHTML = statusBadge(saved.status_name);
+                tr.children[13].textContent = fmtDate(saved.applied_at || '');
+            };
+            const moveCard = async (card, stage) => {
+                const to = document.querySelector('.kb-board .kanban-col[data-kb-stage="' + stage + '"]');
+                const from = card.closest('.kanban-col');
+                if (!to || to === from || card.dataset.busy) return;
+                card.dataset.busy = '1';
+                card.style.opacity = '.55';
+                try {
+                    const res = await sakaApi('/jobs/' + card.dataset.id + '/status', 'PATCH', {
+                        stage_key: stage
+                    });
+                    if (!res) return;
+                    to.appendChild(card);
+                    bump(from, -1);
+                    bump(to, 1);
+                    syncRow(res.data);
+                    notifyKanban();
+                } catch (err) {
+                    const first = err && err.errors ? Object.values(err.errors)[0] : null;
+                    sakaAlert.error({
+                        title: sakaT('mt_err_save'),
+                        message: (first && first[0]) || (err && err.status && err.message) || sakaT(
+                            'mt_err_net')
+                    });
+                } finally {
+                    delete card.dataset.busy;
+                    card.style.opacity = '';
+                }
+            };
+            const closeMenu = () => {
+                document.querySelectorAll('.kb-menu').forEach(m => m.remove());
+            };
+            const openMenu = (card) => {
+                closeMenu();
+                const cur = card.closest('.kanban-col');
+                const menu = document.createElement('div');
+                menu.className = 'kb-menu';
+                menu.style.cssText =
+                    'position:absolute; top:36px; right:10px; z-index:20; min-width:150px; padding:6px; ' +
+                    'background:var(--card-bg); border:1px solid var(--card-border); border-radius:12px; box-shadow:var(--card-shadow);';
+                kbCols().forEach(col => {
+                    if (col === cur) return;
+                    const item = document.createElement('button');
+                    item.type = 'button';
+                    item.textContent = kbLabel(col);
+                    item.style.cssText =
+                        'display:block; width:100%; text-align:left; background:none; border:0; ' +
+                        'padding:6px 10px; border-radius:8px; font-size:12px; color:var(--text-main); cursor:pointer;';
+                    item.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        closeMenu();
+                        moveCard(card, col.dataset.kbStage);
+                    });
+                    menu.appendChild(item);
+                });
+                card.appendChild(menu);
+                setTimeout(() => {
+                    const off = (e) => {
+                        if (!menu.contains(e.target)) {
+                            closeMenu();
+                            document.removeEventListener('click', off);
+                        }
+                    };
+                    document.addEventListener('click', off);
+                }, 0);
+            };
+            const decorateCard = (card) => {
+                if (card.dataset.kbReady) return;
+                card.dataset.kbReady = '1';
+                card.draggable = true;
+                card.style.position = 'relative';
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = '⋯';
+                btn.setAttribute('aria-label', 'Pindah ke...');
+                btn.style.cssText = 'position:absolute; top:8px; right:10px; background:none; border:0; ' +
+                    'font-size:18px; line-height:1; color:var(--text-muted); cursor:pointer;';
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    openMenu(card);
+                });
+                card.appendChild(btn);
+                card.addEventListener('dragstart', (e) => {
+                    closeMenu();
+                    e.dataTransfer.setData('text/plain', card.dataset.id);
+                    e.dataTransfer.effectAllowed = 'move';
+                });
+            };
+            if (kbBoard) {
+                kbBoard.querySelectorAll('.kanban-card').forEach(decorateCard);
+                kbBoard.addEventListener('dragover', (e) => {
+                    const col = e.target.closest('.kanban-col');
+                    if (!col) return;
+                    e.preventDefault();
+                    col.style.outline = '2px dashed var(--pink-accent)';
+                });
+                kbBoard.addEventListener('dragleave', (e) => {
+                    const col = e.target.closest('.kanban-col');
+                    if (col && !col.contains(e.relatedTarget)) col.style.outline = '';
+                });
+                kbBoard.addEventListener('drop', (e) => {
+                    const col = e.target.closest('.kanban-col');
+                    if (!col) return;
+                    e.preventDefault();
+                    col.style.outline = '';
+                    const id = e.dataTransfer.getData('text/plain');
+                    const card = id && kbBoard.querySelector('.kanban-card[data-id="' + id + '"]');
+                    if (card) moveCard(card, col.dataset.kbStage);
+                });
+            }
 
             /* ---------- render + pagination ---------- */
             /* ---------- filter popup: state + pencocokan baris ---------- */
@@ -1457,7 +1242,8 @@
                     end = Math.min(n, start + size);
                 }
                 rows.forEach((r, i) => {
-                    r.firstElementChild.textContent = i + 1;
+                    const num = r.querySelector('.mt-num');
+                    if (num) num.textContent = i + 1;
                 }); // No = urutan asli
                 Array.from(tbody.children).forEach(tr => {
                     if (tr !== newRow && tr !== addRow) tr.remove();
@@ -1472,7 +1258,8 @@
             };
 
             /* ---------- simpan baris ---------- */
-            const save = () => {
+            let posting = false;
+            const save = async () => {
                 const d = collect();
                 const els = (k) => newRow.querySelector(`[data-k="${k}"]`);
                 let bad = null,
@@ -1497,9 +1284,69 @@
                     return;
                 }
 
+                if (posting) return;
+                const idOf = (k) => {
+                    const o = els(k).selectedOptions && els(k).selectedOptions[0];
+                    return o && o.dataset.id ? +o.dataset.id : null;
+                };
+                const num = (v) => {
+                    const n = String(v || '').replace(/\D/g, '');
+                    return n ? +n : null;
+                };
+                const statusId = idOf('status');
+                if (!statusId) {
+                    els('status').classList.add('is-invalid');
+                    els('status').focus();
+                    toast('Pilih status lamaran.', true);
+                    return;
+                }
+                posting = true;
+                let saved;
+                try {
+                    saved = await sakaApi('/jobs', 'POST', {
+                        title: d.title,
+                        company: d.company,
+                        status_id: statusId,
+                        industry_id: idOf('industry'),
+                        location_id: idOf('loc'),
+                        work_system_id: idOf('work'),
+                        contract_id: idOf('contract'),
+                        source_id: idOf('source'),
+                        sent_to_id: idOf('sentTo'),
+                        priority_id: idOf('prio'),
+                        salary_min: num(d.smin),
+                        salary_max: num(d.smax),
+                        found_at: d.found || null,
+                        deadline: d.deadline || null,
+                        applied_at: d.applied || null,
+                        link: d.link || null,
+                        recruiter_name: d.recruiter || null,
+                        recruiter_contact: d.contact || null,
+                        needs_cv: d.cv,
+                        needs_portfolio: d.port,
+                        needs_cover: d.cover,
+                        needs_cert: d.cert,
+                        notes: d.notes || null
+                    });
+                } catch (err) {
+                    const first = err && err.errors ? Object.values(err.errors)[0] : null;
+                    sakaAlert.error({
+                        title: sakaT('mt_err_save'),
+                        message: (first && first[0]) || (err && err.status && err.message) || sakaT(
+                            'mt_err_net')
+                    });
+                    return;
+                } finally {
+                    posting = false;
+                }
+                if (!saved) return;
+                d.found = saved.data.found_at || d.found;
+                d.applied = saved.data.applied_at || '';
+
                 const tr = buildRow(d);
+                tr.dataset.id = saved.data.id;
                 rows.push(tr);
-                addCard(tr, d);
+                addCard(tr, d, saved.data);
                 resetNewRow();
                 if (searchEl && state.q) {
                     searchEl.value = '';
@@ -1539,15 +1386,343 @@
             newRow.querySelector('#mt-save-row').addEventListener('click', save);
             newRow.querySelector('#mt-cancel-row').addEventListener('click', closeForm);
 
-            tbody.addEventListener('click', (e) => {
+            tbody.addEventListener('click', async (e) => {
                 const del = e.target.closest('.mt-del');
                 if (!del) return;
                 const tr = del.closest('tr');
-                if (!tr || tr === newRow || !confirm('Hapus baris ini?')) return;
-                const i = rows.indexOf(tr);
-                if (i > -1) rows.splice(i, 1);
-                removeCard(tr);
-                render();
+                if (!tr || tr === newRow || tr.dataset.busy) return;
+                const ya = await sakaAlert.confirm({
+                    title: sakaT('mt_delrow_title'),
+                    message: sakaT('mt_delrow_msg'),
+                    confirmText: sakaT('mt_del_yes')
+                });
+                if (!ya) return;
+                tr.dataset.busy = '1';
+                try {
+                    if (tr.dataset.id) {
+                        const res = await sakaApi('/jobs/' + tr.dataset.id, 'DELETE');
+                        if (!res) return;
+                    }
+                    const i = rows.indexOf(tr);
+                    if (i > -1) rows.splice(i, 1);
+                    removeCard(tr);
+                    render();
+                    sakaAlert.success({
+                        title: sakaT('mt_del_done'),
+                        message: sakaT('mt_delrow_done')
+                    });
+                } catch (err) {
+                    sakaAlert.error({
+                        title: sakaT('mt_err_del'),
+                        message: (err && err.status && err.message) || sakaT('mt_err_net')
+                    });
+                } finally {
+                    delete tr.dataset.busy;
+                }
+            });
+            /* ---------- edit sel langsung di tabel Data: klik sel, Enter/pindah fokus = simpan, Esc = batal ---------- */
+            const CELL = {
+                1: {
+                    f: 'found_at',
+                    t: 'date'
+                },
+                2: {
+                    f: 'title',
+                    t: 'text'
+                },
+                3: {
+                    f: 'company',
+                    t: 'text'
+                },
+                4: {
+                    f: 'industry_id',
+                    t: 'opt',
+                    o: 1
+                },
+                5: {
+                    f: 'location_id',
+                    t: 'opt',
+                    o: 8
+                },
+                6: {
+                    f: 'work_system_id',
+                    t: 'opt',
+                    o: 2
+                },
+                7: {
+                    f: 'contract_id',
+                    t: 'opt',
+                    o: 3
+                },
+                8: {
+                    f: 'salary_min',
+                    t: 'num'
+                },
+                9: {
+                    f: 'salary_max',
+                    t: 'num'
+                },
+                10: {
+                    f: 'source_id',
+                    t: 'opt',
+                    o: 4
+                },
+                11: {
+                    f: 'link',
+                    t: 'text'
+                },
+                12: {
+                    f: 'deadline',
+                    t: 'date'
+                },
+                13: {
+                    f: 'applied_at',
+                    t: 'date'
+                },
+                14: {
+                    f: 'sent_to_id',
+                    t: 'opt',
+                    o: 5
+                },
+                15: {
+                    f: 'status_id',
+                    t: 'opt',
+                    o: 6
+                },
+                16: {
+                    f: 'priority_id',
+                    t: 'opt',
+                    o: 7
+                },
+                21: {
+                    f: 'recruiter_name',
+                    t: 'text'
+                },
+                22: {
+                    f: 'recruiter_contact',
+                    t: 'text'
+                },
+                23: {
+                    f: 'notes',
+                    t: 'text'
+                }
+            };
+            const REQUIRED = ['title', 'company', 'status_id'];
+            const textToIso = (txt) => {
+                const m = String(txt).trim().match(/^(\d{1,2})\s+([A-Za-z]{3})\s+(\d{4})$/);
+                if (!m) return '';
+                const mo = BULAN.findIndex(b => b.toLowerCase() === m[2].toLowerCase());
+                return mo < 0 ? '' : m[3] + '-' + String(mo + 1).padStart(2, '0') + '-' + m[1].padStart(2, '0');
+            };
+            const placeCard = (id, stage) => {
+                const card = document.querySelector('.kb-board .kanban-card[data-id="' + id + '"]');
+                const to = stage && document.querySelector('.kb-board .kanban-col[data-kb-stage="' + stage +
+                    '"]');
+                if (!card || !to) return;
+                const from = card.closest('.kanban-col');
+                if (from === to) return;
+                to.appendChild(card);
+                bump(from, -1);
+                bump(to, 1);
+                notifyKanban();
+            };
+            const refreshCard = (tr) => {
+                const card = document.querySelector('.kb-board .kanban-card[data-id="' + tr.dataset.id + '"]');
+                if (!card) return;
+                const txt = (i) => {
+                    const v = tr.children[i].textContent.trim();
+                    return v === '-' ? '' : v;
+                };
+                const company = card.querySelector('b');
+                const title = card.querySelector('.card-subtext');
+                const box = card.querySelector('div[style*="flex-wrap"]');
+                if (company) company.textContent = txt(3);
+                if (title) title.textContent = txt(2);
+                if (box) {
+                    box.innerHTML = '';
+                    const loc = txt(5);
+                    const src = txt(10);
+                    if (loc) {
+                        const s = document.createElement('span');
+                        s.className = 'kanban-pill';
+                        const k = {
+                            bandung: 'loc_bandung',
+                            jakarta: 'loc_jakarta',
+                            remote: 'loc_remote'
+                        } [loc.toLowerCase()];
+                        if (k) s.setAttribute('data-i18n', k);
+                        s.textContent = loc;
+                        box.appendChild(s);
+                    }
+                    if (src) {
+                        const s = document.createElement('span');
+                        s.className = 'kanban-pill';
+                        s.textContent = src;
+                        box.appendChild(s);
+                    }
+                }
+                notifyKanban();
+            };
+            const startCellEdit = (tr, td, cfg) => {
+                const items = cfg.t === 'opt' ? optionItems(cfg.o) : [];
+                const html = td.innerHTML;
+                const shown = td.textContent.replace(/\s+/g, ' ').trim();
+                const a = td.querySelector('a');
+                let cur;
+                if (cfg.t === 'opt') {
+                    const it = items.find(o => o.teks === shown);
+                    cur = it ? String(it.id) : '';
+                } else if (cfg.t === 'num') cur = shown.replace(/\D/g, '');
+                else if (cfg.t === 'date') cur = textToIso(shown);
+                else if (cfg.f === 'link') cur = a ? a.getAttribute('href') : '';
+                else cur = shown === '-' ? '' : shown;
+
+                let el;
+                if (cfg.t === 'opt') {
+                    el = document.createElement('select');
+                    const base = cfg.f === 'status_id' ? '' : '<option value="">-</option>';
+                    el.innerHTML = base + items.map(o => `<option value="${o.id}">${esc(o.teks)}</option>`)
+                        .join('');
+                    el.value = cur;
+                } else {
+                    el = document.createElement('input');
+                    el.type = cfg.t === 'date' ? 'date' : 'text';
+                    if (cfg.t === 'num') el.inputMode = 'numeric';
+                    el.value = cur;
+                }
+                el.className = 'mt-in mt-edit';
+                const conv = (s) => {
+                    if (cfg.t === 'num') {
+                        const d = s.replace(/\D/g, '');
+                        return d === '' ? null : Number(d);
+                    }
+                    if (cfg.t === 'opt') return s === '' ? null : Number(s);
+                    return s === '' ? null : s;
+                };
+                td.innerHTML = '';
+                td.appendChild(el);
+                el.focus();
+
+                let finished = false;
+                const restore = () => {
+                    td.innerHTML = html;
+                };
+                const finish = async (save) => {
+                    if (finished) return;
+                    finished = true;
+                    if (!save) {
+                        restore();
+                        return;
+                    }
+                    const raw = el.value.trim();
+                    const val = conv(raw);
+                    if (val === conv(cur)) {
+                        restore();
+                        return;
+                    }
+                    if (val === null && REQUIRED.includes(cfg.f)) {
+                        restore();
+                        sakaAlert.error({
+                            title: sakaT('mt_err_save'),
+                            message: 'Kolom ini wajib diisi.'
+                        });
+                        return;
+                    }
+                    const label = cfg.t === 'opt' && raw !== '' ? el.options[el.selectedIndex].text :
+                        '';
+                    tr.dataset.busy = '1';
+                    td.style.opacity = '.55';
+                    try {
+                        const res = await sakaApi('/jobs/' + tr.dataset.id, 'PATCH', {
+                            [cfg.f]: val
+                        });
+                        if (!res) {
+                            restore();
+                            return;
+                        }
+                        const s = res.data;
+                        const f = cfg.f;
+                        if (f === 'title') td.innerHTML = '<b>' + esc(s.title) + '</b>';
+                        else if (f === 'link') td.innerHTML = s.link ?
+                            `<a class="mt-link" href="${esc(s.link)}" target="_blank" rel="noopener">${esc(s.link.replace(/^https?:\/\//, ''))}</a>` :
+                            '-';
+                        else if (f === 'notes') {
+                            td.textContent = s.notes || '-';
+                            td.title = s.notes || '';
+                        } else if (cfg.t === 'num') td.textContent = fmtRp(s[f] || '');
+                        else if (cfg.t === 'date') td.textContent = fmtDate(s[f] || '');
+                        else if (f === 'status_id') td.innerHTML = statusBadge(label);
+                        else if (f === 'priority_id') td.innerHTML = prioBadge(label);
+                        else if (cfg.t === 'opt') td.textContent = label || '-';
+                        else td.textContent = s[f] || '-';
+
+                        if (f === 'status_id') {
+                            tr.children[13].textContent = fmtDate(s.applied_at || '');
+                            placeCard(tr.dataset.id, stageOfStatus(s.status_id));
+                        }
+                        if (['title', 'company', 'location_id', 'source_id'].includes(f)) refreshCard(
+                            tr);
+                    } catch (err) {
+                        restore();
+                        const first = err && err.errors ? Object.values(err.errors)[0] : null;
+                        sakaAlert.error({
+                            title: sakaT('mt_err_save'),
+                            message: (first && first[0]) || (err && err.status && err
+                                .message) || sakaT('mt_err_net')
+                        });
+                    } finally {
+                        delete tr.dataset.busy;
+                        td.style.opacity = '';
+                    }
+                };
+                el.addEventListener('blur', () => finish(true));
+                if (cfg.t === 'opt') el.addEventListener('change', () => el.blur());
+                el.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        el.blur();
+                    } else if (e.key === 'Escape') {
+                        e.preventDefault();
+                        finish(false);
+                    }
+                });
+            };
+            tbody.addEventListener('click', (e) => {
+                if (e.target.closest('a, input, select, button')) return;
+                const td = e.target.closest('td');
+                const tr = td && td.parentElement;
+                if (!tr || !tr.dataset.id || tr.dataset.busy) return;
+                if (tr.classList.contains('mt-newrow') || tr.classList.contains('mt-addrow')) return;
+                const cfg = CELL[Array.prototype.indexOf.call(tr.children, td)];
+                if (!cfg || td.querySelector('.mt-edit')) return;
+                startCellEdit(tr, td, cfg);
+            });
+
+            /* ---------- centang berkas (CV/Portofolio/Surat/Sertifikat): simpan per klik ---------- */
+            const CHK_FIELDS = ['needs_cv', 'needs_portfolio', 'needs_cover', 'needs_cert'];
+            tbody.addEventListener('change', async (e) => {
+                const el = e.target;
+                if (!el.matches || !el.matches('input.mt-check')) return;
+                const tr = el.closest('tr');
+                if (!tr || !tr.dataset.id) return;
+                const field = CHK_FIELDS[Array.from(tr.querySelectorAll('input.mt-check')).indexOf(el)];
+                if (!field) return;
+                const want = el.checked;
+                el.disabled = true;
+                try {
+                    const res = await sakaApi('/jobs/' + tr.dataset.id, 'PATCH', {
+                        [field]: want
+                    });
+                    if (!res) el.checked = !want;
+                } catch (err) {
+                    el.checked = !want;
+                    sakaAlert.error({
+                        title: sakaT('mt_err_save'),
+                        message: (err && err.status && err.message) || sakaT('mt_err_net')
+                    });
+                } finally {
+                    el.disabled = false;
+                }
             });
             pager.addEventListener('click', (e) => {
                 const b = e.target.closest('[data-page]');
@@ -1660,7 +1835,7 @@
             })();
             document.addEventListener('mt:tab', refreshSelects); // dropdown ikut tab Opsi
 
-            /* ---------- TAB OPSI: baris "klik untuk menambah" -> baris input ---------- */
+            /* ---------- TAB OPSI: sel diedit langsung, simpan dan hapus lewat server ---------- */
             (function setupOpsiSheet() {
                 const oTable = document.getElementById('mt-opsi-table');
                 const oBody = document.getElementById('mt-opsi-body');
@@ -1668,29 +1843,91 @@
                 if (!oTable || !oBody || !oAdd) return;
                 const oWrap = oTable.closest('.mt-wrap');
                 const oHeads = Array.from(oTable.querySelectorAll('thead th')).map(th => th.textContent.trim());
-                const N = 7; // kolom opsi (di luar No & Aksi)
+                const COLS = @json($optionColumns);
+                const STAGES = @json(__('master.stages'));
+                const endpoint = (type, id) => (type === 'status' ? '/statuses' : '/options') + (id ? '/' + id :
+                    '');
+                const errText = (err) => {
+                    if (err && err.errors) {
+                        const first = Object.values(err.errors)[0];
+                        if (first && first[0]) return first[0];
+                    }
+                    return (err && err.status && err.message) ? err.message : sakaT('mt_err_net');
+                };
+                const busy = new WeakSet();
+                let saving = false;
 
-                const oNew = document.createElement('tr');
-                oNew.className = 'mt-newrow';
-                oNew.hidden = true;
-                let cells = '<td class="mt-sl mt-no mt-add" title="Opsi baru">+</td>';
-                for (let i = 1; i <= N; i++) {
-                    cells +=
-                        `<td><input class="mt-in" type="text" data-i="${i}" placeholder="${esc(oHeads[i])}" autocomplete="off" aria-label="${esc(oHeads[i])}"></td>`;
-                }
-                cells +=
-                    '<td class="mt-sr"><div class="mt-act"><button type="button" class="mt-addbtn" data-act="save" title="Simpan opsi (Enter)" aria-label="Simpan opsi">✓</button>' +
-                    '<button type="button" class="mt-cancelbtn" data-act="cancel" title="Tutup (Esc)" aria-label="Tutup baris input">✕</button></div></td>';
-                oNew.innerHTML = cells;
-                oBody.appendChild(oNew);
-
-                const inputs = () => Array.from(oNew.querySelectorAll('input'));
+                /* ---------- sel: teks bisa diedit + tombol hapus ---------- */
+                const cellText = (td) => {
+                    const s = td.querySelector('.mt-ctext');
+                    return (s ? s.textContent : td.textContent).replace(/\s+/g, ' ').trim();
+                };
+                const delBtn = () =>
+                    `<button type="button" class="mt-celldel" aria-label="${esc(sakaT('mt_aria_delcell'))}" data-i18n-aria="mt_aria_delcell">${TRASH}</button>`;
+                const paint = (td) => {
+                    const filled = !!td.dataset.id;
+                    const editable = filled || td.dataset.type !==
+                        'status'; // status baru hanya dari baris input
+                    td.innerHTML =
+                        `<span class="mt-ctext" contenteditable="${editable ? 'true' : 'false'}" spellcheck="false">${esc(cellText(td))}</span>` +
+                        (filled ? delBtn() : '');
+                };
+                const fill = (td, data) => {
+                    td.dataset.id = data.id;
+                    if (td.dataset.type === 'status') td.dataset.stage = data.stage_key;
+                    td.textContent = data.value !== undefined ? data.value : data.name;
+                    paint(td);
+                };
+                const clear = (td) => {
+                    delete td.dataset.id;
+                    delete td.dataset.stage;
+                    td.textContent = '';
+                    paint(td);
+                };
                 const renumber = () => {
                     let n = 0;
                     Array.from(oBody.children).forEach(tr => {
                         if (tr !== oAdd && tr !== oNew) tr.firstElementChild.textContent = ++n;
                     });
                 };
+                const makeRow = () => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = '<td class="mt-sl mt-no"></td>' +
+                        COLS.map(t => `<td data-type="${t}"></td>`).join('') +
+                        '<td class="mt-sr"></td>';
+                    tr.querySelectorAll('td[data-type]').forEach(paint);
+                    oBody.insertBefore(tr, oAdd);
+                    renumber();
+                    return tr;
+                };
+                const slotFor = (type) =>
+                    oBody.querySelector(`td[data-type="${type}"]:not([data-id])`) ||
+                    makeRow().querySelector(`td[data-type="${type}"]`);
+
+                /* ---------- baris input (tambah opsi / status baru) ---------- */
+                const oNew = document.createElement('tr');
+                oNew.className = 'mt-newrow';
+                oNew.hidden = true;
+                const stageSel =
+                    `<select class="mt-in mt-stage" aria-label="${esc(sakaT('mt_stage_label'))}">` +
+                    `<option value="">${esc(sakaT('mt_stage_ph'))}</option>` +
+                    Object.keys(STAGES).map(k => `<option value="${k}">${esc(STAGES[k])}</option>`).join('') +
+                    '</select>';
+                let cells = '<td class="mt-sl mt-no mt-add" title="Opsi baru">+</td>';
+                COLS.forEach((type, i) => {
+                    const head = oHeads[i + 1] || type;
+                    cells +=
+                        `<td><input class="mt-in" type="text" data-type="${type}" placeholder="${esc(head)}" autocomplete="off" aria-label="${esc(head)}">${type === 'status' ? stageSel : ''}</td>`;
+                });
+                cells +=
+                    '<td class="mt-sr"><div class="mt-act"><button type="button" class="mt-addbtn" data-act="save" title="Simpan opsi (Enter)" aria-label="Simpan opsi">\u2713</button>' +
+                    '<button type="button" class="mt-cancelbtn" data-act="cancel" title="Tutup (Esc)" aria-label="Tutup baris input">\u2715</button></div></td>';
+                oNew.innerHTML = cells;
+                oBody.appendChild(oNew);
+                oBody.querySelectorAll('td[data-type]').forEach(paint);
+
+                const inputs = () => Array.from(oNew.querySelectorAll('input'));
+                const stageEl = () => oNew.querySelector('select.mt-stage');
                 const open = () => {
                     oAdd.hidden = true;
                     oNew.hidden = false;
@@ -1707,32 +1944,67 @@
                     });
                 };
 
-                const save = () => {
-                    const vals = inputs().map(el => el.value.trim());
-                    if (!vals.some(Boolean)) {
+                const save = async () => {
+                    if (saving) return;
+                    const entries = inputs()
+                        .map(el => ({
+                            type: el.dataset.type,
+                            value: el.value.replace(/\s+/g, ' ').trim(),
+                            el
+                        }))
+                        .filter(x => x.value);
+                    if (!entries.length) {
                         inputs().forEach(el => el.classList.add('is-invalid'));
                         inputs()[0].focus();
                         toast(sakaT('mt_toast_opt_empty'), true);
                         return;
                     }
-                    const tr = document.createElement('tr');
-                    tr.innerHTML = '<td class="mt-sl mt-no"></td>' +
-                        vals.map(v => `<td contenteditable="true">${esc(v)}</td>`).join('') +
-                        `<td class="mt-sr"><button type="button" class="mt-del" aria-label="Hapus baris" data-i18n-aria="mt_aria_delrow">${TRASH}</button></td>`;
-                    oBody.insertBefore(tr, oAdd);
-                    inputs().forEach(el => {
-                        el.value = '';
-                        el.classList.remove('is-invalid');
-                    });
-                    renumber();
-                    oWrap.scrollTop = oWrap.scrollHeight;
-                    inputs()[0].focus({
-                        preventScroll: true
-                    });
-                    refreshSelects(); // dropdown di tab Data ikut update
-                    toast(sakaT('mt_toast_opt', {
-                        n: oBody.children.length - 2
-                    }));
+                    const stage = stageEl();
+                    if (entries.some(x => x.type === 'status') && !stage.value) {
+                        stage.classList.add('is-invalid');
+                        stage.focus();
+                        toast(sakaT('mt_toast_stage'), true);
+                        return;
+                    }
+                    saving = true;
+                    let ok = 0;
+                    try {
+                        for (const x of entries) {
+                            try {
+                                const body = x.type === 'status' ? {
+                                    name: x.value,
+                                    stage_key: stage.value
+                                } : {
+                                    type: x.type,
+                                    value: x.value
+                                };
+                                const res = await sakaApi(endpoint(x.type), 'POST', body);
+                                if (!res) return;
+                                fill(slotFor(x.type), res.data);
+                                x.el.value = '';
+                                x.el.classList.remove('is-invalid');
+                                if (x.type === 'status') stage.value = '';
+                                ok++;
+                            } catch (err) {
+                                x.el.classList.add('is-invalid');
+                                x.el.focus();
+                                sakaAlert.error({
+                                    title: sakaT('mt_err_save'),
+                                    message: errText(err)
+                                });
+                                break;
+                            }
+                        }
+                    } finally {
+                        saving = false;
+                    }
+                    if (ok) {
+                        refreshSelects(); // dropdown di tab Data ikut update
+                        oWrap.scrollTop = oWrap.scrollHeight;
+                        toast(sakaT('mt_toast_opt_saved', {
+                            n: ok
+                        }));
+                    }
                 };
 
                 oAdd.addEventListener('click', open);
@@ -1758,117 +2030,120 @@
                     if (a.dataset.act === 'save') save();
                     else close();
                 });
-                oBody.addEventListener('click', (e) => {
-                    const del = e.target.closest('.mt-del');
-                    if (!del) return;
-                    const tr = del.closest('tr');
-                    if (!tr || tr === oNew || !confirm('Hapus baris opsi ini?')) return;
-                    tr.remove();
-                    renumber();
-                    refreshSelects();
-                });
-            })();
 
-
-            /* ================================================================
-               DATA DUMMY: 50 loker contoh supaya tabel & papan Kanban terlihat penuh.
-               HAPUS blok ini (sampai penanda "AKHIR DATA DUMMY") kalau sudah pakai data asli.
-               ================================================================ */
-            (function seedDummy() {
-                const COMPANIES = ['PT Maju Digital', 'Studio Kopi', 'Nusa Tech', 'Garuda Kreasi',
-                    'Bandung Kreatif Studio',
-                    'PT Sinar Mandiri', 'Kopi Senja Group', 'Lintas Data Indonesia', 'Bhumi Hijau Energi',
-                    'Teras Finansial',
-                    'Cakrawala Media', 'Medika Prima', 'Warung Digital', 'Pustaka Edu', 'Tirta Logistik',
-                    'Aksara Studio', 'Jaya Manufaktur', 'Karya Anak Bangsa', 'Sentra Retail',
-                    'Wira Konsultan',
-                    'Pelita Bank Digital', 'Rasa Nusantara', 'Ombak Interaktif', 'Langit Biru Travel',
-                    'Sigma Analytics'
-                ];
-                const TITLES = ['UI/UX Designer', 'Content Writer', 'Frontend Developer', 'Marketing Intern',
-                    'Data Analyst',
-                    'Graphic Designer', 'Social Media Specialist', 'Backend Developer', 'Product Intern',
-                    'HR Staff',
-                    'Business Analyst', 'Video Editor', 'Digital Marketing', 'QA Engineer',
-                    'Project Coordinator',
-                    'Customer Success', 'Copywriter', 'Mobile Developer', 'Finance Staff',
-                    'Admin Operasional'
-                ];
-                const INDUSTRY = ['Teknologi', 'Retail & E-commerce', 'Konsultan', 'Perbankan & Keuangan',
-                    'Pendidikan',
-                    'Kesehatan', 'Manufaktur', 'Media & Kreatif'
-                ];
-                const LOCS = ['Bandung', 'Jakarta', 'Remote', 'Surabaya', 'Yogyakarta', 'Bekasi', 'Tangerang'];
-                const WORK = ['WFO/On-Site', 'Hybrid', 'WFH/Remote'];
-                const CONTRACT = ['Magang', 'Full-time', 'Kontrak', 'Freelance', 'Part-time'];
-                const SOURCE = ['LinkedIn', 'JobStreet', 'Instagram', 'WA Grup', 'Glints', 'Kalibrr'];
-                const SENT = ['Email HR', 'Portal Karir', 'WhatsApp', 'Website Perusahaan'];
-                const PRIO = ['Tinggi', 'Sedang', 'Rendah'];
-                const RECRUITER = ['Rina Lestari', 'Dimas Pratama', 'Sari Wulandari', 'Bagas Nugroho',
-                    'Intan Permata'
-                ];
-                const NOTES = ['Cek portofolio dulu', 'Follow up minggu depan', 'Referensi dari teman',
-                    'Gaji bisa nego',
-                    'Perlu tes online', '', ''
-                ];
-                // 50 status: kolom kanban terisi tidak merata (supaya ada yang panjang, ada yang pendek)
-                const STATUS = [].concat(
-                    Array(14).fill('○ Belum Dilamar'), Array(12).fill('➤ Dilamar'), Array(8).fill(
-                        'Screening'),
-                    Array(6).fill('Interview'), Array(3).fill('Offering'), Array(2).fill('Diterima'),
-                    Array(2).fill('Tidak Jadi'), Array(3).fill('Ditolak'));
-                const iso = (dt) =>
-                    `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
-                const addDays = (base, n) => {
-                    const x = new Date(base);
-                    x.setDate(x.getDate() + n);
-                    return x;
+                /* ---------- edit sel langsung: PATCH (sel berisi) / POST (sel kosong) ---------- */
+                const commit = async (s) => {
+                    const td = s.closest('td');
+                    if (!td) return;
+                    const type = td.dataset.type;
+                    const id = td.dataset.id;
+                    const orig = s.dataset.orig || '';
+                    const text = s.textContent.replace(/\s+/g, ' ').trim();
+                    if (text === orig || !text || busy.has(td)) {
+                        s.textContent = orig;
+                        return;
+                    }
+                    busy.add(td);
+                    try {
+                        const res = id ?
+                            await sakaApi(endpoint(type, id), 'PATCH', type === 'status' ? {
+                                name: text
+                            } : {
+                                value: text
+                            }) :
+                            await sakaApi(endpoint(type), 'POST', {
+                                type,
+                                value: text
+                            });
+                        if (!res) return;
+                        fill(td, res.data);
+                        refreshSelects();
+                        toast(id ? sakaT('mt_toast_opt_upd') : sakaT('mt_toast_opt_saved', {
+                            n: 1
+                        }));
+                    } catch (err) {
+                        s.textContent = orig;
+                        sakaAlert.error({
+                            title: sakaT('mt_err_save'),
+                            message: errText(err)
+                        });
+                    } finally {
+                        busy.delete(td);
+                    }
                 };
-                const base = new Date(2026, 8, 15); // 15 Sep 2026
+                oBody.addEventListener('focusin', (e) => {
+                    const s = e.target.closest('.mt-ctext');
+                    if (s) s.dataset.orig = s.textContent.replace(/\s+/g, ' ').trim();
+                });
+                oBody.addEventListener('focusout', (e) => {
+                    const s = e.target.closest('.mt-ctext');
+                    if (s) commit(s);
+                });
+                oBody.addEventListener('keydown', (e) => {
+                    const s = e.target.closest('.mt-ctext');
+                    if (!s) return;
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        s.blur();
+                    } else if (e.key === 'Escape') {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        s.textContent = s.dataset.orig || '';
+                        s.blur();
+                    }
+                });
+                oBody.addEventListener('paste', (e) => {
+                    if (!e.target.closest('.mt-ctext')) return;
+                    e.preventDefault();
+                    const t = (e.clipboardData || window.clipboardData).getData('text').replace(/\s+/g,
+                        ' ');
+                    document.execCommand('insertText', false, t);
+                });
 
-                for (let i = 0; i < 50; i++) {
-                    const status = STATUS[(i * 7) % 50]; // acak-tapi-tetap (deterministik)
-                    const found = addDays(base, Math.floor(i * 1.4));
-                    const smin = (3 + (i % 9)) * 1000000;
-                    const applied = status === '○ Belum Dilamar' ? '' : iso(addDays(found, 2 + (i % 5)));
-                    const d = {
-                        found: iso(found),
-                        title: TITLES[i % TITLES.length],
-                        company: COMPANIES[(i * 3) % COMPANIES.length],
-                        industry: INDUSTRY[i % INDUSTRY.length],
-                        loc: LOCS[(i * 5) % LOCS.length],
-                        work: WORK[i % WORK.length],
-                        contract: CONTRACT[(i * 2) % CONTRACT.length],
-                        smin: String(smin),
-                        smax: String(smin + (2 + (i % 4)) * 1000000),
-                        source: SOURCE[(i * 5) % SOURCE.length],
-                        link: `https://example.com/loker/${1001 + i}`,
-                        deadline: iso(addDays(found, 14 + (i % 21))),
-                        applied: applied,
-                        sentTo: SENT[i % SENT.length],
-                        status: status,
-                        prio: PRIO[(i * 7) % PRIO.length],
-                        cv: true,
-                        port: i % 2 === 0,
-                        cover: i % 3 === 0,
-                        cert: i % 5 === 0,
-                        recruiter: RECRUITER[i % RECRUITER.length],
-                        contact: `hr${i + 1}@example.com`,
-                        notes: NOTES[i % NOTES.length]
-                    };
-                    const tr = buildRow(d);
-                    rows.push(tr);
-                    addCard(tr, d);
-                }
-                // Angka di badge kolom disamakan dengan jumlah card yang benar-benar ada
-                document.querySelectorAll('.kb-board .kanban-col').forEach(col => {
-                    const b = col.querySelector('.kanban-count-badge');
-                    if (!b) return;
-                    b.dataset.total = String(col.querySelectorAll('.kanban-card').length);
-                    b.textContent = b.dataset.total;
+                /* ---------- hapus per sel (konfirmasi sakaAlert, hasil: dihapus / diarsipkan) ---------- */
+                oBody.addEventListener('click', async (e) => {
+                    const btn = e.target.closest('.mt-celldel');
+                    if (!btn) return;
+                    const td = btn.closest('td');
+                    const id = td.dataset.id;
+                    const type = td.dataset.type;
+                    if (!id || busy.has(td)) return;
+                    const ya = await sakaAlert.confirm({
+                        title: sakaT('mt_del_title'),
+                        message: sakaT('mt_del_msg', {
+                            name: cellText(td)
+                        }),
+                        confirmText: sakaT('mt_del_yes')
+                    });
+                    if (!ya) return;
+                    busy.add(td);
+                    try {
+                        const res = await sakaApi(endpoint(type, id), 'DELETE');
+                        if (!res) return;
+                        const tr = td.closest('tr');
+                        clear(td); // dikosongkan di tempat, kolom tidak bergeser
+                        if (!tr.querySelector('td[data-id]')) {
+                            tr.remove();
+                            renumber();
+                        }
+                        refreshSelects();
+                        sakaAlert.success({
+                            title: res.data.result === 'archived' ? sakaT(
+                                'mt_del_archived') : sakaT('mt_del_done'),
+                            message: res.message
+                        });
+                    } catch (err) {
+                        sakaAlert.error({
+                            title: sakaT('mt_err_del'),
+                            message: errText(err)
+                        });
+                    } finally {
+                        busy.delete(td);
+                    }
                 });
             })();
-            /* ================= AKHIR DATA DUMMY ================= */
+
+
 
             tbody.appendChild(addRow); // urutan paling bawah: [klik untuk menambah] -> [baris input]
             tbody.appendChild(newRow);
