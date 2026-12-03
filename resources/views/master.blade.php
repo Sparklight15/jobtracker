@@ -39,6 +39,63 @@
         <!-- MAIN CONTENT AREA -->
         <main style="flex:1; padding:32px 40px; min-width:0;">
 
+            <!-- Gaya kontrol hapus massal (checkbox pilih semua, tombol hapus terpilih, baris terpilih) -->
+            <style>
+                .mt-bulk {
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                }
+
+                .mt-selall {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 8px;
+                    cursor: pointer;
+                    user-select: none;
+                    white-space: nowrap;
+                }
+
+                .mt-sel {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 8px;
+                    cursor: pointer;
+                }
+
+                .mt-selall input,
+                .mt-sel input {
+                    width: 16px;
+                    height: 16px;
+                    margin: 0;
+                    cursor: pointer;
+                    accent-color: var(--link-color);
+                }
+
+                .mt-bulk-del {
+                    color: var(--error-color);
+                    border-color: var(--error-color);
+                    white-space: nowrap;
+                }
+
+                .mt-bulk-del[hidden] {
+                    display: none !important;
+                }
+
+                .mt-bulk-del:disabled {
+                    opacity: .55;
+                    cursor: wait;
+                }
+
+                .mt-table tr.is-selected>td:not(.mt-sl):not(.mt-sr) {
+                    background: var(--pill-bg);
+                }
+
+                .mt-table tr.is-selected>td.mt-no {
+                    box-shadow: inset 3px 0 0 var(--pink-accent);
+                }
+            </style>
+
             <!-- Header Top Bar -->
             <div
                 style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:12px; flex-wrap:wrap; gap:16px;">
@@ -197,6 +254,24 @@
                             </div>
                         </div>
 
+                        <!-- Hapus massal: checkbox pilih semua + tombol hapus terpilih (hanya di tab Data) -->
+                        <div class="mt-bulk" data-show-in="data">
+                            <label class="btn-outline-auth mt-filter-btn mt-selall" for="mt-select-all">
+                                <input type="checkbox" id="mt-select-all" aria-label="Pilih semua lowongan">
+                                <span id="mt-selall-label">Pilih semua</span>
+                            </label>
+                            <button id="mt-bulk-delete" type="button"
+                                class="btn-outline-auth mt-filter-btn mt-bulk-del" hidden>
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"></path>
+                                </svg>
+                                <span id="mt-bulk-label">Hapus</span>
+                                <span>(<span id="mt-bulk-count">0</span>)</span>
+                            </button>
+                        </div>
+
                     </div>
 
                     <!-- Search + Filter: Kanban -->
@@ -265,23 +340,6 @@
 
                     </div>
 
-                    <!-- Aksi: upload gambar loker (tambah manual = isi baris paling bawah tabel) -->
-                    <div class="mt-actions">
-                        <button id="open-modal-upload" type="button"
-                            class="btn-outline-auth kb-btn kb-btn--sm kb-btn--upload" title="Upload Gambar Loker"
-                            aria-label="Upload Gambar Loker" data-i18n-title="btn_upload_img"
-                            data-i18n-aria="btn_upload_img">
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
-                                stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round" aria-hidden="true">
-                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2">
-                                </rect>
-                                <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                                <polyline points="21 15 16 10 5 21"></polyline>
-                            </svg>
-                            <span data-i18n="btn_upload_img">Upload Gambar Loker</span>
-                        </button>
-                    </div>
                 </div>
             </div>
 
@@ -320,8 +378,8 @@
                             </tr>
                         </thead>
                         <tbody id="mt-data-body">
-@include('master.job-rows')
-</tbody>
+                            @include('master.job-rows')
+                        </tbody>
                     </table>
                 </div>
 
@@ -368,7 +426,8 @@
                                 aria-label="Tambah opsi baru" data-i18n-aria="mt_aria_addopt">
                                 <td class="mt-sl mt-no mt-add">
                                     +</td>
-                                <td colspan="8" class="mt-add-hint" data-i18n="mt_add_option_hint">Klik untuk menambah opsi baru...</td>
+                                <td colspan="8" class="mt-add-hint" data-i18n="mt_add_option_hint">Klik untuk
+                                    menambah opsi baru...</td>
                                 <td class="mt-sr">
                                     <button type="button" class="mt-addbtn" tabindex="-1"
                                         aria-hidden="true">+</button>
@@ -414,13 +473,13 @@
                 <div style="display:grid; grid-template-columns: 1fr 1fr; gap:14px;">
                     <div class="form-row" style="margin:0;">
                         <label data-i18n="lbl_pos">Judul Lowongan / Posisi *</label>
-                        <input class="input-field" type="text" data-mk="title" placeholder="cth: Frontend Developer"
-                            data-i18n-placeholder="mt_ph_pos">
+                        <input class="input-field" type="text" data-mk="title"
+                            placeholder="cth: Frontend Developer" data-i18n-placeholder="mt_ph_pos">
                     </div>
                     <div class="form-row" style="margin:0;">
                         <label data-i18n="lbl_comp">Nama Perusahaan *</label>
-                        <input class="input-field" type="text" data-mk="company" placeholder="cth: PT Maju Digital"
-                            data-i18n-placeholder="mt_ph_comp">
+                        <input class="input-field" type="text" data-mk="company"
+                            placeholder="cth: PT Maju Digital" data-i18n-placeholder="mt_ph_comp">
                     </div>
                     <div class="form-row" style="margin:0;">
                         <label data-i18n="lbl_ind">Industri</label>
@@ -457,13 +516,13 @@
                     </div>
                     <div class="form-row" style="margin:0;">
                         <label data-i18n="lbl_min_salary">Gaji Minimum</label>
-                        <input class="input-field" type="text" data-mk="salary_min" placeholder="cth: Rp 5.000.000"
-                            data-i18n-placeholder="mt_ph_min">
+                        <input class="input-field" type="text" data-mk="salary_min"
+                            placeholder="cth: Rp 5.000.000" data-i18n-placeholder="mt_ph_min">
                     </div>
                     <div class="form-row" style="margin:0;">
                         <label data-i18n="lbl_max_salary">Gaji Maksimum</label>
-                        <input class="input-field" type="text" data-mk="salary_max" placeholder="cth: Rp 8.000.000"
-                            data-i18n-placeholder="mt_ph_max">
+                        <input class="input-field" type="text" data-mk="salary_max"
+                            placeholder="cth: Rp 8.000.000" data-i18n-placeholder="mt_ph_max">
                     </div>
                 </div>
             </div>
@@ -505,35 +564,40 @@
                 <div style="display:grid; grid-template-columns: 1fr 1fr; gap:14px; margin-bottom:14px;">
                     <div class="form-row" style="margin:0;">
                         <label data-i18n="lbl_recruiter">Nama Recruiter</label>
-                        <input class="input-field" type="text" data-mk="recruiter_name" placeholder="cth: Rina Hartono"
-                            data-i18n-placeholder="mt_ph_rec">
+                        <input class="input-field" type="text" data-mk="recruiter_name"
+                            placeholder="cth: Rina Hartono" data-i18n-placeholder="mt_ph_rec">
                     </div>
                     <div class="form-row" style="margin:0;">
                         <label data-i18n="lbl_contact">Kontak Recruiter</label>
-                        <input class="input-field" type="text" data-mk="recruiter_contact" placeholder="cth: rina@email.com"
-                            data-i18n-placeholder="mt_ph_contact">
+                        <input class="input-field" type="text" data-mk="recruiter_contact"
+                            placeholder="cth: rina@email.com" data-i18n-placeholder="mt_ph_contact">
                     </div>
                 </div>
                 <label style="margin-bottom:8px; font-weight:600; font-size:12px;" data-i18n="lbl_files">Kelengkapan
                     Berkas:</label>
                 <div style="display:flex; gap:16px; flex-wrap:wrap; font-size:13px;">
-                    <label style="display:flex; align-items:center; gap:6px; cursor:pointer;"><input type="checkbox" data-mk="needs_cv"
-                            style="accent-color:var(--link-color);"> <span data-i18n="chk_cv">Perlu CV</span></label>
-                    <label style="display:flex; align-items:center; gap:6px; cursor:pointer;"><input type="checkbox" data-mk="needs_portfolio"
-                            style="accent-color:var(--link-color);"> <span data-i18n="chk_portfolio">Perlu
+                    <label style="display:flex; align-items:center; gap:6px; cursor:pointer;"><input type="checkbox"
+                            data-mk="needs_cv" style="accent-color:var(--link-color);"> <span
+                            data-i18n="chk_cv">Perlu CV</span></label>
+                    <label style="display:flex; align-items:center; gap:6px; cursor:pointer;"><input type="checkbox"
+                            data-mk="needs_portfolio" style="accent-color:var(--link-color);"> <span
+                            data-i18n="chk_portfolio">Perlu
                             Portofolio</span></label>
-                    <label style="display:flex; align-items:center; gap:6px; cursor:pointer;"><input type="checkbox" data-mk="needs_cover"
-                            style="accent-color:var(--link-color);"> <span data-i18n="chk_cover">Perlu Surat
+                    <label style="display:flex; align-items:center; gap:6px; cursor:pointer;"><input type="checkbox"
+                            data-mk="needs_cover" style="accent-color:var(--link-color);"> <span
+                            data-i18n="chk_cover">Perlu Surat
                             Lamaran</span></label>
-                    <label style="display:flex; align-items:center; gap:6px; cursor:pointer;"><input type="checkbox" data-mk="needs_cert"
-                            style="accent-color:var(--link-color);"> <span data-i18n="chk_cert">Perlu
+                    <label style="display:flex; align-items:center; gap:6px; cursor:pointer;"><input type="checkbox"
+                            data-mk="needs_cert" style="accent-color:var(--link-color);"> <span
+                            data-i18n="chk_cert">Perlu
                             Sertifikat</span></label>
                 </div>
             </div>
 
             <div class="form-row">
                 <label data-i18n="lbl_notes">Catatan Tambahan</label>
-                <input class="input-field" type="text" data-mk="notes" placeholder="cth: Syarat tambahan, max usia 27, dll...">
+                <input class="input-field" type="text" data-mk="notes"
+                    placeholder="cth: Syarat tambahan, max usia 27, dll...">
             </div>
 
             <div style="display:flex; gap:12px; margin-top:24px;">
@@ -644,6 +708,14 @@
             const pager = document.getElementById('mt-pager');
             const sizeSwitch = document.getElementById('mt-size-switch');
             const searchEl = document.querySelector('.mt-find[data-show-in="data opsi"] .mt-search');
+
+            // Hapus massal: id lowongan yang dicentang (bertahan antar halaman pagination)
+            const selAll = document.getElementById('mt-select-all');
+            const bulkBtn = document.getElementById('mt-bulk-delete');
+            const bulkCount = document.getElementById('mt-bulk-count');
+            const selected = new Set();
+            let bulkBusy = false;
+            const BULK_CHUNK = 500; // samakan dengan DeleteManyJobsRequest::MAX_IDS
 
             /* ---------- util ---------- */
             const BULAN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
@@ -850,10 +922,14 @@
             const OPSI_COLS = @json($optionColumns);
             const optionItems = (idx) => {
                 const out = [];
-                document.querySelectorAll(`#mt-opsi-body td[data-type="${OPSI_COLS[idx - 1]}"][data-id]`).forEach(td => {
-                    const teks = (td.textContent || '').trim();
-                    if (teks && !out.some(o => o.teks === teks)) out.push({ id: +td.dataset.id, teks });
-                });
+                document.querySelectorAll(`#mt-opsi-body td[data-type="${OPSI_COLS[idx - 1]}"][data-id]`)
+                    .forEach(td => {
+                        const teks = (td.textContent || '').trim();
+                        if (teks && !out.some(o => o.teks === teks)) out.push({
+                            id: +td.dataset.id,
+                            teks
+                        });
+                    });
                 return out;
             };
             const optionsFor = (idx) => optionItems(idx).map(o => o.teks);
@@ -864,7 +940,8 @@
                     const idOf = Object.fromEntries(items.map(o => [o.teks, o.id]));
                     const list = items.map(o => o.teks);
                     sel.innerHTML = '<option value="">-</option>' + list.map(v =>
-                        `<option value="${esc(v)}" data-id="${idOf[v]}">${esc(v)}</option>`).join('');
+                        `<option value="${esc(v)}" data-id="${idOf[v]}">${esc(v)}</option>`).join(
+                        '');
                     if (list.includes(cur)) sel.value = cur;
                     else if (sel.dataset.k === 'status') {
                         const d = list.find(v => /belum/i.test(v));
@@ -915,7 +992,7 @@
                     `<a class="mt-link" href="${esc(d.link)}" target="_blank" rel="noopener">${esc(d.link.replace(/^https?:\/\//, ''))}</a>` :
                     '-';
                 tr.innerHTML =
-                    '<td class="mt-sl mt-no"></td>' +
+                    '<td class="mt-sl mt-no"><label class="mt-sel"><input type="checkbox" class="mt-rowsel" aria-label="Pilih lowongan ini"><span class="mt-num"></span></label></td>' +
                     `<td>${fmtDate(d.found)}</td><td><b>${esc(d.title)}</b></td><td>${esc(d.company)}</td>` +
                     `<td>${dash(d.industry)}</td><td>${dash(d.loc)}</td><td>${dash(d.work)}</td><td>${dash(d.contract)}</td>` +
                     `<td class="num">${fmtRp(d.smin)}</td><td class="num">${fmtRp(d.smax)}</td><td>${dash(d.source)}</td>` +
@@ -951,7 +1028,8 @@
             };
             const addCard = (tr, d, saved) => {
                 const stage = stageOfStatus(saved && saved.status_id);
-                const col = stage && document.querySelector('.kb-board .kanban-col[data-kb-stage="' + stage + '"]');
+                const col = stage && document.querySelector('.kb-board .kanban-col[data-kb-stage="' + stage +
+                    '"]');
                 if (!col) return;
                 const card = document.createElement('div');
                 card.className = 'kanban-card';
@@ -990,13 +1068,29 @@
                 const s = ev.detail.data;
                 const L = ev.detail.labels || {};
                 const d = {
-                    found: s.found_at || '', title: s.title, company: s.company,
-                    industry: L.industry_id || '', loc: L.location_id || '', work: L.work_system_id || '',
-                    contract: L.contract_id || '', smin: s.salary_min || '', smax: s.salary_max || '',
-                    source: L.source_id || '', link: s.link || '', deadline: s.deadline || '',
-                    applied: s.applied_at || '', sentTo: L.sent_to_id || '', status: L.status_id || '', prio: L.priority_id || '',
-                    cv: s.needs_cv, port: s.needs_portfolio, cover: s.needs_cover, cert: s.needs_cert,
-                    recruiter: s.recruiter_name || '', contact: s.recruiter_contact || '', notes: s.notes || ''
+                    found: s.found_at || '',
+                    title: s.title,
+                    company: s.company,
+                    industry: L.industry_id || '',
+                    loc: L.location_id || '',
+                    work: L.work_system_id || '',
+                    contract: L.contract_id || '',
+                    smin: s.salary_min || '',
+                    smax: s.salary_max || '',
+                    source: L.source_id || '',
+                    link: s.link || '',
+                    deadline: s.deadline || '',
+                    applied: s.applied_at || '',
+                    sentTo: L.sent_to_id || '',
+                    status: L.status_id || '',
+                    prio: L.priority_id || '',
+                    cv: s.needs_cv,
+                    port: s.needs_portfolio,
+                    cover: s.needs_cover,
+                    cert: s.needs_cert,
+                    recruiter: s.recruiter_name || '',
+                    contact: s.recruiter_contact || '',
+                    notes: s.notes || ''
                 };
                 const tr = buildRow(d);
                 tr.dataset.id = s.id;
@@ -1044,7 +1138,8 @@
                     const first = err && err.errors ? Object.values(err.errors)[0] : null;
                     sakaAlert.error({
                         title: sakaT('mt_err_save'),
-                        message: (first && first[0]) || (err && err.status && err.message) || sakaT('mt_err_net')
+                        message: (first && first[0]) || (err && err.status && err.message) || sakaT(
+                            'mt_err_net')
                     });
                 } finally {
                     delete card.dataset.busy;
@@ -1059,14 +1154,16 @@
                 const cur = card.closest('.kanban-col');
                 const menu = document.createElement('div');
                 menu.className = 'kb-menu';
-                menu.style.cssText = 'position:absolute; top:36px; right:10px; z-index:20; min-width:150px; padding:6px; ' +
+                menu.style.cssText =
+                    'position:absolute; top:36px; right:10px; z-index:20; min-width:150px; padding:6px; ' +
                     'background:var(--card-bg); border:1px solid var(--card-border); border-radius:12px; box-shadow:var(--card-shadow);';
                 kbCols().forEach(col => {
                     if (col === cur) return;
                     const item = document.createElement('button');
                     item.type = 'button';
                     item.textContent = kbLabel(col);
-                    item.style.cssText = 'display:block; width:100%; text-align:left; background:none; border:0; ' +
+                    item.style.cssText =
+                        'display:block; width:100%; text-align:left; background:none; border:0; ' +
                         'padding:6px 10px; border-radius:8px; font-size:12px; color:var(--text-main); cursor:pointer;';
                     item.addEventListener('click', (e) => {
                         e.stopPropagation();
@@ -1228,7 +1325,8 @@
                     end = Math.min(n, start + size);
                 }
                 rows.forEach((r, i) => {
-                    r.firstElementChild.textContent = i + 1;
+                    const num = r.querySelector('.mt-num');
+                    if (num) num.textContent = i + 1;
                 }); // No = urutan asli
                 Array.from(tbody.children).forEach(tr => {
                     if (tr !== newRow && tr !== addRow) tr.remove();
@@ -1240,7 +1338,152 @@
                     n: n
                 }) : sakaT('mt_of_zero');
                 renderPager(pages);
+                syncSelection(list);
             };
+
+            /* ---------- hapus massal: pilih baris, pilih semua, hapus terpilih ---------- */
+            const BULK_TEXT = {
+                id: {
+                    all: 'Pilih semua',
+                    del: 'Hapus',
+                    ariaAll: 'Pilih semua lowongan',
+                    ariaRow: 'Pilih lowongan ini',
+                    title: 'Hapus {n} lowongan?',
+                    msg: '{n} lowongan terpilih akan dihapus dari Data Master. Riwayat statusnya tetap tersimpan.',
+                    done: '{n} lowongan dihapus.'
+                },
+                en: {
+                    all: 'Select all',
+                    del: 'Delete',
+                    ariaAll: 'Select all jobs',
+                    ariaRow: 'Select this job',
+                    title: 'Delete {n} jobs?',
+                    msg: '{n} selected jobs will be removed from Master Data. Their status history is kept.',
+                    done: '{n} jobs deleted.'
+                }
+            };
+            const bt = (key, vars) => {
+                const lang = (document.documentElement.getAttribute('lang') || 'id').slice(0, 2);
+                let s = (BULK_TEXT[lang] || BULK_TEXT.id)[key];
+                Object.keys(vars || {}).forEach(k => {
+                    s = s.split('{' + k + '}').join(vars[k]);
+                });
+                return s;
+            };
+            const applyBulkLabels = () => {
+                const a = document.getElementById('mt-selall-label');
+                const d = document.getElementById('mt-bulk-label');
+                if (a) a.textContent = bt('all');
+                if (d) d.textContent = bt('del');
+                if (selAll) selAll.setAttribute('aria-label', bt('ariaAll'));
+                rows.forEach(r => {
+                    const cb = r.querySelector('.mt-rowsel');
+                    if (cb) cb.setAttribute('aria-label', bt('ariaRow'));
+                });
+            };
+            // Samakan centang, sorotan baris, dan tombol dengan isi `selected`.
+            // Baris yang tidak lagi lolos search/filter dilepas dari pilihan, supaya tidak ada yang terhapus tanpa terlihat.
+            const syncSelection = (list) => {
+                if (!selAll || !bulkBtn) return;
+                const visible = new Set(list.map(r => r.dataset.id));
+                selected.forEach(id => {
+                    if (!visible.has(id)) selected.delete(id);
+                });
+                rows.forEach(r => {
+                    const on = selected.has(r.dataset.id);
+                    const cb = r.querySelector('.mt-rowsel');
+                    if (cb) cb.checked = on;
+                    r.classList.toggle('is-selected', on);
+                });
+                const n = selected.size;
+                bulkBtn.hidden = n === 0;
+                bulkCount.textContent = n;
+                selAll.disabled = list.length === 0;
+                selAll.checked = list.length > 0 && n === list.length;
+                selAll.indeterminate = n > 0 && n < list.length;
+            };
+            const removeDeleted = (goneIds) => {
+                const gone = new Set(goneIds.map(String));
+                for (let i = rows.length - 1; i >= 0; i--) {
+                    if (!gone.has(rows[i].dataset.id)) continue;
+                    const card = document.querySelector('.kb-board .kanban-card[data-id="' + rows[i].dataset
+                        .id + '"]');
+                    if (card) {
+                        bump(card.closest('.kanban-col'), -1);
+                        card.remove();
+                    }
+                    rows[i].remove();
+                    rows.splice(i, 1);
+                }
+                gone.forEach(id => selected.delete(id));
+                notifyKanban();
+                render();
+            };
+
+            tbody.addEventListener('change', (e) => {
+                const cb = e.target;
+                if (!cb.matches || !cb.matches('input.mt-rowsel')) return;
+                const tr = cb.closest('tr');
+                if (!tr || !tr.dataset.id) return;
+                if (cb.checked) selected.add(tr.dataset.id);
+                else selected.delete(tr.dataset.id);
+                syncSelection(filtered());
+            });
+            if (selAll) selAll.addEventListener('change', () => {
+                if (selAll.checked) filtered().forEach(r => selected.add(r.dataset.id));
+                else selected.clear();
+                syncSelection(filtered());
+            });
+            if (bulkBtn) bulkBtn.addEventListener('click', async () => {
+                if (bulkBusy || !selected.size) return;
+                const ids = Array.from(selected).map(Number);
+                const ya = await sakaAlert.confirm({
+                    title: bt('title', {
+                        n: ids.length
+                    }),
+                    message: bt('msg', {
+                        n: ids.length
+                    }),
+                    confirmText: sakaT('mt_del_yes')
+                });
+                if (!ya) return;
+                bulkBusy = true;
+                bulkBtn.disabled = true;
+                const gone = [];
+                let failed = false;
+                try {
+                    for (let i = 0; i < ids.length; i += BULK_CHUNK) {
+                        const res = await sakaApi('/jobs', 'DELETE', {
+                            ids: ids.slice(i, i + BULK_CHUNK)
+                        });
+                        if (!res) {
+                            failed = true;
+                            break;
+                        } // sesi habis, sudah dialihkan ke login
+                        gone.push(...res.data.deleted_ids);
+                    }
+                } catch (err) {
+                    failed = true;
+                    const first = err && err.errors ? Object.values(err.errors)[0] : null;
+                    sakaAlert.error({
+                        title: sakaT('mt_err_del'),
+                        message: (first && first[0]) || (err && err.status && err.message) ||
+                            sakaT('mt_err_net')
+                    });
+                } finally {
+                    if (gone.length) removeDeleted(
+                    gone); // yang sudah terhapus di server tetap hilang dari tabel
+                    bulkBusy = false;
+                    bulkBtn.disabled = false;
+                }
+                if (!failed) sakaAlert.success({
+                    title: sakaT('mt_del_done'),
+                    message: bt('done', {
+                        n: gone.length
+                    })
+                });
+            });
+            document.addEventListener('saka:langchange', applyBulkLabels);
 
             /* ---------- simpan baris ---------- */
             let posting = false;
@@ -1317,7 +1560,8 @@
                     const first = err && err.errors ? Object.values(err.errors)[0] : null;
                     sakaAlert.error({
                         title: sakaT('mt_err_save'),
-                        message: (first && first[0]) || (err && err.status && err.message) || sakaT('mt_err_net')
+                        message: (first && first[0]) || (err && err.status && err.message) || sakaT(
+                            'mt_err_net')
                     });
                     return;
                 } finally {
@@ -1391,7 +1635,10 @@
                     if (i > -1) rows.splice(i, 1);
                     removeCard(tr);
                     render();
-                    sakaAlert.success({ title: sakaT('mt_del_done'), message: sakaT('mt_delrow_done') });
+                    sakaAlert.success({
+                        title: sakaT('mt_del_done'),
+                        message: sakaT('mt_delrow_done')
+                    });
                 } catch (err) {
                     sakaAlert.error({
                         title: sakaT('mt_err_del'),
@@ -1403,18 +1650,93 @@
             });
             /* ---------- edit sel langsung di tabel Data: klik sel, Enter/pindah fokus = simpan, Esc = batal ---------- */
             const CELL = {
-                1: { f: 'found_at', t: 'date' }, 2: { f: 'title', t: 'text' }, 3: { f: 'company', t: 'text' },
-                4: { f: 'industry_id', t: 'opt', o: 1 }, 5: { f: 'location_id', t: 'opt', o: 8 },
-                6: { f: 'work_system_id', t: 'opt', o: 2 }, 7: { f: 'contract_id', t: 'opt', o: 3 },
-                8: { f: 'salary_min', t: 'num' }, 9: { f: 'salary_max', t: 'num' },
-                10: { f: 'source_id', t: 'opt', o: 4 }, 11: { f: 'link', t: 'text' },
-                12: { f: 'deadline', t: 'date' }, 13: { f: 'applied_at', t: 'date' },
-                14: { f: 'sent_to_id', t: 'opt', o: 5 }, 15: { f: 'status_id', t: 'opt', o: 6 },
-                16: { f: 'priority_id', t: 'opt', o: 7 },
-                21: { f: 'recruiter_name', t: 'text' }, 22: { f: 'recruiter_contact', t: 'text' }, 23: { f: 'notes', t: 'text' }
+                1: {
+                    f: 'found_at',
+                    t: 'date'
+                },
+                2: {
+                    f: 'title',
+                    t: 'text'
+                },
+                3: {
+                    f: 'company',
+                    t: 'text'
+                },
+                4: {
+                    f: 'industry_id',
+                    t: 'opt',
+                    o: 1
+                },
+                5: {
+                    f: 'location_id',
+                    t: 'opt',
+                    o: 8
+                },
+                6: {
+                    f: 'work_system_id',
+                    t: 'opt',
+                    o: 2
+                },
+                7: {
+                    f: 'contract_id',
+                    t: 'opt',
+                    o: 3
+                },
+                8: {
+                    f: 'salary_min',
+                    t: 'num'
+                },
+                9: {
+                    f: 'salary_max',
+                    t: 'num'
+                },
+                10: {
+                    f: 'source_id',
+                    t: 'opt',
+                    o: 4
+                },
+                11: {
+                    f: 'link',
+                    t: 'text'
+                },
+                12: {
+                    f: 'deadline',
+                    t: 'date'
+                },
+                13: {
+                    f: 'applied_at',
+                    t: 'date'
+                },
+                14: {
+                    f: 'sent_to_id',
+                    t: 'opt',
+                    o: 5
+                },
+                15: {
+                    f: 'status_id',
+                    t: 'opt',
+                    o: 6
+                },
+                16: {
+                    f: 'priority_id',
+                    t: 'opt',
+                    o: 7
+                },
+                21: {
+                    f: 'recruiter_name',
+                    t: 'text'
+                },
+                22: {
+                    f: 'recruiter_contact',
+                    t: 'text'
+                },
+                23: {
+                    f: 'notes',
+                    t: 'text'
+                }
             };
             const REQUIRED = ['title', 'company', 'status_id'];
-            const isoOf = (txt) => {
+            const textToIso = (txt) => {
                 const m = String(txt).trim().match(/^(\d{1,2})\s+([A-Za-z]{3})\s+(\d{4})$/);
                 if (!m) return '';
                 const mo = BULAN.findIndex(b => b.toLowerCase() === m[2].toLowerCase());
@@ -1422,7 +1744,8 @@
             };
             const placeCard = (id, stage) => {
                 const card = document.querySelector('.kb-board .kanban-card[data-id="' + id + '"]');
-                const to = stage && document.querySelector('.kb-board .kanban-col[data-kb-stage="' + stage + '"]');
+                const to = stage && document.querySelector('.kb-board .kanban-col[data-kb-stage="' + stage +
+                    '"]');
                 if (!card || !to) return;
                 const from = card.closest('.kanban-col');
                 if (from === to) return;
@@ -1450,7 +1773,11 @@
                     if (loc) {
                         const s = document.createElement('span');
                         s.className = 'kanban-pill';
-                        const k = { bandung: 'loc_bandung', jakarta: 'loc_jakarta', remote: 'loc_remote' }[loc.toLowerCase()];
+                        const k = {
+                            bandung: 'loc_bandung',
+                            jakarta: 'loc_jakarta',
+                            remote: 'loc_remote'
+                        } [loc.toLowerCase()];
                         if (k) s.setAttribute('data-i18n', k);
                         s.textContent = loc;
                         box.appendChild(s);
@@ -1474,7 +1801,7 @@
                     const it = items.find(o => o.teks === shown);
                     cur = it ? String(it.id) : '';
                 } else if (cfg.t === 'num') cur = shown.replace(/\D/g, '');
-                else if (cfg.t === 'date') cur = isoOf(shown);
+                else if (cfg.t === 'date') cur = textToIso(shown);
                 else if (cfg.f === 'link') cur = a ? a.getAttribute('href') : '';
                 else cur = shown === '-' ? '' : shown;
 
@@ -1482,7 +1809,8 @@
                 if (cfg.t === 'opt') {
                     el = document.createElement('select');
                     const base = cfg.f === 'status_id' ? '' : '<option value="">-</option>';
-                    el.innerHTML = base + items.map(o => `<option value="${o.id}">${esc(o.teks)}</option>`).join('');
+                    el.innerHTML = base + items.map(o => `<option value="${o.id}">${esc(o.teks)}</option>`)
+                        .join('');
                     el.value = cur;
                 } else {
                     el = document.createElement('input');
@@ -1504,32 +1832,52 @@
                 el.focus();
 
                 let finished = false;
-                const restore = () => { td.innerHTML = html; };
+                const restore = () => {
+                    td.innerHTML = html;
+                };
                 const finish = async (save) => {
                     if (finished) return;
                     finished = true;
-                    if (!save) { restore(); return; }
-                    const raw = el.value.trim();
-                    const val = conv(raw);
-                    if (val === conv(cur)) { restore(); return; }
-                    if (val === null && REQUIRED.includes(cfg.f)) {
+                    if (!save) {
                         restore();
-                        sakaAlert.error({ title: sakaT('mt_err_save'), message: 'Kolom ini wajib diisi.' });
                         return;
                     }
-                    const label = cfg.t === 'opt' && raw !== '' ? el.options[el.selectedIndex].text : '';
+                    const raw = el.value.trim();
+                    const val = conv(raw);
+                    if (val === conv(cur)) {
+                        restore();
+                        return;
+                    }
+                    if (val === null && REQUIRED.includes(cfg.f)) {
+                        restore();
+                        sakaAlert.error({
+                            title: sakaT('mt_err_save'),
+                            message: 'Kolom ini wajib diisi.'
+                        });
+                        return;
+                    }
+                    const label = cfg.t === 'opt' && raw !== '' ? el.options[el.selectedIndex].text :
+                    '';
                     tr.dataset.busy = '1';
                     td.style.opacity = '.55';
                     try {
-                        const res = await sakaApi('/jobs/' + tr.dataset.id, 'PATCH', { [cfg.f]: val });
-                        if (!res) { restore(); return; }
+                        const res = await sakaApi('/jobs/' + tr.dataset.id, 'PATCH', {
+                            [cfg.f]: val
+                        });
+                        if (!res) {
+                            restore();
+                            return;
+                        }
                         const s = res.data;
                         const f = cfg.f;
                         if (f === 'title') td.innerHTML = '<b>' + esc(s.title) + '</b>';
                         else if (f === 'link') td.innerHTML = s.link ?
-                            `<a class="mt-link" href="${esc(s.link)}" target="_blank" rel="noopener">${esc(s.link.replace(/^https?:\/\//, ''))}</a>` : '-';
-                        else if (f === 'notes') { td.textContent = s.notes || '-'; td.title = s.notes || ''; }
-                        else if (cfg.t === 'num') td.textContent = fmtRp(s[f] || '');
+                            `<a class="mt-link" href="${esc(s.link)}" target="_blank" rel="noopener">${esc(s.link.replace(/^https?:\/\//, ''))}</a>` :
+                            '-';
+                        else if (f === 'notes') {
+                            td.textContent = s.notes || '-';
+                            td.title = s.notes || '';
+                        } else if (cfg.t === 'num') td.textContent = fmtRp(s[f] || '');
                         else if (cfg.t === 'date') td.textContent = fmtDate(s[f] || '');
                         else if (f === 'status_id') td.innerHTML = statusBadge(label);
                         else if (f === 'priority_id') td.innerHTML = prioBadge(label);
@@ -1540,13 +1888,15 @@
                             tr.children[13].textContent = fmtDate(s.applied_at || '');
                             placeCard(tr.dataset.id, stageOfStatus(s.status_id));
                         }
-                        if (['title', 'company', 'location_id', 'source_id'].includes(f)) refreshCard(tr);
+                        if (['title', 'company', 'location_id', 'source_id'].includes(f)) refreshCard(
+                            tr);
                     } catch (err) {
                         restore();
                         const first = err && err.errors ? Object.values(err.errors)[0] : null;
                         sakaAlert.error({
                             title: sakaT('mt_err_save'),
-                            message: (first && first[0]) || (err && err.status && err.message) || sakaT('mt_err_net')
+                            message: (first && first[0]) || (err && err.status && err
+                                .message) || sakaT('mt_err_net')
                         });
                     } finally {
                         delete tr.dataset.busy;
@@ -1556,8 +1906,13 @@
                 el.addEventListener('blur', () => finish(true));
                 if (cfg.t === 'opt') el.addEventListener('change', () => el.blur());
                 el.addEventListener('keydown', (e) => {
-                    if (e.key === 'Enter') { e.preventDefault(); el.blur(); }
-                    else if (e.key === 'Escape') { e.preventDefault(); finish(false); }
+                    if (e.key === 'Enter') {
+                        e.preventDefault();
+                        el.blur();
+                    } else if (e.key === 'Escape') {
+                        e.preventDefault();
+                        finish(false);
+                    }
                 });
             };
             tbody.addEventListener('click', (e) => {
@@ -1583,7 +1938,9 @@
                 const want = el.checked;
                 el.disabled = true;
                 try {
-                    const res = await sakaApi('/jobs/' + tr.dataset.id, 'PATCH', { [field]: want });
+                    const res = await sakaApi('/jobs/' + tr.dataset.id, 'PATCH', {
+                        [field]: want
+                    });
                     if (!res) el.checked = !want;
                 } catch (err) {
                     el.checked = !want;
@@ -1716,7 +2073,8 @@
                 const oHeads = Array.from(oTable.querySelectorAll('thead th')).map(th => th.textContent.trim());
                 const COLS = @json($optionColumns);
                 const STAGES = @json(__('master.stages'));
-                const endpoint = (type, id) => (type === 'status' ? '/statuses' : '/options') + (id ? '/' + id : '');
+                const endpoint = (type, id) => (type === 'status' ? '/statuses' : '/options') + (id ? '/' + id :
+                    '');
                 const errText = (err) => {
                     if (err && err.errors) {
                         const first = Object.values(err.errors)[0];
@@ -1736,8 +2094,10 @@
                     `<button type="button" class="mt-celldel" aria-label="${esc(sakaT('mt_aria_delcell'))}" data-i18n-aria="mt_aria_delcell">${TRASH}</button>`;
                 const paint = (td) => {
                     const filled = !!td.dataset.id;
-                    const editable = filled || td.dataset.type !== 'status'; // status baru hanya dari baris input
-                    td.innerHTML = `<span class="mt-ctext" contenteditable="${editable ? 'true' : 'false'}" spellcheck="false">${esc(cellText(td))}</span>` +
+                    const editable = filled || td.dataset.type !==
+                    'status'; // status baru hanya dari baris input
+                    td.innerHTML =
+                        `<span class="mt-ctext" contenteditable="${editable ? 'true' : 'false'}" spellcheck="false">${esc(cellText(td))}</span>` +
                         (filled ? delBtn() : '');
                 };
                 const fill = (td, data) => {
@@ -1776,14 +2136,16 @@
                 const oNew = document.createElement('tr');
                 oNew.className = 'mt-newrow';
                 oNew.hidden = true;
-                const stageSel = `<select class="mt-in mt-stage" aria-label="${esc(sakaT('mt_stage_label'))}">` +
+                const stageSel =
+                    `<select class="mt-in mt-stage" aria-label="${esc(sakaT('mt_stage_label'))}">` +
                     `<option value="">${esc(sakaT('mt_stage_ph'))}</option>` +
                     Object.keys(STAGES).map(k => `<option value="${k}">${esc(STAGES[k])}</option>`).join('') +
                     '</select>';
                 let cells = '<td class="mt-sl mt-no mt-add" title="Opsi baru">+</td>';
                 COLS.forEach((type, i) => {
                     const head = oHeads[i + 1] || type;
-                    cells += `<td><input class="mt-in" type="text" data-type="${type}" placeholder="${esc(head)}" autocomplete="off" aria-label="${esc(head)}">${type === 'status' ? stageSel : ''}</td>`;
+                    cells +=
+                        `<td><input class="mt-in" type="text" data-type="${type}" placeholder="${esc(head)}" autocomplete="off" aria-label="${esc(head)}">${type === 'status' ? stageSel : ''}</td>`;
                 });
                 cells +=
                     '<td class="mt-sr"><div class="mt-act"><button type="button" class="mt-addbtn" data-act="save" title="Simpan opsi (Enter)" aria-label="Simpan opsi">\u2713</button>' +
@@ -1798,18 +2160,26 @@
                     oAdd.hidden = true;
                     oNew.hidden = false;
                     oWrap.scrollTop = oWrap.scrollHeight;
-                    inputs()[0].focus({ preventScroll: true });
+                    inputs()[0].focus({
+                        preventScroll: true
+                    });
                 };
                 const close = () => {
                     oNew.hidden = true;
                     oAdd.hidden = false;
-                    oAdd.focus({ preventScroll: true });
+                    oAdd.focus({
+                        preventScroll: true
+                    });
                 };
 
                 const save = async () => {
                     if (saving) return;
                     const entries = inputs()
-                        .map(el => ({ type: el.dataset.type, value: el.value.replace(/\s+/g, ' ').trim(), el }))
+                        .map(el => ({
+                            type: el.dataset.type,
+                            value: el.value.replace(/\s+/g, ' ').trim(),
+                            el
+                        }))
                         .filter(x => x.value);
                     if (!entries.length) {
                         inputs().forEach(el => el.classList.add('is-invalid'));
@@ -1829,9 +2199,15 @@
                     try {
                         for (const x of entries) {
                             try {
-                                const body = x.type === 'status'
-                                    ? { name: x.value, stage_key: stage.value }
-                                    : { type: x.type, value: x.value };
+                                const body = x.type === 'status' ?
+                                    {
+                                        name: x.value,
+                                        stage_key: stage.value
+                                    } :
+                                    {
+                                        type: x.type,
+                                        value: x.value
+                                    };
                                 const res = await sakaApi(endpoint(x.type), 'POST', body);
                                 if (!res) return;
                                 fill(slotFor(x.type), res.data);
@@ -1842,7 +2218,10 @@
                             } catch (err) {
                                 x.el.classList.add('is-invalid');
                                 x.el.focus();
-                                sakaAlert.error({ title: sakaT('mt_err_save'), message: errText(err) });
+                                sakaAlert.error({
+                                    title: sakaT('mt_err_save'),
+                                    message: errText(err)
+                                });
                                 break;
                             }
                         }
@@ -1852,7 +2231,9 @@
                     if (ok) {
                         refreshSelects(); // dropdown di tab Data ikut update
                         oWrap.scrollTop = oWrap.scrollHeight;
-                        toast(sakaT('mt_toast_opt_saved', { n: ok }));
+                        toast(sakaT('mt_toast_opt_saved', {
+                            n: ok
+                        }));
                     }
                 };
 
@@ -1894,16 +2275,28 @@
                     }
                     busy.add(td);
                     try {
-                        const res = id
-                            ? await sakaApi(endpoint(type, id), 'PATCH', type === 'status' ? { name: text } : { value: text })
-                            : await sakaApi(endpoint(type), 'POST', { type, value: text });
+                        const res = id ?
+                            await sakaApi(endpoint(type, id), 'PATCH', type === 'status' ? {
+                                name: text
+                            } : {
+                                value: text
+                            }) :
+                            await sakaApi(endpoint(type), 'POST', {
+                                type,
+                                value: text
+                            });
                         if (!res) return;
                         fill(td, res.data);
                         refreshSelects();
-                        toast(id ? sakaT('mt_toast_opt_upd') : sakaT('mt_toast_opt_saved', { n: 1 }));
+                        toast(id ? sakaT('mt_toast_opt_upd') : sakaT('mt_toast_opt_saved', {
+                            n: 1
+                        }));
                     } catch (err) {
                         s.textContent = orig;
-                        sakaAlert.error({ title: sakaT('mt_err_save'), message: errText(err) });
+                        sakaAlert.error({
+                            title: sakaT('mt_err_save'),
+                            message: errText(err)
+                        });
                     } finally {
                         busy.delete(td);
                     }
@@ -1932,7 +2325,8 @@
                 oBody.addEventListener('paste', (e) => {
                     if (!e.target.closest('.mt-ctext')) return;
                     e.preventDefault();
-                    const t = (e.clipboardData || window.clipboardData).getData('text').replace(/\s+/g, ' ');
+                    const t = (e.clipboardData || window.clipboardData).getData('text').replace(/\s+/g,
+                        ' ');
                     document.execCommand('insertText', false, t);
                 });
 
@@ -1946,7 +2340,9 @@
                     if (!id || busy.has(td)) return;
                     const ya = await sakaAlert.confirm({
                         title: sakaT('mt_del_title'),
-                        message: sakaT('mt_del_msg', { name: cellText(td) }),
+                        message: sakaT('mt_del_msg', {
+                            name: cellText(td)
+                        }),
                         confirmText: sakaT('mt_del_yes')
                     });
                     if (!ya) return;
@@ -1962,11 +2358,15 @@
                         }
                         refreshSelects();
                         sakaAlert.success({
-                            title: res.data.result === 'archived' ? sakaT('mt_del_archived') : sakaT('mt_del_done'),
+                            title: res.data.result === 'archived' ? sakaT(
+                                'mt_del_archived') : sakaT('mt_del_done'),
                             message: res.message
                         });
                     } catch (err) {
-                        sakaAlert.error({ title: sakaT('mt_err_del'), message: errText(err) });
+                        sakaAlert.error({
+                            title: sakaT('mt_err_del'),
+                            message: errText(err)
+                        });
                     } finally {
                         busy.delete(td);
                     }
@@ -1979,6 +2379,7 @@
             tbody.appendChild(newRow);
             newRow.hidden = true; // awalnya tertutup; terbuka setelah baris diklik
             resetNewRow();
+            applyBulkLabels();
             render();
         });
     </script>

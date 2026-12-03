@@ -794,7 +794,6 @@ function setupDateRange() {
 
 function setupKanbanModal() {
     const modal = document.getElementById('master-form-modal');
-    const openUploadBtn = document.getElementById('open-modal-upload');
     const openManualBtn = document.getElementById('open-modal-manual');
     const closeBtn = document.getElementById('close-modal-btn');
     const cancelBtn = document.getElementById('cancel-modal-btn');
@@ -822,9 +821,6 @@ function setupKanbanModal() {
         modal.style.display = 'none';
     };
 
-    if (openUploadBtn) {
-        openUploadBtn.addEventListener('click', () => openModal('Upload & Validasi Ekstraksi Gambar Loker'));
-    }
     if (openManualBtn) {
         openManualBtn.addEventListener('click', () => openModal('Tambah Lowongan Baru'));
     }

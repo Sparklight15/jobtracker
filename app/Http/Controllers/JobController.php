@@ -7,9 +7,11 @@ namespace App\Http\Controllers;
 use App\Actions\Jobs\ChangeJobStatusAction;
 use App\Actions\Jobs\CreateJobAction;
 use App\Actions\Jobs\DeleteJobAction;
+use App\Actions\Jobs\DeleteManyJobsAction;
 use App\Actions\Jobs\UpdateJobAction;
 use App\Enums\OptionType;
 use App\Http\Requests\Jobs\ChangeJobStatusRequest;
+use App\Http\Requests\Jobs\DeleteManyJobsRequest;
 use App\Http\Requests\Jobs\StoreJobRequest;
 use App\Http\Requests\Jobs\UpdateJobRequest;
 use App\Models\JobPosting;
@@ -66,6 +68,19 @@ class JobController extends Controller
         $delete->execute($job);
 
         return response()->json(['message' => __('master.job_deleted')]);
+    }
+
+    /** Hapus banyak lowongan sekaligus. Balasan memuat id yang benar-benar terhapus. */
+    public function destroyMany(DeleteManyJobsRequest $request, DeleteManyJobsAction $deleteMany): JsonResponse
+    {
+        $deletedIds = $deleteMany->execute($request->user(), $request->ids());
+
+        return response()->json([
+            'data' => [
+                'deleted_ids' => $deletedIds,
+                'count' => count($deletedIds),
+            ],
+        ]);
     }
 
     /**
