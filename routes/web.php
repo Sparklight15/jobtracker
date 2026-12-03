@@ -69,7 +69,6 @@ Route::middleware('auth')->group(function () {
         Route::delete('/statuses/{status}', [StatusController::class, 'destroy'])->name('statuses.destroy');
 
         Route::post('/jobs', [JobController::class, 'store'])->name('jobs.store');
-        Route::delete('/jobs', [JobController::class, 'destroyMany'])->name('jobs.destroy-many');
         Route::patch('/jobs/{job}', [JobController::class, 'update'])->name('jobs.update');
         Route::delete('/jobs/{job}', [JobController::class, 'destroy'])->name('jobs.destroy');
         Route::patch('/jobs/{job}/status', [JobController::class, 'status'])->name('jobs.status');

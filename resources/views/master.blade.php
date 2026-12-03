@@ -39,63 +39,6 @@
         <!-- MAIN CONTENT AREA -->
         <main style="flex:1; padding:32px 40px; min-width:0;">
 
-            <!-- Gaya kontrol hapus massal (checkbox pilih semua, tombol hapus terpilih, baris terpilih) -->
-            <style>
-                .mt-bulk {
-                    display: flex;
-                    align-items: center;
-                    gap: 10px;
-                }
-
-                .mt-selall {
-                    display: inline-flex;
-                    align-items: center;
-                    gap: 8px;
-                    cursor: pointer;
-                    user-select: none;
-                    white-space: nowrap;
-                }
-
-                .mt-sel {
-                    display: inline-flex;
-                    align-items: center;
-                    gap: 8px;
-                    cursor: pointer;
-                }
-
-                .mt-selall input,
-                .mt-sel input {
-                    width: 16px;
-                    height: 16px;
-                    margin: 0;
-                    cursor: pointer;
-                    accent-color: var(--link-color);
-                }
-
-                .mt-bulk-del {
-                    color: var(--error-color);
-                    border-color: var(--error-color);
-                    white-space: nowrap;
-                }
-
-                .mt-bulk-del[hidden] {
-                    display: none !important;
-                }
-
-                .mt-bulk-del:disabled {
-                    opacity: .55;
-                    cursor: wait;
-                }
-
-                .mt-table tr.is-selected>td:not(.mt-sl):not(.mt-sr) {
-                    background: var(--pill-bg);
-                }
-
-                .mt-table tr.is-selected>td.mt-no {
-                    box-shadow: inset 3px 0 0 var(--pink-accent);
-                }
-            </style>
-
             <!-- Header Top Bar -->
             <div
                 style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:12px; flex-wrap:wrap; gap:16px;">
@@ -252,24 +195,6 @@
                                         data-i18n="mt_apply">Terapkan</button>
                                 </div>
                             </div>
-                        </div>
-
-                        <!-- Hapus massal: checkbox pilih semua + tombol hapus terpilih (hanya di tab Data) -->
-                        <div class="mt-bulk" data-show-in="data">
-                            <label class="btn-outline-auth mt-filter-btn mt-selall" for="mt-select-all">
-                                <input type="checkbox" id="mt-select-all" aria-label="Pilih semua lowongan">
-                                <span id="mt-selall-label">Pilih semua</span>
-                            </label>
-                            <button id="mt-bulk-delete" type="button"
-                                class="btn-outline-auth mt-filter-btn mt-bulk-del" hidden>
-                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
-                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                    stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"></path>
-                                </svg>
-                                <span id="mt-bulk-label">Hapus</span>
-                                <span>(<span id="mt-bulk-count">0</span>)</span>
-                            </button>
                         </div>
 
                     </div>
@@ -709,14 +634,6 @@
             const sizeSwitch = document.getElementById('mt-size-switch');
             const searchEl = document.querySelector('.mt-find[data-show-in="data opsi"] .mt-search');
 
-            // Hapus massal: id lowongan yang dicentang (bertahan antar halaman pagination)
-            const selAll = document.getElementById('mt-select-all');
-            const bulkBtn = document.getElementById('mt-bulk-delete');
-            const bulkCount = document.getElementById('mt-bulk-count');
-            const selected = new Set();
-            let bulkBusy = false;
-            const BULK_CHUNK = 500; // samakan dengan DeleteManyJobsRequest::MAX_IDS
-
             /* ---------- util ---------- */
             const BULAN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
             const esc = (s) => String(s).replace(/[&<>"']/g, c => ({
@@ -992,7 +909,7 @@
                     `<a class="mt-link" href="${esc(d.link)}" target="_blank" rel="noopener">${esc(d.link.replace(/^https?:\/\//, ''))}</a>` :
                     '-';
                 tr.innerHTML =
-                    '<td class="mt-sl mt-no"><label class="mt-sel"><input type="checkbox" class="mt-rowsel" aria-label="Pilih lowongan ini"><span class="mt-num"></span></label></td>' +
+                    '<td class="mt-sl mt-no"><span class="mt-num"></span></td>' +
                     `<td>${fmtDate(d.found)}</td><td><b>${esc(d.title)}</b></td><td>${esc(d.company)}</td>` +
                     `<td>${dash(d.industry)}</td><td>${dash(d.loc)}</td><td>${dash(d.work)}</td><td>${dash(d.contract)}</td>` +
                     `<td class="num">${fmtRp(d.smin)}</td><td class="num">${fmtRp(d.smax)}</td><td>${dash(d.source)}</td>` +
@@ -1338,152 +1255,7 @@
                     n: n
                 }) : sakaT('mt_of_zero');
                 renderPager(pages);
-                syncSelection(list);
             };
-
-            /* ---------- hapus massal: pilih baris, pilih semua, hapus terpilih ---------- */
-            const BULK_TEXT = {
-                id: {
-                    all: 'Pilih semua',
-                    del: 'Hapus',
-                    ariaAll: 'Pilih semua lowongan',
-                    ariaRow: 'Pilih lowongan ini',
-                    title: 'Hapus {n} lowongan?',
-                    msg: '{n} lowongan terpilih akan dihapus dari Data Master. Riwayat statusnya tetap tersimpan.',
-                    done: '{n} lowongan dihapus.'
-                },
-                en: {
-                    all: 'Select all',
-                    del: 'Delete',
-                    ariaAll: 'Select all jobs',
-                    ariaRow: 'Select this job',
-                    title: 'Delete {n} jobs?',
-                    msg: '{n} selected jobs will be removed from Master Data. Their status history is kept.',
-                    done: '{n} jobs deleted.'
-                }
-            };
-            const bt = (key, vars) => {
-                const lang = (document.documentElement.getAttribute('lang') || 'id').slice(0, 2);
-                let s = (BULK_TEXT[lang] || BULK_TEXT.id)[key];
-                Object.keys(vars || {}).forEach(k => {
-                    s = s.split('{' + k + '}').join(vars[k]);
-                });
-                return s;
-            };
-            const applyBulkLabels = () => {
-                const a = document.getElementById('mt-selall-label');
-                const d = document.getElementById('mt-bulk-label');
-                if (a) a.textContent = bt('all');
-                if (d) d.textContent = bt('del');
-                if (selAll) selAll.setAttribute('aria-label', bt('ariaAll'));
-                rows.forEach(r => {
-                    const cb = r.querySelector('.mt-rowsel');
-                    if (cb) cb.setAttribute('aria-label', bt('ariaRow'));
-                });
-            };
-            // Samakan centang, sorotan baris, dan tombol dengan isi `selected`.
-            // Baris yang tidak lagi lolos search/filter dilepas dari pilihan, supaya tidak ada yang terhapus tanpa terlihat.
-            const syncSelection = (list) => {
-                if (!selAll || !bulkBtn) return;
-                const visible = new Set(list.map(r => r.dataset.id));
-                selected.forEach(id => {
-                    if (!visible.has(id)) selected.delete(id);
-                });
-                rows.forEach(r => {
-                    const on = selected.has(r.dataset.id);
-                    const cb = r.querySelector('.mt-rowsel');
-                    if (cb) cb.checked = on;
-                    r.classList.toggle('is-selected', on);
-                });
-                const n = selected.size;
-                bulkBtn.hidden = n === 0;
-                bulkCount.textContent = n;
-                selAll.disabled = list.length === 0;
-                selAll.checked = list.length > 0 && n === list.length;
-                selAll.indeterminate = n > 0 && n < list.length;
-            };
-            const removeDeleted = (goneIds) => {
-                const gone = new Set(goneIds.map(String));
-                for (let i = rows.length - 1; i >= 0; i--) {
-                    if (!gone.has(rows[i].dataset.id)) continue;
-                    const card = document.querySelector('.kb-board .kanban-card[data-id="' + rows[i].dataset
-                        .id + '"]');
-                    if (card) {
-                        bump(card.closest('.kanban-col'), -1);
-                        card.remove();
-                    }
-                    rows[i].remove();
-                    rows.splice(i, 1);
-                }
-                gone.forEach(id => selected.delete(id));
-                notifyKanban();
-                render();
-            };
-
-            tbody.addEventListener('change', (e) => {
-                const cb = e.target;
-                if (!cb.matches || !cb.matches('input.mt-rowsel')) return;
-                const tr = cb.closest('tr');
-                if (!tr || !tr.dataset.id) return;
-                if (cb.checked) selected.add(tr.dataset.id);
-                else selected.delete(tr.dataset.id);
-                syncSelection(filtered());
-            });
-            if (selAll) selAll.addEventListener('change', () => {
-                if (selAll.checked) filtered().forEach(r => selected.add(r.dataset.id));
-                else selected.clear();
-                syncSelection(filtered());
-            });
-            if (bulkBtn) bulkBtn.addEventListener('click', async () => {
-                if (bulkBusy || !selected.size) return;
-                const ids = Array.from(selected).map(Number);
-                const ya = await sakaAlert.confirm({
-                    title: bt('title', {
-                        n: ids.length
-                    }),
-                    message: bt('msg', {
-                        n: ids.length
-                    }),
-                    confirmText: sakaT('mt_del_yes')
-                });
-                if (!ya) return;
-                bulkBusy = true;
-                bulkBtn.disabled = true;
-                const gone = [];
-                let failed = false;
-                try {
-                    for (let i = 0; i < ids.length; i += BULK_CHUNK) {
-                        const res = await sakaApi('/jobs', 'DELETE', {
-                            ids: ids.slice(i, i + BULK_CHUNK)
-                        });
-                        if (!res) {
-                            failed = true;
-                            break;
-                        } // sesi habis, sudah dialihkan ke login
-                        gone.push(...res.data.deleted_ids);
-                    }
-                } catch (err) {
-                    failed = true;
-                    const first = err && err.errors ? Object.values(err.errors)[0] : null;
-                    sakaAlert.error({
-                        title: sakaT('mt_err_del'),
-                        message: (first && first[0]) || (err && err.status && err.message) ||
-                            sakaT('mt_err_net')
-                    });
-                } finally {
-                    if (gone.length) removeDeleted(
-                    gone); // yang sudah terhapus di server tetap hilang dari tabel
-                    bulkBusy = false;
-                    bulkBtn.disabled = false;
-                }
-                if (!failed) sakaAlert.success({
-                    title: sakaT('mt_del_done'),
-                    message: bt('done', {
-                        n: gone.length
-                    })
-                });
-            });
-            document.addEventListener('saka:langchange', applyBulkLabels);
 
             /* ---------- simpan baris ---------- */
             let posting = false;
@@ -1857,7 +1629,7 @@
                         return;
                     }
                     const label = cfg.t === 'opt' && raw !== '' ? el.options[el.selectedIndex].text :
-                    '';
+                        '';
                     tr.dataset.busy = '1';
                     td.style.opacity = '.55';
                     try {
@@ -2095,7 +1867,7 @@
                 const paint = (td) => {
                     const filled = !!td.dataset.id;
                     const editable = filled || td.dataset.type !==
-                    'status'; // status baru hanya dari baris input
+                        'status'; // status baru hanya dari baris input
                     td.innerHTML =
                         `<span class="mt-ctext" contenteditable="${editable ? 'true' : 'false'}" spellcheck="false">${esc(cellText(td))}</span>` +
                         (filled ? delBtn() : '');
@@ -2199,15 +1971,13 @@
                     try {
                         for (const x of entries) {
                             try {
-                                const body = x.type === 'status' ?
-                                    {
-                                        name: x.value,
-                                        stage_key: stage.value
-                                    } :
-                                    {
-                                        type: x.type,
-                                        value: x.value
-                                    };
+                                const body = x.type === 'status' ? {
+                                    name: x.value,
+                                    stage_key: stage.value
+                                } : {
+                                    type: x.type,
+                                    value: x.value
+                                };
                                 const res = await sakaApi(endpoint(x.type), 'POST', body);
                                 if (!res) return;
                                 fill(slotFor(x.type), res.data);
@@ -2379,7 +2149,6 @@
             tbody.appendChild(newRow);
             newRow.hidden = true; // awalnya tertutup; terbuka setelah baris diklik
             resetNewRow();
-            applyBulkLabels();
             render();
         });
     </script>
